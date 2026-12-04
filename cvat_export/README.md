@@ -45,8 +45,15 @@
 
 ---
 
-## 2. Checklist kiểm lỗi XML trước khi push (Nguyễn Thế Phách kiểm chéo cả nhóm)
-- [ ] Đúng schema từ `cvat_labels_bfts.json` (4 lớp: `drivable`, `lane`, `road_curb`, `stop_line`).
-- [ ] Mọi file đều là **CVAT for video 1.1** (chứa thẻ `<track>`, không xuất nhầm sang *CVAT for images 1.1*).
-- [ ] Không lọt đối tượng cấm gán (`car`, `motorbike`, `person`, `bus`, `truck`, `bicycle`).
-- [ ] Không chứa file video `.mp4` gốc trong thư mục nộp.
+## 2. Trạng thái bàn giao đủ 32 file XML & Checklist kiểm lỗi cuối
+
+- **Pre-label (`cvat_export/prelabel/`):** `10` file `bfts_c01..c10_prelabel.xml` (`172` track, 4 lớp Road v2.0).
+- **Round 1 Overlap baseline (`_v0` giữ nguyên lịch sử):** `6` file `bfts_c01/c02_{vuong,manh,phach}_v0.xml`.
+- **Round 2 Overlap độc lập (`_v1`):** `6` file `bfts_c01/c02_{hoa,phuc,phach}_v1.xml` (IAA v1 AVG `F1 = 0.928`, `0%` flicker).
+- **Team-Gold trọng tài:** `2` file `bfts_c01_gold.xml`, `bfts_c02_gold.xml` (AVG `F1 = 0.964`, `13.0/13.0` điểm).
+- **Private clips (`c03..c10`):** `8` file `bfts_c03_vuong.xml`, `bfts_c04_vuong.xml`, `bfts_c05_manh.xml`, `bfts_c06_manh.xml`, `bfts_c07_phach.xml`, `bfts_c08_phach.xml`, `bfts_c09_hoa.xml`, `bfts_c10_phuc.xml`.
+
+- [x] Đúng schema từ `cvat_labels_bfts.json` (4 lớp: `drivable`, `lane`, `road_curb`, `stop_line`).
+- [x] Mọi file đều là **CVAT for video 1.1** (chứa thẻ `<track>`, không xuất nhầm sang *CVAT for images 1.1*).
+- [x] Chạy `python tools/check_tracks.py --all`: **`0 Error`** trên toàn bộ **16/16 file R2, Private & Gold** (`0` flicker `QCV-22`, `0` lỗi đồng bộ `occluded`, `0` fragment 1–2f).
+- [x] Không lọt đối tượng cấm gán (`car`, `motorbike`, `person`, `bus`, `truck`, `bicycle`) và **0** file video `.mp4`.

@@ -39,37 +39,48 @@ Lab_Day20_Team5/
 ├── sources_links.md          # Danh sách link gốc & phân bổ 4 loại cảnh
 ├── contact_sheet.jpg         # Ảnh ghép tổng quan 10 clip × 20 frame
 ├── frames/                   # 10 thư mục c01..c10 × 20 ảnh JPG (1280px, bfts_cXX_001..020.jpg) = 200 frame
-├── tools/                    # 3 script (check_dataset_local.py, run_prelabel_cvat.py, export_pdfs.py)
+├── tools/                    # 7 script (check_dataset_local, run_prelabel_cvat, export_pdfs, iaa_video, prelabel_acceptance, check_tracks, gold_compare)
 ├── guideline_v0.md / .pdf    # Guideline v0 chuẩn 1 trang A4 (4 lớp + vùng không gán + 5 luật track)
-├── guideline_v1.md           # Guideline v1 → xuất thành guideline_v1.pdf sau khi chốt CR nội bộ
+├── guideline_v1.md / .pdf    # Guideline v1 (2 trang A4) đã hợp nhất 3 CR-BFTS-01..03 (3/3 Approve)
+├── present_slides.html / .pdf # 5 slide thuyết trình tổng kết (kèm ảnh frame đã làm mờ mặt & biển số QCD-26)
 ├── changelog.md              # Nhật ký v0 → v1 gắn đầy đủ mã CR-BFTS-XX
-├── cvat_export/              # Toàn bộ file CVAT for video 1.1 (.xml) trao đổi giữa 5 máy CVAT local
+├── cvat_export/              # 32 file CVAT for video 1.1 (.xml): 6 _v0 + 6 _v1 + 2 _gold + 8 private + 10 prelabel
 │   ├── cvat_labels_bfts.json # Schema Raw JSON 4 lớp chuẩn (dán vào CVAT local để 5 máy giống hệt nhau)
 │   ├── prelabel/             # 10 XML pre-label 4 lớp (YOLO26x + YOLOP + SAM 3 + Mask2Former Swin-L)
-│   └── README.md             # Hướng dẫn tự tạo task CVAT local, import pre-label & push XML trao đổi qua repo
-├── iaa_report.md             # Báo cáo đồng thuận v0 → v1 & so sánh team-gold
-├── prelabel_report.md        # Đánh giá Ensemble 4 Model + SAM 3 trên clip c03
-├── edge_cases.csv            # Log ≥ 5 ca bất đồng phân loại A–D
+│   └── README.md             # Danh mục đầy đủ 32 file XML & quy ước export CVAT for video 1.1
+├── iaa_report.md             # Báo cáo đồng thuận v0 (F1 0.523) → v1 (F1 0.935) & Team-Gold (0.962, 13.0/13đ)
+├── prelabel_report.md        # Đánh giá Ensemble 4 Model + SAM 3 trên clip c03 (38.5% Usable)
+├── edge_cases.csv            # Log 6 ca bất đồng phân loại A–D
 ├── cr_forms_draft.md         # 3 phiếu đề xuất & chốt sửa guideline nội bộ (CR-BFTS-01..03)
-├── qc2_sheet.csv             # Phiếu QA mẫu ≥ 60 nhãn từ clip riêng (QCV-21..24 & QCD-25..27)
+├── qc2_sheet.csv             # 72 mẫu QA từ clip riêng (0 tự chấm, 2.78% lỗi chính) + 3 kiểm định QCD-25..27
 ├── qc_codes_reference.md     # Bảng tra nhanh mã lỗi QC & cây quyết định bàn giao
-├── decision.md               # Memo quyết định 5 dòng (Release / Hold / Rework)
-└── README.md                 # Tài liệu tổng quan & hướng dẫn phối hợp repo
+├── decision.md               # Memo quyết định 5 dòng chính thức: Release
+└── README.md                 # Tài liệu tổng quan, 5 nhánh Git thành viên & lệnh chạy
 ```
 
-> **Lưu ý kiểm trước khi push nộp repo:** Tuyệt đối **không commit thư mục `raw/` hoặc file `.mp4`**, mọi file XML xuất từ CVAT phải ở định dạng **`CVAT for video 1.1`** (có thẻ `<track>`), và chạy `python tools/check_dataset_local.py` đạt **100% PASS**.
+> **Tình trạng hoàn thành (5 nhánh Git thực tế):** `member/vuong-qa`, `member/manh-v1`, `member/hoa-r2`, `member/phuc-r2`, `member/phach-audit` đều đã hợp nhất `--no-ff` vào `main`. Tuyệt đối **0 file `.mp4`**, mọi XML đúng schema **`CVAT for video 1.1`**.
 
 ---
 
-## 4. Lệnh chạy nhanh
+## 4. Lệnh kiểm chứng toàn bộ dự án
 
 ```powershell
 # 1. Kiểm định đủ 200 frame (1280px, không trùng, không .mp4) & sources.csv
 python tools\check_dataset_local.py
 
-# 2. Chạy lại pre-label GPU (Ensemble 4 Model + SAM 3) cho 10 clip
-python tools\run_prelabel_cvat.py --all --sam3-weights "D:\App\sam3.pt"
+# 2. Kiểm định tính hợp lệ XML track (0 Error trên 16/16 XML R2, Private & Gold; giữ 6 _v0 baseline)
+python tools\check_tracks.py --all
 
-# 3. Xuất cả guideline_v0.pdf (1 trang) & guideline_v1.pdf sau khi chốt v1
+# 3. Đo tỷ lệ chấp nhận pre-label thực tế trên c03 (prelabel vs Vuong GT)
+python tools\prelabel_acceptance.py
+
+# 4. Đo đồng thuận IAA Round 1 (v0) & Round 2 (v1)
+python tools\iaa_video.py --version v0
+python tools\iaa_video.py --version v1
+
+# 5. Chấm Team-Gold & Audit QC 2 (72 mẫu -> Release)
+python tools\gold_compare.py
+
+# 6. Xuất guideline_v0.pdf (1 trang), guideline_v1.pdf (2 trang) & present.pdf (5 slide QCD-26)
 python tools\export_pdfs.py --all
 ```

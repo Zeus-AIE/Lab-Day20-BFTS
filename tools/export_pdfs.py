@@ -211,11 +211,12 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--workspace", type=Path, default=Path(__file__).resolve().parent.parent)
     parser.add_argument("--v0", action="store_true", help="Export guideline_v0.pdf (strict 1 page)")
-    parser.add_argument("--all", action="store_true", help="Export both guideline_v0.pdf and guideline_v1.pdf")
+    parser.add_argument("--present", action="store_true", help="Export present.pdf from present_slides.html (strict 5 pages)")
+    parser.add_argument("--all", action="store_true", help="Export guideline_v0.pdf, guideline_v1.pdf, and present.pdf")
     args = parser.parse_args()
 
     browser = find_browser()
-    do_v0 = args.v0 or args.all or (not args.v0 and not args.all)
+    do_v0 = args.v0 or args.all or (not args.v0 and not args.present and not args.all)
 
     if do_v0:
         v0_pdf = args.workspace / "guideline_v0.pdf"
@@ -228,6 +229,16 @@ def main() -> int:
         v1_pdf = args.workspace / "guideline_v1.pdf"
         p1 = export_markdown_pdf(browser, args.workspace / "guideline_v1.md", v1_pdf, compact_one_page=False)
         print(f"Exported {v1_pdf.name}: {p1} page(s), {v1_pdf.stat().st_size} bytes")
+
+    if args.present or args.all:
+        pres_html = args.workspace / "present_slides.html"
+        if not pres_html.exists():
+            raise FileNotFoundError(f"Missing {pres_html}")
+        pres_pdf = args.workspace / "present.pdf"
+        pp = render_html_to_pdf(browser, pres_html, pres_pdf)
+        print(f"Exported {pres_pdf.name}: {pp} page(s), {pres_pdf.stat().st_size} bytes")
+        if pp != 5:
+            raise RuntimeError(f"present.pdf must be exactly 5 pages, got {pp}")
 
     return 0
 
