@@ -37,39 +37,39 @@
 
 ## 2. Bảng Review toàn bộ 13 Track trên clip đánh giá `c03` (`T00`–`T12`)
 
-*(Đánh giá trực quan từ kết quả chạy 4-Model Ensemble trên `bfts_c03_prelabel.xml` — khi mở CVAT ở Task 2, Vượng/Mạnh/Phách xác nhận lại từng track trước khi bắt đầu Round 1.)*
+*(Số liệu đối chiếu trực tiếp bằng `python tools/prelabel_acceptance.py` giữa `bfts_c03_prelabel.xml` với bản chuẩn cuối `bfts_c03_vuong.xml` sau khi sửa sạch theo `guideline_v1`.)*
 
-| Track ID | Lớp nhãn | Khoảng frame | Người review | Phân loại (`giữ` / `sửa` / `xoá`) | `ID switch` trước khi sửa | Ghi chú lỗi thực tế trên `c03` (Ba Đình, Hà Nội) |
-|---:|---|---|---|---|---:|---|
-| `T00` | `drivable` | `f001–f020` (20f) | Nguyễn Huy Vượng | `sửa` | `0` | Bám sát giao lộ quanh SUV & xe máy; cần mở rộng phần mặt đường bên trái SUV ở `f001–f003` và nắn mượt mép phải ở `f018–f020` |
-| `T01` | `stop_line` | `f002–f017` (16f) | Nguyễn Huy Vượng | `sửa` | `0` | Bắt rất chuẩn vạch dừng ngang trắng đậm và bật đúng `occluded=true` (9f) khi chạm SUV; cần kéo nối nửa phải dưới gầm SUV và bổ sung `f001` |
-| `T02` | `road_curb` | `f012–f016` (3f) | Trịnh Đức Mạnh | `sửa` | `1` *(đứt sang `T03`)* | Bắt đúng mép đảo bó vỉa đỏ-trắng góc phải giữa nhưng bị ngắt sang `T03` khi xe cắt ngang |
-| `T03` | `road_curb` | `f013–f016` (2f) | Trịnh Đức Mạnh | `sửa` | `0` *(gộp vào `T02`)* | Đoạn nối của cùng mép bó vỉa `T02`; cần gộp về 1 Track ID duy nhất + bật `occluded=true` |
-| `T04` | `road_curb` | `f001–f020` (19f) | Trịnh Đức Mạnh | `giữ` | `0` | Bám siêu sát chân bó vỉa sơn đỏ-trắng bên phải suốt 19/20 frame (`SAM 3 + Mapillary`) — không cần chỉnh |
-| `T05` | `road_curb` | `f013–f020` (6f) | Trịnh Đức Mạnh | `giữ` | `0` | Bám chuẩn chân bó vỉa ngang phía đối diện bên trái giao lộ khi xe tiến gần |
-| `T06` | `road_curb` | `f016–f020` (5f) | Trịnh Đức Mạnh | `sửa` | `1` *(đứt sang `T07`)* | Bắt đúng đoạn bó vỉa đối diện bên phải nhưng bị tách với `T07` do xe máy cắt ngang |
-| `T07` | `road_curb` | `f017–f020` (4f) | Trịnh Đức Mạnh | `sửa` | `0` *(gộp vào `T06`)* | Phần nối giữa `T05` và `T06` bị đứt track khi xe máy che khuất (`occluded=true`) |
-| `T08` | `road_curb` | `f020` (1f) | Nguyễn Thế Phách | `xoá` | `0` | Mẩu bó vỉa đơn lẻ 1 frame sát mép phải khung cuối |
-| `T09` | `road_curb` | `f020` (1f) | Nguyễn Thế Phách | `xoá` | `0` | Mẩu nhiễu 1 frame trùng chân cột đèn giao thông góc phải |
-| `T10` | `lane` | `f001` (1f) | Nguyễn Thế Phách | `xoá` | `0` | Mẩu vạch mép sát bó vỉa phải chỉ xuất hiện 1 frame đầu |
-| `T11` | `lane` | `f015–f019` (5f) | Nguyễn Huy Vượng | `sửa` | `0` | Bắt đúng đoạn vạch kẻ làn cạnh vạch dừng, cần kéo dài đều theo hướng tiến |
-| `T12` | `lane` | `f019–f020` (2f) | Nguyễn Thế Phách | `xoá` | `0` | Đoạn nhiễu 2 frame bám nhầm vào cạnh vạch qua đường ngựa vằn ở `f020` |
+| Track Prelabel | Lớp nhãn | Khoảng frame | Người review | Phân loại thực tế (`giữ` / `sửa` / `xoá`) | Đối chiếu (`GT Track`, `IoU`, độ lệch) | Ghi chú đánh giá trên `c03` (Ba Đình, Hà Nội) |
+|---:|---|---|---|---|---|---|
+| `T00` | `drivable` | `f001–f020` (20f) | Nguyễn Huy Vượng | **`Giữ`** | `GT T00` (`IoU=0,95`, `attr=100%`) | Bám mặt đường rất sát quanh SUV trắng & xe máy suốt 20/20f |
+| `T01` | `stop_line` | `f002–f017` (16f) | Nguyễn Huy Vượng | **`Sửa`** | `GT T01` (`IoU=0,70`, `11,8 px`) | Bắt chuẩn nửa trái vạch dừng; cần kéo nối xuyên dưới gầm SUV & giữ `f001` |
+| `T02` | `road_curb` | `f012–f016` (3f) | Trịnh Đức Mạnh | **`Xoá / Thay`** | `-` *(Vượng vẽ lại `GT T03`)* | Đoạn đảo bó vỉa giữa đứt mảnh; vẽ lại `GT T03` mượt 5f |
+| `T03` | `road_curb` | `f013–f016` (2f) | Trịnh Đức Mạnh | **`Xoá`** | `-` | Mẩu bó vỉa 2 frame quá ngắn, bị tách ID |
+| `T04` | `road_curb` | `f001–f020` (19f) | Trịnh Đức Mạnh | **`Giữ`** | `GT T02` (`IoU=0,83`, `2,0 px`) | Bám sát bó vỉa đỏ-trắng bên phải (`SAM 3 + Mapillary`) suốt 19/20f |
+| `T05` | `road_curb` | `f013–f020` (6f) | Trịnh Đức Mạnh | **`Sửa`** | `GT T04` (`IoU=0,60`, `4,7 px`) | Bó vỉa ngang đối diện bên trái, cần gộp và nắn lại góc cua |
+| `T06` | `road_curb` | `f016–f020` (5f) | Trịnh Đức Mạnh | **`Sửa`** | `GT T05` (`IoU=0,74`, `2,9 px`) | Bó vỉa đối diện bên phải, sửa đồng bộ thuộc tính `occluded` (`attr 0% -> 100%`) |
+| `T07` | `road_curb` | `f017–f020` (4f) | Trịnh Đức Mạnh | **`Xoá`** | `-` *(gộp/bỏ dư)* | Đoạn nối dư khi xe máy che kín |
+| `T08` | `road_curb` | `f020` (1f) | Nguyễn Thế Phách | **`Xoá`** | `-` | Mẩu nhiễu 1 frame sát mép phải khung cuối |
+| `T09` | `road_curb` | `f020` (1f) | Nguyễn Thế Phách | **`Xoá`** | `-` | Mẩu nhiễu 1 frame trùng chân cột đèn giao thông |
+| `T10` | `lane` | `f001` (1f) | Nguyễn Thế Phách | **`Xoá`** | `-` | Mẩu vạch mép sát bó vỉa chỉ xuất hiện 1 frame đầu |
+| `T11` | `lane` | `f015–f019` (5f) | Nguyễn Huy Vượng | **`Xoá / Vẽ lại`** | `-` *(Vượng vẽ `GT T06`)* | Ngắn & lệch góc; Vượng vẽ mới `GT T06` dài suốt `f001–f020` |
+| `T12` | `lane` | `f019–f020` (2f) | Nguyễn Thế Phách | **`Xoá`** | `-` | Nhiễu 2 frame bám nhầm mép vạch ngựa vằn |
 
-*(Đối chiếu nhanh trên các clip khác: `c01` 11 track bắt sạch 4 lớp suốt 20f; `c06` 23 track bắt đủ 4 lớp có `stop_line`; `c08` 22 track bó vỉa đỏ-trắng & vạch làn siêu mượt; `c09` ban đêm bắt tốt `drivable`, `lane`, `road_curb` nhưng có lỗi ánh đèn vàng làm ám màu vạch trắng và nhận nhầm `stop_line` ở `f014` sang `T21 lane`.)*
+*(Ghi chú: 2 GT track mới trong `bfts_c03_vuong.xml` không lấy trực tiếp từ prelabel gồm `GT T03` vẽ lại đảo bó vỉa giữa và `GT T06` vẽ mới toàn bộ vạch `lane` 20f.)*
 
 ---
 
-## 3. Tổng hợp số liệu Pre-label Acceptance (`prelabel_acceptance`)
+## 3. Tổng hợp số liệu Pre-label Acceptance (`prelabel_acceptance.py` trên `c03`)
 
-> **Kết quả trung thực trên cảnh giao lộ Việt Nam (`c03`, 13/13 track):** Tận dụng được **`69,2%`** (`15,4%` giữ + `53,8%` sửa) và vẫn phải xoá **`30,8%`** track nhiễu ngắn 1–2 frame + nối **`2` cặp `ID switch`** — chứng minh bắt buộc phải review 100% track để tránh IAA cao giả.
+> **Kết quả kiểm định thực tế bằng script trên 13 track prelabel của `c03`:** Tận dụng trực tiếp **`38,5%`** (`15,4%` giữ nguyên + `23,1%` sửa lại, đặc biệt giữ được `drivable T00 IoU=0,95` và `road_curb T04 IoU=0,83`), phải xoá/vẽ lại **`61,5%`** (`8/13` track nhiễu 1–2 frame hoặc ngắn lệch) và vẽ mới **`2` track bị bỏ sót/vẽ lại** (`GT T03, T06`). Điều này chứng minh **bắt buộc phải soát & lọc 100% pre-label** để tránh bẫy giữ nguyên pre-label (`F1 = 0,965` ở IAA v0).
 
-| Chỉ số (toàn bộ `13` track của `c03`) | Số lượng | Tỉ lệ (%) | Ghi chú |
+| Chỉ số (đo trực tiếp từ `tools/prelabel_acceptance.py` trên `13` track `c03`) | Số lượng | Tỉ lệ (%) | Ghi chú kiểm chứng |
 |---|---:|---:|---|
-| **Giữ (Accept)** | `2` | `15,4%` | `T04` (`road_curb` đỏ-trắng phải 19f), `T05` (`road_curb` đối diện trái 6f) |
-| **Sửa (Edit)** | `7` | `53,8%` | `T00` (`drivable`), `T01` (`stop_line`), `T02–T03` & `T06–T07` (nối `road_curb`), `T11` (`lane`) |
-| **Xoá (Delete)** | `4` | `30,8%` | `T08`, `T09`, `T10` (mẩu nhiễu 1 frame) và `T12` (bám nhầm mép ngựa vằn 2f) |
-| **Bỏ sót (Missed)** | `≥ 3` | `—` | Nửa trái `drivable` sau SUV ở `f001–f003` & nửa phải `stop_line` dưới gầm SUV (`c03`), vạch `stop_line` ban đêm bị gắn nhầm `lane` (`c09 f014`), đoạn `road_curb` sau xe đỗ (`c02, c07`) |
-| **Tổng `ID switch` trước khi sửa** | `2` *(cặp)* | `—` | `road_curb T02 → T03` (`f012–f016`) và `road_curb T06 → T07` (`f016–f020`) do xe cắt ngang |
+| **Giữ (Accept)** | `2` | `15,4%` | `T00 drivable` (`IoU=0,95`) và `T04 road_curb` đỏ-trắng phải (`IoU=0,83`) |
+| **Sửa (Edit)** | `3` | `23,1%` | `T01 stop_line` (`IoU=0,70`), `T05 road_curb` (`IoU=0,60`), `T06 road_curb` (`IoU=0,74`) |
+| **Xoá / Bỏ (Delete)** | `8` | `61,5%` | `T03, T08, T09, T10, T12` (nhiễu 1–2f) + `T02, T07, T11` (đoạn ngắn bị vẽ lại sạch hơn) |
+| **Bỏ sót / Vẽ mới (Missed GT)** | `2` | `—` | `GT T03` (đảo bó vỉa giữa vẽ lại sạch) & `GT T06` (vạch `lane` xuyên suốt 20f) |
+| **Tổng track tận dụng được (`Giữ + Sửa`)** | `5` | `38,5%` | Tiết kiệm phần nền khó nhất (`drivable` 20f, `stop_line` 16f, bó vỉa 19f) |
 
 ---
 
@@ -84,4 +84,4 @@
 ## 5. Quyết định dùng Pre-label cho Round 1 (2 dòng lý do có số liệu)
 
 * **Quyết định:** **Sử dụng trọn bộ 10 file pre-label từ Ensemble 4 mô hình (`YOLO26x + YOLOP + SAM 3 + Mask2Former Swin-L`, 172 track)** tại `cvat_export/prelabel/` làm nền khởi điểm cho cả 4 lớp (`drivable`, `lane`, `road_curb`, `stop_line`).
-* **Lý do (kèm số liệu):** Ensemble 4 mô hình đạt tỷ lệ tận dụng **`69,2%`** trên giao lộ Ba Đình `c03` (`15,4%` giữ + `53,8%` sửa nhẹ, bắt trọn đủ 4 lớp trên cả `c01`, `c03`, `c06` và bám sắc bó vỉa đỏ-trắng `c08`), rút ngắn mạnh thời gian vẽ polygon/polyline trên 200 frame nhưng bắt buộc soát 100% track để xoá **`30,8%`** nhiễu ngắn, nối **`2` cặp `ID switch`** và sửa lỗi ám màu/nhầm `stop_line` ở cảnh đêm `c09`.
+* **Lý do (kèm số liệu đo bởi `tools/prelabel_acceptance.py`):** Trên `c03`, pre-label giữ/sửa dùng được ngay **`38,5%`** (`15,4%` giữ + `23,1%` sửa, tiêu biểu `drivable T00 IoU=0,95` và `road_curb T04 IoU=0,83`), giúp dựng nhanh khung nền 4 lớp trên 200 frame nhưng bắt buộc xoá/vẽ lại **`61,5%`** track nhiễu ngắn & bù **`2`** track (`GT T03, T06`) để tránh lệch chuẩn.
