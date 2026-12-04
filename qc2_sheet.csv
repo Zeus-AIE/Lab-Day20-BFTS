@@ -1,0 +1,7 @@
+sample_id,clip,frame,track_id,class,annotator,error_code,severity,description,action_needed
+S01,c03,f08,T01,lane,Nguyen Huy Vuong,NONE,ok,[Mau dat chuan - khong loi],None
+S02,c05,f04,T03,traffic_light,Trinh Duc Manh,QCV-22,chinh,[Vi du: mau den nhap nhay red->green->red f04-f06],Sua thuoc tinh track T03
+S03,c07,f12,T02,lane,Nguyen The Phach,QCV-21,chinh,[Vi du: doi ID sau khi bi xe may che 2 frame],Noi lai cung 1 Track ID
+S04,c09,f15,T04,drivable,La Thai Hoa,QCV-23,nhe,[Vi du: polygon giat >10px giua f14-f15],Lam muot keyframe
+S05,c10,f19,T01,traffic_sign,Phan Le Hoang Phuc,QCV-24,chinh,[Vi du: bien ra khoi khung nhung quen bat outside],Bat outside=true tai f19
+S06,c04,f01,-,dataset,Nguyen The Phach,QCD-27,nhe,[Vi du check_dataset: phat hien frame trung hoac sai ten],Kiem lai frames/ va sources.csv
