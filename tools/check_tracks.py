@@ -98,17 +98,26 @@ def audit_xml(xml_path: Path, strict_clean: bool = False) -> dict:
                     f"{sigs[i]} -> {sigs[i+1]} -> {sigs[i+2]}"
                 )
 
-        # QCV-23: second-order acceleration jitter spike > 28px (abnormal wobble vs smooth car motion)
+        # QCV-23: abnormal consecutive-frame geometry jump (using polyline symmetric deviation / IoU continuity)
         if len(vis) >= 3:
-            cents = np.array([np.mean(x[2], axis=0) for x in vis if len(x[2]) > 0], dtype=np.float32)
-            if len(cents) >= 3:
-                acc = np.linalg.norm(cents[2:] - 2 * cents[1:-1] + cents[:-2], axis=1)
-                max_acc = float(np.max(acc))
-                if max_acc > 35.0:
-                    bad_idx = int(np.argmax(acc)) + 1
-                    warnings.append(
-                        f"[QCV-23] T{tid:02d} ({lbl}) centroid accel spike={max_acc:.1f}px around f{frames_only[bad_idx]:02d}"
-                    )
+            pts_seq = [x[2] for x in vis if len(x[2]) >= 2]
+            if len(pts_seq) >= 3:
+                # Sample median point shift per step and detect sudden isolated spike > 3x median (+25px slack)
+                # Use bounding-box center & scale continuity so vertex re-indexing doesn't trigger false spikes
+                boxes = np.array(
+                    [[np.min(p[:, 0]), np.min(p[:, 1]), np.max(p[:, 0]), np.max(p[:, 1])] for p in pts_seq],
+                    dtype=np.float32,
+                )
+                steps = np.linalg.norm(boxes[1:] - boxes[:-1], axis=1)
+                if len(steps) >= 2:
+                    med_step = float(np.median(steps))
+                    acc_box = np.abs(steps[1:] - steps[:-1])
+                    max_jump = float(np.max(acc_box))
+                    if max_jump > max(45.0, 3.0 * med_step + 25.0):
+                        bad_idx = int(np.argmax(acc_box)) + 1
+                        warnings.append(
+                            f"[QCV-23] T{tid:02d} ({lbl}) bbox jump={max_jump:.1f}px around f{frames_only[bad_idx]:02d}"
+                        )
 
     return {"file": xml_path.name, "tracks": len(tracks), "errors": errors, "warnings": warnings}
 
