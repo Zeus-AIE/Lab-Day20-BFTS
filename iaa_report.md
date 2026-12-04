@@ -5,8 +5,8 @@
 **Phụ trách:** Phan Lê Hoàng Phúc (`2A202603180`, R1) → Trịnh Đức Mạnh (`2A202603167`, R2)
 
 > **Lưu ý khi đọc & so sánh:**
-> * Khi điền tab **Bảng đồng thuận** trong Sheet lớp, bắt buộc ghi rõ **loại cảnh của 2 overlap clip** (`c01: giao lộ có đèn`, `c02: hẻm / vạch mờ`).
-> * Không so trực tiếp F1 giữa hẻm ban đêm với đường lớn ban ngày; hãy so **v0 → v1 của chính nhóm mình**.
+> * Luôn ghi rõ **loại cảnh của 2 overlap clip** (`c01: giao lộ có đèn`, `c02: hẻm / vạch mờ`) khi phân tích kết quả.
+> * Tập trung so sánh mức cải thiện **v0 → v1 của chính nhóm BFTS** trên cùng 2 clip overlap.
 
 ---
 
@@ -49,7 +49,7 @@
 | **Phúc – Phách** | `[Điền sau Task 6]` | `[ px]` | `[ ]` | `[ ]` | `[ ]` |
 | **Trung bình toàn nhóm (v1)** | **`[Điền sau Task 6]`** | **`[ px]`** | **`[ ]`** | **`[ ]`** | **`[ ]`** |
 
-### 2B. Bảng tiến bộ `v0 → v1` (dùng cho Slide 3 & Memo quyết định)
+### 2B. Bảng tiến bộ `v0 → v1` (dùng cho `decision.md`)
 | Chỉ số (2 overlap clip `c01, c02`) | Trung bình v0 | Trung bình v1 | Chênh lệch (Δ) | Đạt ngưỡng? |
 |---|---:|---:|---:|---|
 | **F1 (IoU ≥ 0,5)** | `[ ]` | `[ ]` | `[ ]` | `[Có / Chưa]` |
@@ -77,4 +77,3 @@
 
 * **Hình học & đường vạch:** `[Điền sau Task 6 dựa trên kết quả đo thực tế của nhóm]`
 * **Thuộc tính & thời gian:** `[Điền sau Task 6 dựa trên kết quả đo thực tế của nhóm]`
-* **Cập nhật Sheet lớp:** Đã điền 1 dòng vào tab *Bảng đồng thuận* kèm loại cảnh của `c01` (`giao lộ có đèn`), `c02` (`hẻm / vạch mờ`) lúc `[HH:MM]`.

@@ -19,5 +19,5 @@ Rủi ro còn lại: [Điền sau Task 6: VD các ca che khuất bởi xe máy/n
 | 1 | Tổng số nhãn mẫu trong `qc2_sheet.csv` đã `≥ 60` chưa? | `N = [Điền Task 6]` | `[Đạt / Phải kiểm thêm]` |
 | 2 | Có lỗi nặng (`severity = nang`) nào không? *(Lưu ý: `QCD-25` thiếu thông tin nguồn → **Hold**; lỗi nặng khác → **Rework**)* | `L_nang = [Điền Task 6]` | `[Rework / Hold / Đạt]` |
 | 3 | Tỷ lệ lỗi chính `(L_chinh / N) × 100%` có `≤ 5%` không? (gồm cả `QCV-21,22,24` & `QCD-26`) | `[L_chinh] / [N] = [X,X]%` | `[Nếu > 5% → BẮT BUỘC Rework]` |
-| 4 | Còn ca chưa rõ đang chờ Coach duyệt (`Need info`) không? | `[Điền sau Task 5/6]` | `[Nếu còn → BẮT BUỘC Hold]` |
-| 5 | Toàn bộ nhận định trong Memo đều kèm số liệu cụ thể (tránh trừ `−5đ`)? | `[Soát trước Present]` | `[Đạt]` |
+| 4 | Còn ca bất đồng nội bộ nào chưa chốt được trong nhóm không? | `[Điền sau Task 5/6]` | `[Nếu còn → BẮT BUỘC Hold]` |
+| 5 | Toàn bộ nhận định trong Memo đều kèm số liệu cụ thể khớp báo cáo? | `[Soát trước khi push repo]` | `[Đạt]` |

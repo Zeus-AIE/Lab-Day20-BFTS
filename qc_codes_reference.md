@@ -41,5 +41,5 @@
 1. **Mẫu kiểm `< 60` nhãn** → kiểm thêm cho đủ ≥ 60.
 2. **Có từ `1` lỗi nặng (`severity = nang`) trở lên** → **`Rework`** *(riêng **`QCD-25` do thiếu thông tin nguồn** → **`Hold`** đến khi bổ sung)*.
 3. **Lỗi chính (`severity = chinh`) vượt `5%` số nhãn đã kiểm** → **`Rework`**.
-4. **Còn ca chưa rõ đang chờ Coach duyệt** (`Need info`) → **`Hold`**.
+4. **Còn ca chưa rõ chưa chốt thống nhất trong nhóm** → **`Hold`**.
 5. **Còn lại** → **`Release`**.
