@@ -14,9 +14,9 @@
 | Phiên bản | Mã Form `cr_id` *(bắt buộc)* | Mã Registry | Trạng thái Coach | Quy tắc cũ (v0) | Quy tắc mới (v1) / Hành động | Ảnh hưởng dữ liệu đã gán (lớp, số track sửa ở `c01, c02`) | Người cập nhật |
 |---|---|---|---|---|---|---|---|
 | `v0 → v1` | `[CR-Team5-01]` *(điền Task 5)* | `[EC-XXX]` | `[Approve / Need info / Reject]` | `Tạm giữ ID lane nếu khuất ≤ 4 frame` | `[Điền nguyên văn quy tắc sau Coach duyệt]` | `[Điền số track sửa trên c01, c02]` | Phan Lê Hoàng Phúc |
-| `v0 → v1` | `[CR-Team5-02]` *(điền Task 5)* | `[EC-XXX]` | `[Approve / Need info / Reject]` | `Tạm chỉ bọc đèn 3 màu, bỏ bảng đếm ngược` | `[Điền nguyên văn quy tắc sau Coach duyệt]` | `[Điền số track sửa trên c01]` | Phan Lê Hoàng Phúc |
-| `v0 → v1` | `[CR-Team5-03]` *(điền Task 5)* | `—` | `[Approve / Need info / Reject]` | `Tạm bỏ lane ở hẻm mờ c02 / giữ crosswalk occluded` | `[Điền quy tắc chốt hoặc giữ nguyên v0]` | `[Điền số track]` | Trịnh Đức Mạnh |
-| `v0 → v1` | `Loại D (không qua CR)` | `—` | `Ghi nhận dữ liệu` | `Đã cảnh báo sơ bộ ở Task 0` | `Khóa vùng không gán dải HUD đáy y ≥ 672 px & giọt nước kính clip c05 + ghi sources.csv` | `0 track lỗi trên c01, c02; áp dụng toàn bộ clip c05 (20 frame)` | Trịnh Đức Mạnh |
+| `v0 → v1` | `[CR-Team5-02]` *(điền Task 5)* | `[EC-XXX]` | `[Approve / Need info / Reject]` | `Tạm chỉ vẽ đoạn thấy chân road_curb khi xe máy đỗ che` | `[Điền nguyên văn quy tắc sau Coach duyệt]` | `[Điền số track sửa trên c02]` | Phan Lê Hoàng Phúc |
+| `v0 → v1` | `[CR-Team5-03]` *(điền Task 5)* | `—` | `[Approve / Need info / Reject]` | `Tạm nối 1 polyline stop_line + occluded khi bị che giữa` | `[Điền quy tắc chốt hoặc giữ nguyên v0]` | `[Điền số track trên c01]` | Trịnh Đức Mạnh |
+| `v0 → v1` | `Loại D (không qua CR)` | `—` | `Ghi nhận dữ liệu` | `Đã cảnh báo sơ bộ ở Task 0` | `Khóa vùng không gán dải HUD đáy y ≥ 670 px & giọt nước kính clip c05 + ghi sources.csv` | `0 track lỗi trên c01, c02; áp dụng toàn bộ clip c05 (20 frame)` | Trịnh Đức Mạnh |
 
 ---
 

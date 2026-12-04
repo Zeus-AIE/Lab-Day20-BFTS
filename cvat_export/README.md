@@ -7,8 +7,8 @@
 
 ## 0. File Pre-label sẵn sàng Import (`cvat_export/prelabel/`)
 
-Nhóm đã chạy sẵn pipeline GPU (`YOLO26x + Mask2Former Swin-Large Mapillary Vistas Panoptic`) cho toàn bộ 10 clip (`c01..c10`) và xuất chuẩn **CVAT for video 1.1**:
-* Thư mục: `cvat_export/prelabel/team5_c01_prelabel.xml` → `team5_c10_prelabel.xml` (đủ 5 lớp tối ưu: `drivable`, `lane`, `crosswalk`, `traffic_light`, `traffic_sign`; **đã lọc bỏ xe/người**, chỉ dùng để bật `occluded`).
+Nhóm đã chạy sẵn pipeline **Ensemble 4 mô hình chuyên dụng trên GPU** (`YOLO26x + YOLOP BDD100K + Meta SAM 3 + Mask2Former Swin-Large Mapillary Vistas Panoptic`) cho toàn bộ 10 clip (`c01..c10`) và xuất chuẩn **CVAT for video 1.1**:
+* Thư mục: `cvat_export/prelabel/team5_c01_prelabel.xml` → `team5_c10_prelabel.xml` (tổng **136 track**, đủ đúng **4 lớp chọn**: `drivable`, `lane`, `road_curb`, `stop_line`; **đã lọc bỏ xe/người**, chỉ dùng để bật `occluded`).
 * **Cách import vào CVAT:** Vào Task trên CVAT → **Actions → Upload annotations → CVAT 1.1** → chọn đúng file `team5_cXX_prelabel.xml`.
 * *(Với 2 overlap clip `c01`, `c02`: import `team5_c01_prelabel.xml` và `team5_c02_prelabel.xml` làm nền khởi điểm giống nhau cho cả 3 task riêng của Vượng, Mạnh, Phách, sau đó mỗi người tự sửa độc lập và không nhìn bài nhau.)*
 

@@ -56,7 +56,7 @@ Lab_Day20_Team5/
 ├── guideline_v1.md           # Mục 2: → xuất thành guideline_v1.pdf (gắn CR-ID)
 ├── changelog.md              # Mục 2: Nhật ký v0 → v1 (MỖI dòng bắt buộc ghi mã form cr_id)
 ├── cvat_export/              # Mục 3: File CVAT for video 1.1 (.xml) của từng clip
-│   ├── prelabel/             # 10 file XML pre-label sẵn (YOLO26x + Mask2Former Swin-L)
+│   ├── prelabel/             # 10 file XML pre-label 4 lớp (YOLO26x + YOLOP + SAM 3 + Mask2Former Swin-L)
 │   └── README.md             # Hướng dẫn import pre-label & quy ước tên file
 ├── iaa_report.md             # Mục 4: Đồng thuận v0 & v1 (F1, polyline px, Kappa, ID switch, Flicker)
 ├── prelabel_report.md        # Mục 5: Model GPU, giữ/sửa/xóa/bỏ sót, 3 chỗ sai/bỏ sót trên c03

@@ -253,39 +253,39 @@
       </div>
       <div class="kpi">
         <div class="lbl">Giữ (Accept)</div>
-        <div class="val">30%</div>
-        <div class="sub">3/10 track đầu <code>c03</code> đúng hẳn</div>
+        <div class="val">12,5%</div>
+        <div class="sub">1/8 track <code>c03</code> (<code>road_curb</code> trái 20/20f)</div>
       </div>
       <div class="kpi">
         <div class="lbl">Sửa (Edit)</div>
-        <div class="val">50%</div>
-        <div class="sub">5/10 track sửa mép / nối ID / màu đèn</div>
+        <div class="val">62,5%</div>
+        <div class="sub">5/8 track nắn <code>drivable</code> / nối <code>stop_line</code>, <code>curb</code></div>
       </div>
       <div class="kpi">
         <div class="lbl">Xoá &amp; Bỏ sót</div>
-        <div class="val">20% / ≥ 3</div>
-        <div class="sub">2/10 xoá nhiễu · ≥ 3 bỏ sót · 1 ID switch</div>
+        <div class="val">25% / ≥ 3</div>
+        <div class="sub">2/8 xoá nhiễu ngắn · ≥ 3 bỏ sót · 2 ID switch</div>
       </div>
     </div>
 
     <div class="grid-2">
       <div class="card blue">
-        <h3>Thu thập, Lọc clip &amp; 5 lớp tối ưu (<code>sources.csv</code>)</h3>
+        <h3>Thu thập, Lọc clip &amp; 4 lớp cốt lõi (<code>sources.csv</code>)</h3>
         <ul>
           <li><b>Loại cảnh (10 clip, 1280 px):</b> 3 giao lộ đèn · 2 vạch rõ · 2 hẻm/vạch mờ · 3 nhiều biển (có 1 clip ban đêm <code>c09</code>).</li>
           <li><b>Clip đã loại ở Task 0:</b> Loại 5 clip thử nghiệm ban đầu (đường chợ quá đông, camera dính tay lái/vô lăng, cao tốc thưa phần tử).</li>
-          <li><b>5 lớp chọn &amp; vùng không gán:</b> <code>drivable, lane, traffic_light, traffic_sign, crosswalk</code>; bỏ HUD GPS/tốc độ 70mai (<code>c05</code>), gương (<code>c09</code>).</li>
-          <li><b>Model pre-label (trên <code>c03</code>):</b> <code>YOLO26x + Mask2Former Swin-L Mapillary Panoptic</code> (18 track, <code>1</code> ID switch).</li>
+          <li><b>4 lớp chọn &amp; vùng không gán:</b> <code>drivable, lane, road_curb, stop_line</code>; bỏ HUD GPS/tốc độ 70mai (<code>c05</code>), gương (<code>c09</code>).</li>
+          <li><b>Ensemble 4 model (trên <code>c03</code>):</b> <code>YOLO26x + YOLOP + SAM 3 + Mask2Former Swin-L</code> (136 track / 10 clip; 8 track trên <code>c03</code>).</li>
         </ul>
       </div>
       <div class="card warn">
         <h3>3 chỗ model sai/bỏ sót trên cảnh VN &amp; Chốt Round 1</h3>
         <ol>
-          <li><code>c03 f007–f020</code>: người đi bộ che cắt đôi <code>crosswalk</code> (đứt <code>T01→T02</code>) &amp; mất nửa phải.</li>
-          <li><code>c03 f007</code> &amp; <code>c01</code>: bắt nhầm vòm đèn hoa đường phố (<code>T11–T12</code>) &amp; bảng đếm ngược LED (<code>c01 T28</code>) thành <code>traffic_sign</code>.</li>
-          <li><code>c03 T05–T06</code>: nhầm/khuyết thuộc tính màu đèn dưới bóng râm và sót biển phụ nhỏ góc xa.</li>
+          <li><code>c03 f001–f020</code>: người đi bộ &amp; bóng cây cắt ngang <code>stop_line</code> (đứt <code>T01→T02</code>) và che nửa phải vạch dừng.</li>
+          <li><code>c03 T03→T04</code> &amp; <code>c02/c07</code>: xe máy chạy cắt hoặc đỗ kín lề làm đứt track <code>road_curb</code> thành nhiều đoạn ngắn.</li>
+          <li><code>c02</code> &amp; <code>c10</code>: vạch <code>lane</code> quá mờ ở hẻm Đà Lạt bị bỏ sót và các nét vạch đứt dài dễ tách mảnh.</li>
         </ol>
-        <p style="margin-top:8px;"><b>Chốt Round 1:</b> Tận dụng 80% khung (30% giữ + 50% sửa) từ XML pre-label, review 100% track để xoá 20% nhiễu &amp; khử lỗi thuộc tính.</p>
+        <p style="margin-top:8px;"><b>Chốt Round 1:</b> Tận dụng 75% khung (12,5% giữ + 62,5% sửa) từ Ensemble 4 model, review 100% track để xoá 25% nhiễu &amp; nối ID.</p>
       </div>
     </div>
   </div>
@@ -487,7 +487,7 @@
       <div class="card blue">
         <h3>Edge Case #2 · <span class="ph">[CR-TeamX-02]</span> <span class="pill"><span class="ph">[Approve / Need info]</span></span></h3>
         <ul>
-          <li><b>Bằng chứng:</b> <code><span class="ph">[c02 f08–f15]</span></code> · Lớp: <code><span class="ph">[traffic_light]</span></code></li>
+          <li><b>Bằng chứng:</b> <code><span class="ph">[c02 f08–f15]</span></code> · Lớp: <code><span class="ph">[road_curb / stop_line]</span></code></li>
           <li><b>Phân loại:</b> <span class="ph">[Loại B / Loại C]</span></li>
           <li><b>Hai cách hiểu khác nhau:</b> <span class="ph">[Mô tả ngắn]</span></li>
           <li><b>Quy tắc đề xuất (v1):</b> <span class="ph">[Quy tắc cụ thể]</span></li>

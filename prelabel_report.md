@@ -5,63 +5,78 @@
 
 ---
 
-## 1. Kiến trúc Model Pre-label GPU & File xuất CVAT
+## 1. Kiến trúc Ensemble 4 Mô hình chuyên dụng + SAM 3 (RTX 3060 6 GB)
 
-* **File XML xuất sẵn chuẩn CVAT for video 1.1:** `cvat_export/prelabel/team5_c03_prelabel.xml` *(cùng trọn bộ `c01..c10`, đã lọc sạch xe/người — chỉ dùng hộp xe/người nội bộ để bật cờ `occluded`, ảnh xem trước làm mờ `QCD-26` tại `evidence_blurred/c03_prelabel_overlay_blurred.jpg`)*.
-* **Ghi chú kỹ thuật chọn model (trên RTX 3060 6 GB):** Với `SAM 3` (`facebook/sam3`), repo Hugging Face hiện đặt khóa duyệt thủ công (*gated*, chưa có `HF_TOKEN`), nên nhóm chạy tổ hợp mạnh nhất chuyên cho **dữ liệu giao thông** (`low_vram_fallback_used = false`, độ phân giải gốc `736×1280`):
+* **File XML xuất sẵn chuẩn CVAT for video 1.1:** Trọn bộ **10 clip** (`cvat_export/prelabel/team5_c01_prelabel.xml` → `team5_c10_prelabel.xml`), tổng **`136` track** (`drivable`: 10, `lane`: 68, `road_curb`: 55, `stop_line`: 3), đã lọc sạch xe/người (chỉ dùng nội bộ để bật `occluded` và loại khỏi mặt đường). Ảnh xem trước làm mờ `QCD-26` tại `evidence_blurred/c03_prelabel_overlay_blurred.jpg`.
+* **Chạy tuần tự 4 Stage an toàn VRAM (`low_vram_fallback_used = false`, `SAM 3 imgsz = 784` FP16, `Mask2Former 736×1280` FP16):**
 
-| Hạng mục | Model sử dụng thực tế | Lớp phủ trên Road v2.0 | Hạn chế đặc thù trên cảnh Việt Nam |
+| Stage | Mô hình chuyên dụng | Chuyên môn theo lớp Road v2.0 | Cơ chế hợp nhất & Hạn chế trên cảnh Việt Nam |
 |---|---|---|---|
-| **Stage A — Detector đầu bảng** | `YOLO26x` (`yolo26x.pt`, `imgsz=1280`, CUDA) | `traffic_light` (COCO 9), `stop_sign` (COCO 11), bộ bắt vật che khuất (xe máy/ô tô/người) | Không đọc được màu đèn; biển Việt Nam ngoài `stop sign` không có trong COCO |
-| **Stage B — Backbone giao thông** | `facebook/mask2former-swin-large-mapillary-vistas-panoptic` *(216M tham số, pretrain 25k ảnh đường phố Mapillary Vistas)* | Phủ cả **5 lớp tối ưu**: `drivable`, `lane`, `crosswalk`, `traffic_light`, `traffic_sign` (mặt trước) | Bị đứt track `crosswalk` khi đoàn người đi bộ băng ngang; hay nhận nhầm đèn hoa trang trí đường (`c03`) hoặc bảng số đếm ngược LED (`c01`) thành `traffic_sign` |
-| **Thuật toán nối Track** | Hungarian matching (`scipy.optimize.linear_sum_assignment`) + lọc flicker HSV ≥ 3 frame | Liên kết qua 20 frame (`f001..f020`) | Tách track khi che khuất đột ngột giữa 2 frame; không xuất được vạch ngắt/làn phụ ở ngã tư rộng không sơn vạch giữa |
+| **Stage A** | `YOLO26x` (`yolo26x.pt`, `imgsz=1280`, CUDA) | Bắt vật cản động (`person/car/motorcycle/bus/truck`) — **không xuất nhãn** | Chỉ dùng tính cờ `occluded=true` và trừ vật cản khỏi vùng đường |
+| **Stage B** | `YOLOP` (`hustvl/YOLOP`, pretrain **100k ảnh BDD100K**) | Chuyên gia **Drivable Area (`da_seg`)** + **Lane Line (`ll_seg`)** & vạch ngang trước giao lộ | Vá vùng vạch đứt/bóng râm/đêm (`c09`) và bắt vạch `stop_line` trước ngựa vằn (`c03`); phải trừ mép `road_curb` vì BDD100K coi mép lề là lane |
+| **Stage C** | **Meta `SAM 3`** (`sam3.pt`, `imgsz=784`, FP16) | Phân đoạn ngữ nghĩa mở theo từng prompt (`drivable road surface`, `road curb`, `lane marking`, `white stop line`) | Bó vỉa `road_curb` siêu mượt (đạt `conf 0,90–0,93` cả ngày `c01` lẫn đêm `c09`); phải trừ vùng `Crosswalk` của Mapillary để không nhầm vạch ngựa vằn thành `lane` |
+| **Stage D** | `Mask2Former Swin-Large` (`mapillary-vistas-panoptic`, 216M, 25k ảnh đường phố) | Xương sống panoptic (`Road`, `Curb/Curb Cut`, `Barrier`, `Lane Marking`, `Crosswalk`, `Traffic Light`) | Giữ ranh giới mặt đường rộng tại giao lộ, tách chính xác `Crosswalk` & `Traffic Light` để khóa hình học `stop_line` (`≤ 4,5°`), nối track qua 20 frame bằng Hungarian matching |
+
+### Tổng hợp số track 4-Model Ensemble trên toàn bộ 10 clip (`136` track)
+
+| Clip | Cảnh | `drivable` | `lane` | `road_curb` | `stop_line` | Tổng track |
+|---|---|---:|---:|---:|---:|---:|
+| `c01` *(overlap)* | Giao lộ Huế | `1` | `5` | `4` | `1` | **`11`** |
+| `c02` *(overlap)* | Phố dốc Đà Lạt (vạch mờ) | `1` | `10` | `7` | `0` | **`18`** |
+| **`c03`** *(Task 2)* | **Giao lộ TP. HCM** | **`1`** | **`0`** | **`5`** | **`2`** | **`8`** |
+| `c04` | Cầu Nhật Tân (vạch rõ) | `1` | `6` | `2` | `0` | **`9`** |
+| `c05` | Đà Nẵng (dashcam 70mai) | `1` | `5` | `9` | `0` | **`15`** |
+| `c06` | Hà Nội (dưới tuyến metro) | `1` | `7` | `2` | `0` | **`10`** |
+| `c07` | Phố Đà Lạt (vạch mờ) | `1` | `8` | `5` | `0` | **`14`** |
+| `c08` | Giao lộ Hải Phòng | `1` | `10` | `7` | `0` | **`18`** |
+| `c09` | Đà Nẵng ban đêm | `1` | `1` | `8` | `0` | **`10`** |
+| `c10` | Đại lộ biển Nha Trang | `1` | `16` | `6` | `0` | **`23`** |
+| **Tổng cộng** | **10 clip × 20 frame = 200f** | **`10`** | **`68`** | **`55`** | **`3`** | **`136`** |
 
 ---
 
-## 2. Bảng Review 10 Track đầu tiên trên `c03` (`T00`–`T09`, 18 track tổng cộng)
+## 2. Bảng Review toàn bộ 8 Track trên clip đánh giá `c03` (`T00`–`T07`)
 
-*(Đánh giá sơ bộ từ ảnh `evidence_blurred/c03_prelabel_overlay_blurred.jpg` — khi vào CVAT ở Task 2, Vượng/Mạnh/Phách xác nhận lại từng track trước khi bắt đầu Round 1.)*
+*(Đánh giá trực quan từ ảnh `evidence_blurred/c03_prelabel_overlay_blurred.jpg` — khi mở CVAT ở Task 2, Vượng/Mạnh/Phách xác nhận lại từng track trước khi bắt đầu Round 1.)*
 
-| Track ID | Lớp nhãn | Khoảng frame | Người review | Phân loại sơ bộ (`giữ` / `sửa` / `xoá`) | `ID switch` trước khi sửa | Ghi chú lỗi thực tế trên `c03` |
+| Track ID | Lớp nhãn | Khoảng frame | Người review | Phân loại (`giữ` / `sửa` / `xoá`) | `ID switch` trước khi sửa | Ghi chú lỗi thực tế trên `c03` |
 |---:|---|---|---|---|---:|---|
-| `T00` | `drivable` | `f001–f020` (20f) | Nguyễn Huy Vượng | `sửa` | `0` | Ôm mặt đường tốt nhưng mép polygon cần nắn mượt quanh chân người đi bộ từ `f007–f020` |
-| `T01` | `crosswalk` | `f001–f007` (6f) | Nguyễn Huy Vượng | `sửa` | `1` *(đứt sang `T02`)* | Bị đứt track ngay `f007→f008` khi người đi bộ mặc áo trắng bước qua giữa vạch |
-| `T02` | `crosswalk` | `f008–f020` (12f) | Nguyễn Huy Vượng | `sửa` | `0` *(gộp vào `T01`)* | Nửa sau của chính `crosswalk T01`; phải nối lại cùng ID `T01` và mở rộng polygon + `occluded=true` |
-| `T03` | `traffic_light` | `f006–f010` (3f) | Trịnh Đức Mạnh | `xoá` | `0` | Hộp nhiễu ngắn 3 frame ở cụm đèn nền xa bên trái, không đạt ngưỡng kích thước/độ rõ |
-| `T04` | `traffic_light` | `f001–f020` (20f) | Trịnh Đức Mạnh | `giữ` | `0` | Bắt chuẩn hộp đèn giao thông bên trái suốt 20 frame |
-| `T05` | `traffic_light` | `f001–f020` (20f) | Trịnh Đức Mạnh | `sửa` | `0` | Đúng hộp đèn mép phải nhưng thuộc tính gán `color=red` cần sửa về `off`/`unknown` |
-| `T06` | `traffic_light` | `f001–f020` (20f) | Trịnh Đức Mạnh | `sửa` | `0` | Đúng hộp đèn giữa bên trái nhưng `color=unknown` (chưa đọc được bóng xanh đang sáng) |
-| `T07` | `traffic_light` | `f001–f020` (20f) | Nguyễn Thế Phách | `giữ` | `0` | Bắt chuẩn đèn đỏ cột xa suốt 20 frame |
-| `T08` | `traffic_light` | `f001–f020` (20f) | Nguyễn Thế Phách | `giữ` | `0` | Bắt chuẩn hộp đèn xanh dưới cột trái suốt 20 frame |
-| `T09` | `traffic_sign` | `f005` (1f) | Nguyễn Thế Phách | `xoá` | `0` | Nhiễu giả chỉ xuất hiện 1 frame đơn lẻ |
+| `T00` | `drivable` | `f001–f020` (20f) | Nguyễn Huy Vượng | `sửa` | `0` | Bám mặt đường rất sát quanh 5 người đi bộ, chỉ cần nắn mượt nhẹ vài đỉnh nhỏ gần bàn chân ở `f014–f020` |
+| `T01` | `stop_line` | `f001–f008` (7f) | Nguyễn Huy Vượng | `sửa` | `1` *(đứt sang `T02`)* | Bắt chuẩn vạch dừng ngang trắng phía dưới vạch qua đường, nhưng đứt đoạn ở `f009–f011` và cần kéo dài sang phải |
+| `T02` | `stop_line` | `f012–f018` (5f) | Nguyễn Huy Vượng | `sửa` | `0` *(gộp vào `T01`)* | Phần tiếp nối của chính vạch dừng `T01`; cần nối về 1 ID duy nhất `T01` + bật `occluded=true` khi bị che |
+| `T03` | `road_curb` | `f001–f005` (5f) | Trịnh Đức Mạnh | `sửa` | `1` *(đứt sang `T04`)* | Bắt đúng mép bó vỉa ngang phía xa bên phải giao lộ nhưng đứt track khi dòng xe máy cắt ngang |
+| `T04` | `road_curb` | `f003–f008` (6f) | Trịnh Đức Mạnh | `sửa` | `0` *(gộp vào `T03`)* | Đoạn tiếp nối của bó vỉa xa `T03` trong lúc bị xe máy che khuất (`occluded=true`) |
+| `T05` | `road_curb` | `f015–f017` (3f) | Nguyễn Thế Phách | `xoá` | `0` | Mẩu bó vỉa ngắn 3 frame ở mép xa bị che bởi đoàn xe máy, độ tin cậy thấp |
+| `T06` | `road_curb` | `f001–f020` (20f) | Trịnh Đức Mạnh | `giữ` | `0` | Bám cực sát dọc chân bó vỉa góc trái suốt cả 20/20 frame (`SAM 3 + Mapillary`) — không cần chỉnh |
+| `T07` | `road_curb` | `f018–f019` (2f) | Nguyễn Thế Phách | `xoá` | `0` | Đoạn nhiễu ngắn 2 frame ở mép xa góc phải gần chân người đi bộ |
 
-*(Lưu ý khi soát tiếp các track `T10–T17` trên `c03`: `T11–T12` ở `f007` bọc nhầm dải cổng đèn hoa trang trí đường phố vào thành hộp `traffic_sign (danger/prohibitory)` rất rộng; trên `c01`, `T28` nhận nhầm bảng số đếm ngược LED đỏ thành `traffic_sign`.)*
+*(Đối chiếu nhanh trên clip overlap `c01` — 11 track: `T00 drivable` 20f, `T01 stop_line` 20f, `T04 road_curb` trái 20f, `T03 road_curb` phải 17f và 3 vạch `lane` chính bám chuẩn gần như trọn vẹn cả 20 frame.)*
 
 ---
 
 ## 3. Tổng hợp số liệu Pre-label Acceptance (`prelabel_acceptance`)
 
-> **Kết quả trung thực trên cảnh Việt Nam:** Tỉ lệ cần chỉnh sửa (`50%`) và xoá nhiễu (`20%`) cho thấy không thể giữ nguyên pre-label mà không review — nếu `sửa = 0%`, IAA sẽ cao giả tạo vì cùng giữ sai số của model.
+> **Kết quả trung thực trên cảnh Việt Nam (`c03`, 8/8 track):** Tận dụng được **`75,0%`** (`12,5%` giữ + `62,5%` sửa) và vẫn phải xoá **`25,0%`** track nhiễu ngắn + nối **`2` cặp `ID switch`** — chứng minh bắt buộc phải review 100% track để tránh IAA cao giả.
 
-| Chỉ số (trên 10 track đầu `T00–T09` của `c03`) | Số lượng | Tỉ lệ (%) | Ghi chú |
+| Chỉ số (toàn bộ `8` track của `c03`) | Số lượng | Tỉ lệ (%) | Ghi chú |
 |---|---:|---:|---|
-| **Giữ (Accept)** | `3` | `30%` | `T04`, `T07`, `T08` đúng cả hộp lẫn trạng thái |
-| **Sửa (Edit)** | `5` | `50%` | `T00` (nắn mép), `T01–T02` (nối ID crosswalk bị người che), `T05–T06` (sửa thuộc tính màu đèn) |
-| **Xoá (Delete)** | `2` | `20%` | `T03`, `T09` nhiễu giả ngắn 1–3 frame |
-| **Bỏ sót (Missed)** | `≥ 3` | `—` | Các biển chỉ dẫn phụ nhỏ/lệch góc xa và phần nửa phải `crosswalk` khi bị 4 người đi bộ che kín |
-| **Tổng `ID switch` trước khi sửa** | `1` *(cặp)* | `—` | `crosswalk T01 → T02` đứt ngay tại `f007→f008` do người đi bộ băng ngang |
+| **Giữ (Accept)** | `1` | `12,5%` | `T06` (`road_curb` trái chuẩn suốt 20/20 frame) |
+| **Sửa (Edit)** | `5` | `62,5%` | `T00` (nắn nhẹ mép `drivable`), `T01–T02` (nối `stop_line`), `T03–T04` (nối `road_curb` xa) |
+| **Xoá (Delete)** | `2` | `25,0%` | `T05`, `T07` mẩu bó vỉa nhiễu ngắn 2–3 frame ở mép xa |
+| **Bỏ sót (Missed)** | `≥ 3` | `—` | Nửa phải `stop_line` bị bóng cây/chân người đi bộ che (`c03`), đoạn `road_curb` góc dưới phải & sau hàng xe máy đỗ kín (`c02, c07`), vạch `lane` rất mờ (`c02`) |
+| **Tổng `ID switch` trước khi sửa** | `2` *(cặp)* | `—` | `stop_line T01 → T02` (`f008→f012`) và `road_curb T03 → T04` (`f005→f008`) do người đi bộ & xe máy cắt ngang |
 
 ---
 
 ## 4. Ba chỗ model bỏ sót / sai điển hình trên cảnh Việt Nam (đưa vào `edge_cases.csv`)
 
-1. **Chỗ lỗi #1 (`crosswalk` bị chia mảnh & mất nửa phải khi người đi bộ che):** Clip `c03`, Frame `f007–f020`, Lớp `crosswalk`: đoàn người đi bộ băng qua vạch qua đường làm `Mask2Former` đứt mask ở giữa → gây `ID switch` (`T01→T02`) và bỏ sót phần nửa phải vạch bị che gần hết (đưa vào `EC-03`).
-2. **Chỗ lỗi #2 (Nhận nhầm cổng đèn hoa đường phố & bảng đếm ngược; sót biển Việt Nam phụ):** Clip `c03` (`f007`, `T11–T12`) bắt nhầm vòm đèn hoa trang trí vàng giữa đường thành `traffic_sign`; clip `c01` (`T28`) nhận nhầm bảng số đếm ngược LED đỏ cạnh đèn giao thông thành `traffic_sign (prohibitory)` (đưa vào `EC-02`).
-3. **Chỗ lỗi #3 (Sai màu đèn `traffic_light` dưới bóng râm/ngược sáng & sót biển góc nghiêng):** Clip `c03` (`f001–f020`), `T05` và `T06`: hộp bắt chuẩn nhưng bộ lọc HSV đọc nhầm hoặc trả về `unknown`, đồng thời một số biển nhỏ dưới tán cây ven đường ở góc xa chưa đạt ngưỡng area của model.
+1. **Chỗ lỗi #1 (`stop_line` bị cắt đoạn & mất nửa phải dưới bóng cây/chân người đi bộ):** Clip `c03`, Frame `f001–f020`, Lớp `stop_line`: dòng người đi bộ và bóng râm che nửa phải vạch dừng làm track bị ngắt thành `T01` (`f001–f008`) và `T02` (`f012–f018`) và mới phủ phần bên trái (đưa vào `EC-03`).
+2. **Chỗ lỗi #2 (`road_curb` bị đứt track khi xe máy cắt ngang hoặc đỗ kín vỉa hè):** Clip `c03` (`f001–f008`, `T03→T04`) và `c02`/`c07` (xe máy đỗ kín lề phải Đà Lạt): dù `SAM 3` làm mượt bó vỉa rõ rệt, các đoạn bị đoàn xe máy che hoàn toàn vẫn bị tách thành nhiều mảnh ngắn (đưa vào `EC-02`).
+3. **Chỗ lỗi #3 (Vạch `lane` mờ/phai trên đường hẻm cũ & phân mảnh vạch đứt):** Clip `c02` (Đà Lạt vạch mờ) và `c10` (đại lộ nhiều đoạn vạch đứt): một số nét sơn quá mờ bị bỏ sót hoặc từng nét vạch đứt liền kề bị tách thành nhiều track nhỏ rời rạc (đưa vào `EC-01`, `EC-04`).
 
 ---
 
 ## 5. Quyết định dùng Pre-label cho Round 1 (2 dòng lý do có số liệu)
 
-* **Quyết định:** **Dùng toàn bộ 10 file pre-label (`cvat_export/prelabel/team5_cXX_prelabel.xml`) làm khung khởi điểm cho cả 5 lớp**, ưu tiên giữ/nắn lại hình học của `drivable`, `crosswalk`, `traffic_light`, `lane` và soát kỹ mọi hộp `traffic_sign`.
-* **Lý do (kèm số liệu):** Model SOTA `YOLO26x + Mask2Former Swin-L (Mapillary Vistas)` tận dụng được **`80%` track (`30%` giữ nguyên + `50%` sửa nhẹ)** cho khung thô trên `c03`, giúp tiết kiệm thời gian vẽ tay 200 frame trong 30′, nhưng bắt buộc phải xoá **`20%`** track nhiễu, sửa `1` cặp `ID switch` lớn trên `crosswalk` và tự bổ sung **`≥ 3`** đối tượng bị che/bỏ sót.
+* **Quyết định:** **Sử dụng trọn bộ 10 file pre-label từ Ensemble 4 mô hình (`YOLO26x + YOLOP + SAM 3 + Mask2Former Swin-L`, 136 track)** tại `cvat_export/prelabel/` làm nền khởi điểm cho cả 4 lớp (`drivable`, `lane`, `road_curb`, `stop_line`).
+* **Lý do (kèm số liệu):** Ensemble 4 mô hình đạt tỷ lệ tận dụng **`75,0%`** trên giao lộ đông người `c03` (`12,5%` giữ + `62,5%` sửa nhẹ, riêng cầu `c04` và giao lộ `c01` bắt sạch 0 vạch dừng giả), giúp tiết kiệm thời gian vẽ tay polygon/polyline trên 200 frame trong 30′, nhưng bắt buộc soát 100% track để xoá **`25,0%`** nhiễu ngắn, nối **`2` cặp `ID switch`** và vẽ bù **`≥ 3`** đoạn bị che/bỏ sót.
