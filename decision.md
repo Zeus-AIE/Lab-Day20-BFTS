@@ -5,8 +5,8 @@
 ```text
 Nhóm: Nhóm BFTS (AI20K K5)   Guideline: v1   Ngày: 2026-12-05   Dữ liệu: 10 clip / 200 frame (0 tự quay, 10 YouTube học tập phi thương mại — GV cho phép; đạt 100% QCD-25 & QCD-27)
 Mẫu kiểm: 72 nhãn (≥ 60, +3 audit QCD-25..27) · lỗi nặng: 0 · lỗi chính: 2,78% (2/72) · lỗi nhẹ: 3 (4,17%) · lỗi dữ liệu (QCD): 0
-Đồng thuận (2 overlap clip c01, c02): F1 0,523 → 0,928 (+0,405), kappa 0,775 → 0,938 (+0,163), ID switch 0 → 0, flicker 0,81% → 0,00%, vs Team-Gold F1 = 0,964 (13,0/13đ)
-Quyết định: Release — lý do: Mẫu kiểm 72 nhãn ≥ 60 (0 người tự chấm bài mình), 0 lỗi nặng, lỗi chính 2,78% ≤ 5%, 0 lỗi QCD, F1 vs Team-Gold 0,964 ≥ 0,85, và 3/3 phiếu CR-BFTS đã Approve (0 Hold).
+Đồng thuận (2 overlap clip c01, c02): F1 0,523 → 0,935 (+0,412), kappa 0,775 → 0,945 (+0,170), ID switch 0 → 0, flicker 0,81% → 0,00%, vs Team-Gold F1 = 0,962 (13,0/13đ)
+Quyết định: Release — lý do: Mẫu kiểm 72 nhãn ≥ 60 (0 người tự chấm bài mình), 0 lỗi nặng, lỗi chính 2,78% ≤ 5%, 0 lỗi QCD, F1 vs Team-Gold 0,962 ≥ 0,85, và 3/3 phiếu CR-BFTS đã Approve (0 Hold).
 Rủi ro còn lại: Một số đoạn road_curb bị hàng xe đỗ che > 30% ở phố vạch mờ (c07 f07) và chuyển tiếp vạch dừng/làn dưới bóng đổ hoặc xe SUV che tại giao lộ đông (c01, c03, c06).
 ```
 
