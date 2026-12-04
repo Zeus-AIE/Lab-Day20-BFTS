@@ -22,7 +22,7 @@
 ---
 
 ## Kiểm tra phân bổ yêu cầu bài lab
-* **Tổng số frame:** `10 clip × 20 frame = 200 ảnh JPG` (tất cả `1280×720 px`, đặt tên `team5_cXX_001.jpg` → `020.jpg`, không frame trùng).
+* **Tổng số frame:** `10 clip × 20 frame = 200 ảnh JPG` (tất cả `1280×720 px`, đặt tên `bfts_cXX_001.jpg` → `020.jpg`, không frame trùng).
 * **Phủ đủ 4 loại cảnh:**
   * Giao lộ có đèn (`giao lo co den`): **3 clip** (`c01`, `c03`, `c09`) — yêu cầu `≥ 2` ✓
   * Đường có vạch rõ (`duong co vach ro`): **2 clip** (`c04`, `c10`) — yêu cầu `≥ 2` ✓

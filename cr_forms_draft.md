@@ -22,8 +22,8 @@
 
 | Cột Google Form | Nội dung chuẩn bị điền |
 |---|---|
-| `cr_id` | *(Mã tự sinh trên Sheet sau khi gửi, VD: `CR-Team5-01` — chép vào `changelog.md` & `edge_cases.csv`)* |
-| `team` | `Nhóm 5 (AI20K K5)` |
+| `cr_id` | *(Mã tự sinh trên Sheet sau khi gửi, VD: `CR-BFTS-01` — chép vào `changelog.md` & `edge_cases.csv`)* |
+| `team` | `Nhóm BFTS (AI20K K5)` |
 | `proposer` | `Lã Thái Hòa` |
 | `evidence` | `c01 f01–f20 (ảnh đã làm mờ biển số & mặt người: evidence_blurred/c01_f007_blurred.jpg)` |
 | `current_rule` | `guideline_v0 mục 3.2: "Bị che ≤ 4 frame (0,8 s) và chắc chắn cùng vật thể → giữ ID cũ, bật occluded=true; > 4 frame thì ngắt track."` |
@@ -38,8 +38,8 @@
 
 | Cột Google Form | Nội dung chuẩn bị điền |
 |---|---|
-| `cr_id` | *(Mã tự sinh, VD: `CR-Team5-02`)* |
-| `team` | `Nhóm 5 (AI20K K5)` |
+| `cr_id` | *(Mã tự sinh, VD: `CR-BFTS-02`)* |
+| `team` | `Nhóm BFTS (AI20K K5)` |
 | `proposer` | `Phan Lê Hoàng Phúc` |
 | `evidence` | `c02 f01–f20 (ảnh đã làm mờ biển số & mặt người: evidence_blurred/c02_f007_blurred.jpg)` |
 | `current_rule` | `guideline_v0 EC-02: "Tạm chỉ vẽ đoạn thấy chân bó vỉa road_curb, bật occluded=true nếu bị che ngắn."` |
@@ -54,8 +54,8 @@
 
 | Cột Google Form | Nội dung chuẩn bị điền |
 |---|---|
-| `cr_id` | *(Mã tự sinh, VD: `CR-Team5-03`)* |
-| `team` | `Nhóm 5 (AI20K K5)` |
+| `cr_id` | *(Mã tự sinh, VD: `CR-BFTS-03`)* |
+| `team` | `Nhóm BFTS (AI20K K5)` |
 | `proposer` | `Trịnh Đức Mạnh` |
 | `evidence` | `c03 f01–f20 (ảnh đã làm mờ mặt người & biển số: evidence_blurred/c03_f014_blurred.jpg)` *(kèm đối chiếu giao lộ Huế `c01_f007_blurred.jpg`)* |
 | `current_rule` | `guideline_v0 EC-03: "Tạm nối stop_line thành 1 polyline xuyên suốt + occluded=true khi bị xe máy/người che giữa."` |

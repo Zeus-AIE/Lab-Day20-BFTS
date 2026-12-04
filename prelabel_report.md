@@ -1,13 +1,13 @@
 # BÁO CÁO ĐÁNH GIÁ PRE-LABEL (TASK 2)
 
-**Nhóm:** `Nhóm 5 (AI20K K5)` · **Ngày:** `2026-12-04` · **Clip đánh giá:** `c03` (`TP. Hồ Chí Minh — giao lộ có đèn`, 20 frame `1280×720`)  
+**Nhóm:** `Nhóm BFTS (AI20K K5)` · **Ngày:** `2026-12-04` · **Clip đánh giá:** `c03` (`TP. Hồ Chí Minh — giao lộ có đèn`, 20 frame `1280×720`)  
 **Phụ trách tổng hợp:** Phan Lê Hoàng Phúc (`2A202603180`) · **Chạy model GPU:** Trịnh Đức Mạnh (`2A202603167`) · **Reviewer kiểm:** Lã Thái Hòa (`2A202603069`)
 
 ---
 
 ## 1. Kiến trúc Ensemble 4 Mô hình chuyên dụng + SAM 3 (RTX 3060 6 GB)
 
-* **File XML xuất sẵn chuẩn CVAT for video 1.1:** Trọn bộ **10 clip** (`cvat_export/prelabel/team5_c01_prelabel.xml` → `team5_c10_prelabel.xml`), tổng **`136` track** (`drivable`: 10, `lane`: 68, `road_curb`: 55, `stop_line`: 3), đã lọc sạch xe/người (chỉ dùng nội bộ để bật `occluded` và loại khỏi mặt đường). Ảnh xem trước làm mờ `QCD-26` tại `evidence_blurred/c03_prelabel_overlay_blurred.jpg`.
+* **File XML xuất sẵn chuẩn CVAT for video 1.1:** Trọn bộ **10 clip** (`cvat_export/prelabel/bfts_c01_prelabel.xml` → `bfts_c10_prelabel.xml`), tổng **`136` track** (`drivable`: 10, `lane`: 68, `road_curb`: 55, `stop_line`: 3), đã lọc sạch xe/người (chỉ dùng nội bộ để bật `occluded` và loại khỏi mặt đường). Ảnh xem trước làm mờ `QCD-26` tại `evidence_blurred/c03_prelabel_overlay_blurred.jpg`.
 * **Chạy tuần tự 4 Stage an toàn VRAM (`low_vram_fallback_used = false`, `SAM 3 imgsz = 784` FP16, `Mask2Former 736×1280` FP16):**
 
 | Stage | Mô hình chuyên dụng | Chuyên môn theo lớp Road v2.0 | Cơ chế hợp nhất & Hạn chế trên cảnh Việt Nam |

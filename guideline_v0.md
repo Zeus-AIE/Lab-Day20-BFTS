@@ -1,6 +1,6 @@
 # GUIDELINE GÁN NHÃN VIDEO ROAD/SVM — PHIÊN BẢN v0
 
-**Nhóm:** `Nhóm 5 (AI20K K5)` · **Phiên bản:** `v0` · **Ngày:** `2026-12-04` · **Cơ sở:** Guideline Road v2.0  
+**Nhóm:** `Nhóm BFTS (AI20K K5)` · **Phiên bản:** `v0` · **Ngày:** `2026-12-04` · **Cơ sở:** Guideline Road v2.0  
 **Dữ liệu:** 10 clip Việt Nam (`c01..c10`) × 20 frame (4 s @ 5 fps, `1280×720`) = **200 frame** (`c01, c02` overlap)  
 **Guideline Owner (R1):** Phan Lê Hoàng Phúc (`2A202603180`) · **Reviewer (R1):** Lã Thái Hòa (`2A202603069`)
 
@@ -8,7 +8,7 @@
 
 ## 1. Bốn lớp cốt lõi đã chọn & Lý do loại trừ (từ 9 lớp Road v2.0)
 
-| STT | Lớp nhãn | Hình học | Thuộc tính bắt buộc | Lý do chọn theo 10 clip thực tế của Nhóm 5 |
+| STT | Lớp nhãn | Hình học | Thuộc tính bắt buộc | Lý do chọn theo 10 clip thực tế của Nhóm BFTS |
 |---:|---|---|---|---|
 | 1 | `drivable` | Polygon | `occluded` | Có ở **10/10 clip**, cốt lõi cho cảnh hẻm/vạch mờ (`c02, c07`) và mặt đường giao lộ/ban đêm (`c03, c09`) |
 | 2 | `lane` | Polyline | `style`, `color`, `occluded` | Có ở **9/10 clip**, phục vụ đo độ lệch đường vạch (`≤ 5 px`), `Kappa` (`style/color`) & `ID switch` khi xe máy che |
@@ -17,7 +17,7 @@
 
 *Lý do loại 5 lớp còn lại:* Tập trung 100% vào nhóm **hình học mặt đường (Road Geometry & Surface)** để đồng nhất mô hình pre-label (`SAM 3 + YOLOP + Mask2Former`) và đạt tốc độ/độ lệch vạch cao trong 30′; loại `traffic_light`, `traffic_sign`, `crosswalk`, `road_arrow`, `road_text` để tránh phân tán sang lớp khung hộp (box) và các ký hiệu mặt đường xuất hiện thưa.
 
-## 2. Vùng không gán (cụ thể trên dữ liệu Nhóm 5)
+## 2. Vùng không gán (cụ thể trên dữ liệu Nhóm BFTS)
 
 * **HUD camera hành trình (`c05`):** Thanh chữ ngày/giờ, tốc độ `km/h`, tọa độ GPS và logo 70mai ở dải đáy khung hình (`y ≥ 670 px`) — không vẽ `drivable`, `lane`, `road_curb` đè lên; **che thanh GPS khi trích ảnh ra ngoài (`QCD-26`)**.
 * **Bộ phận xe quay (`c08`, `c09`):** Gương chiếu hậu xe máy góc dưới trái & watermark nhỏ mép đáy ở `c09`; mép tay lái/người ngồi trước ở `c08`.

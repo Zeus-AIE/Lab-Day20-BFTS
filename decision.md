@@ -3,7 +3,7 @@
 > **Hướng dẫn:** Điền đúng **khối Memo 5 dòng mẫu mới** bên dưới (trích từ mục 7 bản cập nhật `Lab_Day_20.html`) sau khi hoàn tất QA mẫu `≥ 60` nhãn ở Task 6. Số liệu phải khớp hoàn toàn với `sources.csv`, `iaa_report.md` và `qc2_sheet.csv`.
 
 ```text
-Nhóm: Nhóm 5 (AI20K K5)   Guideline: v1   Ngày: 2026-12-04   Dữ liệu: 10 clip / 200 frame (10 YouTube học tập phi thương mại — GV cho phép; 0 tự quay)
+Nhóm: Nhóm BFTS (AI20K K5)   Guideline: v1   Ngày: 2026-12-04   Dữ liệu: 10 clip / 200 frame (10 YouTube học tập phi thương mại — GV cho phép; 0 tự quay)
 Mẫu kiểm: [N >= 60] nhãn (≥ 60) · lỗi nặng: [L_nang] · lỗi chính: [X,X]% · lỗi nhẹ: [L_nhe] · lỗi dữ liệu (QCD): [L_qcd]
 Đồng thuận (2 overlap clip): F1 [v0] → [v1], kappa [v0] → [v1], ID switch [v0] → [v1]
 Quyết định: [Release / Hold / Rework] — lý do: [Điền sau Task 6 khớp ngưỡng quy tắc & số liệu thực]

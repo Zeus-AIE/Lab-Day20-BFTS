@@ -1,4 +1,4 @@
-# Lab Ngày 20 · Xưởng nhãn video Road/SVM — Playbook Nhóm 5 Người
+# Lab Ngày 20 · Xưởng nhãn video Road/SVM — Playbook Nhóm BFTS (5 thành viên)
 
 > **Bảng điều phối trực tiếp:** Mở [index.html](index.html) (hoặc GitHub Pages `https://zeus-aie.github.io/Lab-Day20-Team5/`) để xem **tiến độ thời gian thực, bảng thông báo nhóm và nhiệm vụ chi tiết 5 thành viên**.  
 > **Mục tiêu:** Tự thu thập, lọc và cắt **10 video giao thông Việt Nam** thành **10 clip × 20 frame = 200 frame** (4 s @ 5 fps), đi hết quy trình gán nhãn chuyên nghiệp trong **210 phút (09:30–13:00)**, nộp đủ **8 hạng mục sản phẩm** và xung phong present đầu tiên để ăn tối đa **+10 điểm cộng**.

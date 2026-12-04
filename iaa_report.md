@@ -1,6 +1,6 @@
 # BÁO CÁO ĐỒNG THUẬN (`iaa_report.md` · v0 → v1)
 
-**Nhóm:** `Nhóm 5 (AI20K K5)` · **Overlap Clip (2 clip × 20 frame = 40 frame):** `c01` (`giao lộ có đèn — Huế`), `c02` (`hẻm / vạch mờ — Đà Lạt`)  
+**Nhóm:** `Nhóm BFTS (AI20K K5)` · **Overlap Clip (2 clip × 20 frame = 40 frame):** `c01` (`giao lộ có đèn — Huế`), `c02` (`hẻm / vạch mờ — Đà Lạt`)  
 **Công cụ đo:** `Script iaa_video trên 2 overlap clip` *(hoặc tính tay 10 frame cách đều nếu thiếu script)*  
 **Phụ trách:** Phan Lê Hoàng Phúc (`2A202603180`, R1) → Trịnh Đức Mạnh (`2A202603167`, R2)
 
@@ -60,7 +60,7 @@
 
 ---
 
-## 3. So sánh với Team-Gold (`team5_c01_gold.xml` & `team5_c02_gold.xml` — Vượng chốt)
+## 3. So sánh với Team-Gold (`bfts_c01_gold.xml` & `bfts_c02_gold.xml` — Vượng chốt)
 
 *Thang điểm chất lượng nhãn (13 điểm): `F1 ≤ 0,50` → **0đ** · `F1 ≥ 0,85` → **13đ** · ở giữa tính theo tỷ lệ.*
 

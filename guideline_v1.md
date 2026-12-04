@@ -1,6 +1,6 @@
 # GUIDELINE GÁN NHÃN VIDEO ROAD/SVM — PHIÊN BẢN v1
 
-**Nhóm:** `Nhóm 5 (AI20K K5)` · **Phiên bản:** `v1` (cập nhật từ `v0`) · **Ngày:** `2026-12-04` · **Cơ sở:** Road v2.0 + Edge Case Registry lớp  
+**Nhóm:** `Nhóm BFTS (AI20K K5)` · **Phiên bản:** `v1` (cập nhật từ `v0`) · **Ngày:** `2026-12-04` · **Cơ sở:** Road v2.0 + Edge Case Registry lớp  
 **Dữ liệu áp dụng:** 10 clip Việt Nam × 20 frame (`c01, c02` overlap; `c03..c10` riêng) = **200 frame**  
 **Chuyển giao R1→R2:** Phan Lê Hoàng Phúc (`2A202603180`) → Trịnh Đức Mạnh (`2A202603167`) · **Reviewer R2:** Nguyễn Huy Vượng (`2A202603133`)
 
@@ -42,9 +42,9 @@
 
 | Mã CR | Mã Registry (nếu có) | Lớp áp dụng | Quy tắc cụ thể, kiểm tra được trong v1 | Ảnh hưởng Round 2 (`c01, c02`) |
 |---|---|---|---|---|
-| `[CR-Team5-01]` | `[EC-XXX]` | `[lane]` | `[Điền nguyên văn quy tắc được Coach Approve ở Task 5]` | `[Sửa ... track trên c01, c02]` |
-| `[CR-Team5-02]` | `[EC-XXX]` | `[road_curb]` | `[Điền nguyên văn quy tắc được Coach Approve ở Task 5]` | `[Sửa ... track trên c02]` |
-| `[CR-Team5-03]` | `[EC-XXX]` | `[stop_line]` | `[Điền nguyên văn quy tắc được Coach Approve ở Task 5]` | `[Sửa ... track trên c01]` |
+| `[CR-BFTS-01]` | `[EC-XXX]` | `[lane]` | `[Điền nguyên văn quy tắc được Coach Approve ở Task 5]` | `[Sửa ... track trên c01, c02]` |
+| `[CR-BFTS-02]` | `[EC-XXX]` | `[road_curb]` | `[Điền nguyên văn quy tắc được Coach Approve ở Task 5]` | `[Sửa ... track trên c02]` |
+| `[CR-BFTS-03]` | `[EC-XXX]` | `[stop_line]` | `[Điền nguyên văn quy tắc được Coach Approve ở Task 5]` | `[Sửa ... track trên c01]` |
 
 ---
 

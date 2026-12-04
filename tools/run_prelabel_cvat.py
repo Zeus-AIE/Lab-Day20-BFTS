@@ -1287,8 +1287,8 @@ def run_stage_d_mapillary_and_fuse(
         for new_id, tr in enumerate(all_tracks):
             tr.track_id = new_id
 
-        xml_path = out_dir / f"team5_{cid}_prelabel.xml"
-        xml_text = build_cvat_xml(f"team5_{cid}_prelabel", len(frame_paths), all_tracks)
+        xml_path = out_dir / f"bfts_{cid}_prelabel.xml"
+        xml_text = build_cvat_xml(f"bfts_{cid}_prelabel", len(frame_paths), all_tracks)
         xml_path.write_text(xml_text, encoding="utf-8")
         validated_cnt = validate_xml(xml_path, expected_frames=len(frame_paths))
 
