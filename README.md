@@ -50,8 +50,7 @@ Lab_Day20_Team5/
 ├── contact_sheet.jpg         # Mục 1: Ảnh ghép tổng quan 10 clip × 20 frame (tạo ở Task 0)
 ├── frames/                   # Mục 1: 10 thư mục c01..c10 × 20 ảnh JPG (1280px, %03d) = 200 frame
 │   └── README.md             # Lệnh ffmpeg, yt-dlp & quy chuẩn QCD-25..27
-├── evidence_blurred/         # Ảnh bằng chứng đã làm mờ biển số, mặt người & che GPS (QCD-26)
-├── tools/                    # 4 script hỗ trợ (check_dataset_local, run_prelabel_cvat, blur_privacy, export_pdfs)
+├── tools/                    # 3 script hỗ trợ (check_dataset_local, run_prelabel_cvat, export_pdfs)
 ├── guideline_v0.md / .pdf    # Mục 2: Đã xuất bản PDF đúng 1 trang A4 + vùng không gán
 ├── guideline_v1.md           # Mục 2: → xuất thành guideline_v1.pdf (gắn CR-ID)
 ├── changelog.md              # Mục 2: Nhật ký v0 → v1 (MỖI dòng bắt buộc ghi mã form cr_id)
@@ -61,7 +60,7 @@ Lab_Day20_Team5/
 ├── iaa_report.md             # Mục 4: Đồng thuận v0 & v1 (F1, polyline px, Kappa, ID switch, Flicker)
 ├── prelabel_report.md        # Mục 5: Model GPU, giữ/sửa/xóa/bỏ sót, 3 chỗ sai/bỏ sót trên c03
 ├── edge_cases.csv            # Mục 6: ≥ 5 ca (A–D) + ≥ 3 mã Form CR (ít nhất 1 Approve)
-├── cr_forms_draft.md         # Mục 6: Bản nháp & lưu trữ ≥ 3 Google Form CR (kèm ảnh evidence_blurred/)
+├── cr_forms_draft.md         # Mục 6: Bản nháp & lưu trữ ≥ 3 Google Form CR (kèm bằng chứng clip + frame)
 ├── qc2_sheet.csv             # Mục 7: ≥ 60 nhãn mẫu từ clip riêng (QC1/QC2/QCV-21..24 + QCD-25..27)
 ├── qc_codes_reference.md     # Mục 7: Bảng tra nhanh QCV-21..24, QCD-25..27 & cây quyết định
 ├── decision.md               # Mục 7: Memo quyết định 5 dòng đúng mẫu mới của bài lab

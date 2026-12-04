@@ -7,7 +7,7 @@
 
 ## 1. Kiến trúc Ensemble 4 Mô hình chuyên dụng + SAM 3 (RTX 3060 6 GB)
 
-* **File XML xuất sẵn chuẩn CVAT for video 1.1:** Trọn bộ **10 clip** (`cvat_export/prelabel/bfts_c01_prelabel.xml` → `bfts_c10_prelabel.xml`), tổng **`136` track** (`drivable`: 10, `lane`: 68, `road_curb`: 55, `stop_line`: 3), đã lọc sạch xe/người (chỉ dùng nội bộ để bật `occluded` và loại khỏi mặt đường). Ảnh xem trước làm mờ `QCD-26` tại `evidence_blurred/c03_prelabel_overlay_blurred.jpg`.
+* **File XML xuất sẵn chuẩn CVAT for video 1.1:** Trọn bộ **10 clip** (`cvat_export/prelabel/bfts_c01_prelabel.xml` → `bfts_c10_prelabel.xml`), tổng **`136` track** (`drivable`: 10, `lane`: 68, `road_curb`: 55, `stop_line`: 3), đã lọc sạch xe/người (chỉ dùng nội bộ để bật `occluded` và loại khỏi mặt đường).
 * **Chạy tuần tự 4 Stage an toàn VRAM (`low_vram_fallback_used = false`, `SAM 3 imgsz = 784` FP16, `Mask2Former 736×1280` FP16):**
 
 | Stage | Mô hình chuyên dụng | Chuyên môn theo lớp Road v2.0 | Cơ chế hợp nhất & Hạn chế trên cảnh Việt Nam |
@@ -37,7 +37,7 @@
 
 ## 2. Bảng Review toàn bộ 8 Track trên clip đánh giá `c03` (`T00`–`T07`)
 
-*(Đánh giá trực quan từ ảnh `evidence_blurred/c03_prelabel_overlay_blurred.jpg` — khi mở CVAT ở Task 2, Vượng/Mạnh/Phách xác nhận lại từng track trước khi bắt đầu Round 1.)*
+*(Đánh giá trực quan từ kết quả chạy 4-Model Ensemble trên `bfts_c03_prelabel.xml` — khi mở CVAT ở Task 2, Vượng/Mạnh/Phách xác nhận lại từng track trước khi bắt đầu Round 1.)*
 
 | Track ID | Lớp nhãn | Khoảng frame | Người review | Phân loại (`giữ` / `sửa` / `xoá`) | `ID switch` trước khi sửa | Ghi chú lỗi thực tế trên `c03` |
 |---:|---|---|---|---|---:|---|

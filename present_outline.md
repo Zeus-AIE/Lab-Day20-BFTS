@@ -13,7 +13,7 @@
 * **Speaker 1 (00:00 – 01:55 · 1′55″):** **Lã Thái Hòa** — Slide 1, Slide 2 & chốt Slide 5.
 * **Speaker 2 (01:55 – 03:45 · 1′50″):** **Phan Lê Hoàng Phúc** — Slide 3 & Slide 4.
 
-*(Bỏ chi tiết kỹ thuật dài dòng, đọc thẳng vào **số liệu** và **quyết định**; chắc chắn mọi ảnh trên slide đã làm mờ biển số & mặt người theo `QCD-26` — dùng sẵn ảnh trong `evidence_blurred/`.)*
+*(Bỏ chi tiết kỹ thuật dài dòng, đọc thẳng vào **số liệu** và **quyết định**; nếu có chèn ảnh chụp màn hình lên slide thì làm mờ biển số & mặt người theo `QCD-26`.)*
 
 ---
 
@@ -29,7 +29,7 @@
 > *"Trên 2 overlap clip `c01` (giao lộ có đèn) và `c02` (hẻm/vạch mờ) (40 frame), từ v0 sang v1: F1 tăng từ `[0,XX]` lên `[0,YY]`, độ lệch đường vạch giảm từ `[X,X px]` xuống `[Y,Y px]` (ngưỡng `≤ 5 px`), Cohen's Kappa tăng từ `[0,XX]` lên `[0,YY]`, ID switch giảm từ `[A]` xuống `[B]` và flicker giảm từ `[A]` xuống `[B]`. Đối chiếu với `team-gold`, nhóm đạt F1 `[0,GG]` và Kappa `[0,GG]`."*
 
 ### Slide 4 · 2 Edge Case, Phân loại A–D & Form CR — *Phan Lê Hoàng Phúc (55 giây)* *(Điền số sau Task 5)*
-> *"Sau khi đo IAA v0, nhóm phân loại `[N ≥ 5]` ca bất đồng theo 4 nhóm A–D: loại D lỗi HUD/kính bẩn trên `c05` được ghi vào `sources.csv` và vùng không gán, còn các ca B/C (`c01` đứt lane, `c02` xe máy đỗ che `road_curb`, `c03` người đi bộ cắt `stop_line`) được gửi qua `[M ≥ 3]` Form CR kèm ảnh đã làm mờ trong `evidence_blurred/`. Tiêu biểu là `[CR-BFTS-01]` được Coach duyệt `Approve` giúp sửa `[X]` track và `[CR-BFTS-02]`. Mọi thay đổi trong `guideline_v1` đều đối chiếu `cr_id` trong `changelog.md`."*
+> *"Sau khi đo IAA v0, nhóm phân loại `[N ≥ 5]` ca bất đồng theo 4 nhóm A–D: loại D lỗi HUD/kính bẩn trên `c05` được ghi vào `sources.csv` và vùng không gán, còn các ca B/C (`c01` đứt lane, `c02` xe máy đỗ che `road_curb`, `c03` người đi bộ cắt `stop_line`) được gửi qua `[M ≥ 3]` Form CR kèm bằng chứng clip + frame cụ thể. Tiêu biểu là `[CR-BFTS-01]` được Coach duyệt `Approve` giúp sửa `[X]` track và `[CR-BFTS-02]`. Mọi thay đổi trong `guideline_v1` đều đối chiếu `cr_id` trong `changelog.md`."*
 
 ### Slide 5 · QA mẫu, Quyết định & Bài học — *Lã Thái Hòa (45 giây)* *(Điền số sau Task 6)*
 > *"Kiểm mẫu trên `[N ≥ 60]` nhãn từ clip riêng bằng Phiếu QC 2 mở rộng và `QCD-25..27` trên 200 frame: nhóm ghi nhận `[L_nang]` lỗi nặng, `[L_chinh]` lỗi chính chiếm `[X,X%]` (`≤ 5%`), `[L_nhe]` lỗi nhẹ và `[L_qcd]` lỗi dữ liệu. Theo cây quyết định, nhóm chốt **[RELEASE / HOLD / REWORK]** với rủi ro còn lại là `[...]`. Bài học lớn nhất của nhóm là `[1 câu gắn số liệu thực của nhóm]`."*
