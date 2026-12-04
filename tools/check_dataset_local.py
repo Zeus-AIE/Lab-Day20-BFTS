@@ -1,4 +1,4 @@
-"""Local dataset and QCD-25/QCD-27 auditor for Lab Day 20 - Team 5."""
+"""Local dataset and QCD-25/QCD-27 auditor for Lab Day 20 - BFTS."""
 
 from __future__ import annotations
 
@@ -35,7 +35,7 @@ REQUIRED_SCENES = {
 }
 
 VIDEO_EXTS = {".mp4", ".mov", ".avi", ".mkv", ".webm"}
-FRAME_NAME_RE = re.compile(r"^team5_(c\d{2})_(\d{3})\.jpg$")
+FRAME_NAME_RE = re.compile(r"^bfts_(c\d{2})_(\d{3})\.jpg$")
 
 
 def audit_workspace(root: Path) -> int:
@@ -124,7 +124,7 @@ def audit_workspace(root: Path) -> int:
             m = FRAME_NAME_RE.match(img_path.name)
             if not m or m.group(1) != cid or int(m.group(2)) != idx:
                 errors.append(
-                    f"[QCD-27] Bad filename '{img_path.name}' in frames/{cid}, expected team5_{cid}_{idx:03d}.jpg"
+                    f"[QCD-27] Bad filename '{img_path.name}' in frames/{cid}, expected bfts_{cid}_{idx:03d}.jpg"
                 )
             img = cv2.imread(str(img_path))
             if img is None:

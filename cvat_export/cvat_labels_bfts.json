@@ -1,0 +1,89 @@
+[
+  {
+    "name": "drivable",
+    "color": "#22c55e",
+    "type": "polygon",
+    "attributes": [
+      {
+        "name": "occluded",
+        "mutable": true,
+        "input_type": "checkbox",
+        "default_value": "false",
+        "values": [
+          "false"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "lane",
+    "color": "#06b6d4",
+    "type": "polyline",
+    "attributes": [
+      {
+        "name": "style",
+        "mutable": true,
+        "input_type": "select",
+        "default_value": "dashed",
+        "values": [
+          "dashed",
+          "solid",
+          "double",
+          "unknown"
+        ]
+      },
+      {
+        "name": "color",
+        "mutable": true,
+        "input_type": "select",
+        "default_value": "white",
+        "values": [
+          "white",
+          "yellow",
+          "unknown"
+        ]
+      },
+      {
+        "name": "occluded",
+        "mutable": true,
+        "input_type": "checkbox",
+        "default_value": "false",
+        "values": [
+          "false"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "road_curb",
+    "color": "#f59e0b",
+    "type": "polyline",
+    "attributes": [
+      {
+        "name": "occluded",
+        "mutable": true,
+        "input_type": "checkbox",
+        "default_value": "false",
+        "values": [
+          "false"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "stop_line",
+    "color": "#ef4444",
+    "type": "polyline",
+    "attributes": [
+      {
+        "name": "occluded",
+        "mutable": true,
+        "input_type": "checkbox",
+        "default_value": "false",
+        "values": [
+          "false"
+        ]
+      }
+    ]
+  }
+]

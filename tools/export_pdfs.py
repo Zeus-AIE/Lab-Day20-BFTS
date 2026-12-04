@@ -1,4 +1,4 @@
-"""Export Lab Day 20 deliverables (guideline_v0.pdf, guideline_v1.pdf, present.pdf) via Chrome headless."""
+"""Export Lab Day 20 BFTS guideline PDFs (guideline_v0.pdf, guideline_v1.pdf) via Chrome headless."""
 
 from __future__ import annotations
 
@@ -211,7 +211,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--workspace", type=Path, default=Path(__file__).resolve().parent.parent)
     parser.add_argument("--v0", action="store_true", help="Export guideline_v0.pdf (strict 1 page)")
-    parser.add_argument("--all", action="store_true", help="Export guideline_v0.pdf, guideline_v1.pdf, present.pdf")
+    parser.add_argument("--all", action="store_true", help="Export both guideline_v0.pdf and guideline_v1.pdf")
     args = parser.parse_args()
 
     browser = find_browser()
@@ -228,10 +228,6 @@ def main() -> int:
         v1_pdf = args.workspace / "guideline_v1.pdf"
         p1 = export_markdown_pdf(browser, args.workspace / "guideline_v1.md", v1_pdf, compact_one_page=False)
         print(f"Exported {v1_pdf.name}: {p1} page(s), {v1_pdf.stat().st_size} bytes")
-
-        pres_pdf = args.workspace / "present.pdf"
-        pp = render_html_to_pdf(browser, args.workspace / "present_slides.html", pres_pdf)
-        print(f"Exported {pres_pdf.name}: {pp} page(s), {pres_pdf.stat().st_size} bytes")
 
     return 0
 

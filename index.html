@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lab Ngày 20 · Bảng Tiến Độ &amp; Thông Báo Nhóm 5 (AI20K K5)</title>
+<title>Lab Ngày 20 · Bảng Tiến Độ &amp; Thông Báo Nhóm BFTS (AI20K K5)</title>
 <style>
   :root {
     --brand-900: hsl(215 53% 18%);
@@ -1176,14 +1176,14 @@
   <div class="container hero-grid">
     <div>
       <div class="eyebrow">VinUni AI20K K5 · Lab Ngày 20 · Xưởng nhãn video Road/SVM</div>
-      <h1>Bảng Tiến Độ &amp; Thông Báo Nhóm 5</h1>
+      <h1>Bảng Tiến Độ &amp; Thông Báo Nhóm BFTS</h1>
       <p class="hero-sub">
-        Theo dõi trực tiếp tiến độ chuẩn bị &amp; tác chiến buổi lab (09:30–13:00), cập nhật thông báo nhóm và nhiệm vụ chi tiết của từng thành viên (Round 1 → Đổi vai Round 2).
+        Theo dõi trực tiếp tiến độ làm việc nhóm và nộp repo GitHub, cập nhật thông báo điều phối nội bộ và nhiệm vụ chi tiết của 5 thành viên (Round 1 → Đổi vai Round 2).
       </p>
       <div class="hero-actions">
-        <a class="btn-hero" href="huong_dan_thanh_vien.html">Mở sổ tay 5 thành viên</a>
+        <a class="btn-hero" href="#timeline-sec">Xem bảng Timeline 5 người</a>
+        <a class="btn-hero secondary" href="#members-sec">Nhiệm vụ từng thành viên</a>
         <a class="btn-hero secondary" href="guideline_v0.pdf">Guideline v0 (1 trang PDF)</a>
-        <a class="btn-hero secondary" href="present_slides.html">Khuôn 5 Slide Present</a>
         <a class="btn-hero secondary" href="https://github.com/Zeus-AIE/Lab-Day20-Team5" target="_blank" rel="noopener">Repo GitHub nhóm</a>
       </div>
     </div>
@@ -1210,12 +1210,12 @@
     <div class="nav-links">
       <a class="nav-pill" href="#kpi-sec">Tổng quan dữ liệu</a>
       <a class="nav-pill" href="#announcements-sec">Thông báo nhóm</a>
-      <a class="nav-pill" href="#phases-sec">8 Giai đoạn Lab</a>
+      <a class="nav-pill" href="#phases-sec">6 Chặng làm việc</a>
       <a class="nav-pill" href="#timeline-sec">Bảng Timeline 5 người</a>
       <a class="nav-pill" href="#members-sec">Nhiệm vụ từng thành viên</a>
-      <a class="nav-pill" href="#evidence-sec">Bằng chứng &amp; Tài liệu</a>
+      <a class="nav-pill" href="#evidence-sec">Kho tài liệu Repo</a>
     </div>
-    <span class="nav-deadline">Mốc cứng gần nhất: 10:05 Coach kiểm Task 0 · 10:58 Cut-off R1</span>
+    <span class="nav-deadline">Mục tiêu nhóm BFTS: Tự tạo Task CVAT Local → Round 1 độc lập → Đổi vai R2 &amp; Trao đổi qua Repo</span>
   </div>
 </nav>
 
@@ -1234,31 +1234,30 @@
       <article class="kpi-card">
         <div class="kpi-label">Bộ dữ liệu 10 clip Việt Nam</div>
         <div class="kpi-val">10 × 20 = 200f</div>
-        <div class="kpi-sub">1280×720 JPG · 3 giao lộ đèn · 2 vạch rõ · 2 hẻm/vạch mờ · 3 nhiều biển · 1 ban đêm (<code>c09</code>) · <code>min_step_mae = 5,62</code> · 0 video <code>.mp4</code> trong repo</div>
+        <div class="kpi-sub">1280×720 JPG · 3 giao lộ đèn · 3 vạch rõ · 2 hẻm/vạch mờ · 2 nhiều biển · 1 ban đêm (<code>c09</code>) · <code>min_step_mae = 5,62</code> · 0 video <code>.mp4</code> trong repo</div>
       </article>
 
       <article class="kpi-card">
-        <div class="kpi-label">Pre-label GPU SOTA đã chạy</div>
-        <div class="kpi-val">195 Track / 10 XML</div>
-        <div class="kpi-sub"><code>YOLO26x + Mask2Former Swin-L (Mapillary Vistas)</code> · Review <code>c03</code>: 30% giữ · 50% sửa · 20% xoá · 1 ID switch · ≥ 3 bỏ sót</div>
+        <div class="kpi-label">Pre-label GPU Ensemble 4 Model</div>
+        <div class="kpi-val">172 Track / 10 XML</div>
+        <div class="kpi-sub"><code>YOLO26x + YOLOP + SAM 3 + Mask2Former Swin-L</code> · Review <code>c03</code> Ba Đình (13 track): 15,4% giữ · 53,8% sửa · 30,8% xoá · 2 ID switch · ≥ 3 bỏ sót</div>
       </article>
 
       <article class="kpi-card">
-        <div class="kpi-label">5 Nhãn tối ưu (Road v2.0)</div>
+        <div class="kpi-label">4 Nhãn cốt lõi (Road v2.0)</div>
         <div class="label-chips">
           <span class="chip">drivable</span>
           <span class="chip">lane</span>
-          <span class="chip">traffic_light</span>
-          <span class="chip">traffic_sign</span>
-          <span class="chip">crosswalk</span>
+          <span class="chip">road_curb</span>
+          <span class="chip">stop_line</span>
         </div>
-        <div class="kpi-sub" style="margin-top:6px;">Loại <code>road_curb</code> (xe máy che mép dễ tụt F1) &amp; 3 lớp thưa (<code>stop_line, road_arrow, road_text</code>).</div>
+        <div class="kpi-sub" style="margin-top:6px;">Tập trung 100% hình học mặt đường (<code>1 polygon + 3 polyline</code>); loại 5 lớp box/thưa còn lại.</div>
       </article>
 
       <article class="kpi-card">
         <div class="kpi-label">Sẵn sàng Checklist &amp; Bảo mật</div>
         <div id="kpi-ready-val" class="kpi-val">QCD-25..27 PASS</div>
-        <div class="kpi-sub"><code>guideline_v0.pdf</code> (1 trang A4) · 6 ảnh bằng chứng làm mờ sẵn tại <code>evidence_blurred/</code> · 4 script trong <code>tools/</code></div>
+        <div class="kpi-sub"><code>guideline_v0.pdf</code> (1 trang A4) · 10 XML Ensemble 4 Model · 3 script kiểm định &amp; xuất PDF trong <code>tools/</code></div>
       </article>
     </div>
   </section>
@@ -1280,7 +1279,7 @@
       <div class="form-grid">
         <div class="field">
           <label for="ann-title">Tiêu đề thông báo</label>
-          <input id="ann-title" type="text" placeholder="VD: Đã chốt Form CR-Team5-01 được Coach Approve">
+          <input id="ann-title" type="text" placeholder="VD: Đã chốt quy tắc CR-BFTS-01 vào guideline_v1">
         </div>
         <div class="field">
           <label for="ann-category">Phân loại</label>
@@ -1330,7 +1329,7 @@
   <section id="phases-sec" class="section-block" aria-labelledby="phases-heading">
     <div class="section-head">
       <div>
-        <h2 id="phases-heading">3. Tiến độ theo 8 chặng Lab (210 phút · 09:30–13:00)</h2>
+        <h2 id="phases-heading">3. Tiến độ theo 6 chặng phối hợp nhóm BFTS</h2>
         <p class="section-desc">Phần trăm từng chặng tự động tính theo trạng thái hoàn thành nhiệm vụ của 5 thành viên bên dưới.</p>
       </div>
     </div>
@@ -1341,8 +1340,8 @@
   <section id="timeline-sec" class="section-block" aria-labelledby="timeline-heading">
     <div class="section-head">
       <div>
-        <h2 id="timeline-heading">4. Bảng công việc theo Timeline từng thành viên (09:30–13:00)</h2>
-        <p class="section-desc">Xem toàn đội song song theo từng mốc giờ hoặc chuyển sang Timeline dọc riêng của từng bạn. Nhấn nút trạng thái trong từng ô để đồng bộ tiến độ.</p>
+        <h2 id="timeline-heading">4. Bảng công việc theo Timeline từng thành viên</h2>
+        <p class="section-desc">Xem toàn đội làm việc song song theo từng bước hoặc chuyển sang Timeline dọc riêng của từng bạn. Nhấn nút trạng thái trong từng ô để đồng bộ tiến độ.</p>
       </div>
       <div class="filter-group">
         <button id="btn-print-timeline" class="btn" type="button">In bảng Timeline</button>
@@ -1358,21 +1357,18 @@
       <div id="tl-member-pills" class="timeline-ctrl-group" role="group" aria-label="Chọn thành viên trên Timeline"></div>
 
       <div class="ctrl-inline">
-        <label for="tl-current-slot">Mốc đang diễn ra (highlight)</label>
+        <label for="tl-current-slot">Bước đang làm (highlight)</label>
         <select id="tl-current-slot">
-          <option value="S01">09:30–09:40 · Kickoff</option>
-          <option value="S02" selected>09:40–10:05 · Task 0 (Coach kiểm 10:05)</option>
-          <option value="S03">10:05–10:20 · Task 1 (Guideline v0)</option>
-          <option value="S04">10:20–10:35 · Task 2 (Pre-label)</option>
-          <option value="S05">10:35–11:05 · Task 3 (Round 1 độc lập)</option>
-          <option value="S06">11:05–11:20 · Task 4 (IAA v0)</option>
-          <option value="S07">11:20–11:30 · Nghỉ giữa giờ</option>
-          <option value="S08">11:30–11:50 · Task 5 (Triage &amp; Form CR)</option>
-          <option value="S09">11:50–12:10 · Task 6 (Đổi vai R2 &amp; QA)</option>
-          <option value="S10">12:10–12:20 · Task 7 (Slide &amp; PDF)</option>
-          <option value="S11">12:20–12:50 · Present (+10đ)</option>
-          <option value="S12">12:50–13:00 · Nộp bài, Exit &amp; Retro</option>
-          <option value="none">Không highlight mốc nào</option>
+          <option value="S01">Bước 1 · Khởi động &amp; Đồng bộ Repo</option>
+          <option value="S02" selected>Bước 2 · Tự tạo Task CVAT Local &amp; Nạp Pre-label</option>
+          <option value="S03">Bước 3 · Chốt Guideline v0 &amp; Pilot 3 frame</option>
+          <option value="S04">Bước 4 · Review Pre-label (c03)</option>
+          <option value="S05">Bước 5 · Gán nhãn Round 1 (Độc lập)</option>
+          <option value="S06">Bước 6 · Đo đồng thuận IAA v0</option>
+          <option value="S07">Bước 7 · Triage A–D &amp; Chốt Guideline v1 nội bộ</option>
+          <option value="S08">Bước 8 · Đổi vai Round 2, Team-Gold &amp; QA</option>
+          <option value="S09">Bước 9 · Kiểm định XML, Xuất PDF &amp; Nộp Repo</option>
+          <option value="none">Không highlight bước nào</option>
         </select>
       </div>
     </div>
@@ -1385,7 +1381,7 @@
     <div class="section-head">
       <div>
         <h2 id="members-heading">5. Nhiệm vụ chi tiết từng thành viên (bấm vào nhãn trạng thái để cập nhật)</h2>
-        <p class="section-desc">Mỗi thành viên giữ 1 vai ở Round 1 (09:30–11:50) và đổi vai chéo ở Round 2 (11:50–13:00). Nhấn vào nút trạng thái để chuyển vòng: Chưa làm → Đang làm → Hoàn thành.</p>
+        <p class="section-desc">Mỗi thành viên giữ 1 vai ở Round 1 và đổi vai chéo ở Round 2 để kiểm chứng chéo chất lượng nhãn trước khi push repo. Nhấn vào nút trạng thái để chuyển vòng: Chưa làm → Đang làm → Hoàn thành.</p>
       </div>
     </div>
 
@@ -1397,9 +1393,9 @@
           <label for="filter-round">Giai đoạn</label>
           <select id="filter-round">
             <option value="all">Tất cả vòng</option>
-            <option value="Chuẩn bị">Chuẩn bị &amp; Trước lớp</option>
-            <option value="Round 1">Round 1 (09:30–11:50)</option>
-            <option value="Round 2">Round 2 (11:50–13:00)</option>
+            <option value="Chuẩn bị">Chuẩn bị &amp; Khởi tạo</option>
+            <option value="Round 1">Round 1 (Gán &amp; IAA v0)</option>
+            <option value="Round 2">Round 2 (Đổi vai, QA &amp; Nộp Repo)</option>
           </select>
         </div>
         <div class="ctrl-inline">
@@ -1426,72 +1422,58 @@
     <div id="member-list" class="member-list"></div>
   </section>
 
-  <!-- EVIDENCE & RESOURCES SECTION -->
+  <!-- RESOURCES SECTION -->
   <section id="evidence-sec" class="section-block" aria-labelledby="ev-heading">
     <div class="section-head">
       <div>
-        <h2 id="ev-heading">6. Ảnh bằng chứng đạt chuẩn QCD-26 &amp; Kho tài liệu nhóm</h2>
-        <p class="section-desc">Chỉ hiển thị ảnh đã làm mờ mặt người, biển số xe và che thanh GPS từ <code>evidence_blurred/</code>; tuyệt đối không chèn ảnh thô chưa che ra slide hay Form công khai.</p>
+        <h2 id="ev-heading">6. Kho tài liệu cốt lõi của Nhóm BFTS</h2>
+        <p class="section-desc">Truy cập nhanh toàn bộ file guideline, báo cáo pre-label, phiếu CR nội bộ, IAA, QA và quy ước nộp repo của nhóm.</p>
       </div>
     </div>
 
-    <div class="two-col">
-      <div class="evidence-grid">
-        <figure class="ev-figure">
-          <img src="evidence_blurred/c03_prelabel_overlay_blurred.jpg" alt="Kết quả pre-label YOLO26x và Mask2Former Swin-Large trên clip c03 đã làm mờ khuôn mặt và biển số xe đạt chuẩn QCD-26">
-          <figcaption><strong>Pre-label c03 (đã làm mờ QCD-26):</strong> 18 track qua 4 frame mốc <code>f001, f007, f014, f020</code>; thấy rõ lỗi đứt <code>crosswalk T01→T02</code> khi người đi bộ che.</figcaption>
-        </figure>
-        <figure class="ev-figure">
-          <img src="evidence_blurred/c05_f014_blurred.jpg" alt="Khung hình c05 f014 dashcam 70mai đã che dòng tốc độ và tọa độ GPS dưới đáy cùng biển số xe">
-          <figcaption><strong>Lỗi dữ liệu Loại D (c05):</strong> Che thanh tốc độ &amp; tọa độ GPS dưới đáy (<code>y ≥ 672 px</code>) + làm mờ biển số xe; đã đưa giọt nước kính vào Vùng không gán.</figcaption>
-        </figure>
+    <aside class="card" aria-label="Truy cập nhanh tài liệu nhóm">
+      <div class="resource-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+        <a class="res-link" href="guideline_v0.pdf">
+          <strong>guideline_v0.pdf</strong>
+          <span>Guideline v0 chuẩn đúng 1 trang A4 (4 lớp)</span>
+        </a>
+        <a class="res-link" href="guideline_v1.md">
+          <strong>guideline_v1.md</strong>
+          <span>Khung Guideline v1 &amp; nhật ký thay đổi</span>
+        </a>
+        <a class="res-link" href="prelabel_report.md">
+          <strong>prelabel_report.md</strong>
+          <span>Số liệu Ensemble 4 Model + SAM 3 trên <code>c03</code></span>
+        </a>
+        <a class="res-link" href="cr_forms_draft.md">
+          <strong>cr_forms_draft.md</strong>
+          <span>3 phiếu đề xuất &amp; chốt sửa guideline nội bộ</span>
+        </a>
+        <a class="res-link" href="cvat_export/README.md">
+          <strong>cvat_export/README.md</strong>
+          <span>Hướng dẫn import 10 XML pre-label &amp; quy ước tên</span>
+        </a>
+        <a class="res-link" href="iaa_report.md">
+          <strong>iaa_report.md</strong>
+          <span>Mẫu báo cáo đồng thuận v0 → v1 &amp; Team-Gold</span>
+        </a>
+        <a class="res-link" href="decision.md">
+          <strong>decision.md</strong>
+          <span>Memo quyết định 5 dòng (Release / Hold / Rework)</span>
+        </a>
+        <a class="res-link" href="README.md">
+          <strong>README.md</strong>
+          <span>Playbook phối hợp nhóm &amp; cấu trúc Repo</span>
+        </a>
       </div>
-
-      <aside class="card" aria-label="Truy cập nhanh tài liệu nhóm">
-        <h3 style="margin:0 0 10px; font-size:16px; color:var(--brand-900);">Danh mục file cốt lõi trên Repo</h3>
-        <div class="resource-grid">
-          <a class="res-link" href="huong_dan_thanh_vien.html">
-            <strong>huong_dan_thanh_vien.html</strong>
-            <span>Checklist cá nhân 6 tab + timer bấm giờ</span>
-          </a>
-          <a class="res-link" href="guideline_v0.pdf">
-            <strong>guideline_v0.pdf</strong>
-            <span>Guideline v0 chuẩn đúng 1 trang A4</span>
-          </a>
-          <a class="res-link" href="present_slides.html">
-            <strong>present_slides.html</strong>
-            <span>Khuôn 5 Slide (Slide 1–2 đã điền sẵn)</span>
-          </a>
-          <a class="res-link" href="prelabel_report.md">
-            <strong>prelabel_report.md</strong>
-            <span>Số liệu Task 2 thật trên <code>c03</code></span>
-          </a>
-          <a class="res-link" href="cr_forms_draft.md">
-            <strong>cr_forms_draft.md</strong>
-            <span>3 Form CR chuẩn bị sẵn chống Reject</span>
-          </a>
-          <a class="res-link" href="cvat_export/README.md">
-            <strong>cvat_export/README.md</strong>
-            <span>Hướng dẫn import 10 XML pre-label &amp; quy ước tên</span>
-          </a>
-          <a class="res-link" href="sources.csv">
-            <strong>sources.csv</strong>
-            <span>Metadata 10 clip (Huế, Đà Lạt, HCM, HN, ĐN, HP, NT)</span>
-          </a>
-          <a class="res-link" href="README.md">
-            <strong>README.md</strong>
-            <span>Playbook 210′ &amp; Rubric chấm 100đ (+10đ)</span>
-          </a>
-        </div>
-      </aside>
-    </div>
+    </aside>
   </section>
 
 </main>
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <span><strong>Nhóm 5 (AI20K K5)</strong> · Lab Ngày 20: Xưởng nhãn video Road/SVM · Thành viên: Hòa, Phúc, Vượng, Mạnh, Phách</span>
+    <span><strong>Nhóm BFTS (AI20K K5)</strong> · Lab Ngày 20: Xưởng nhãn video Road/SVM · Thành viên: Hòa, Phúc, Vượng, Mạnh, Phách</span>
     <span>Lưu cục bộ qua <code>localStorage</code> · Dữ liệu tuân thủ <code>QCD-25 / QCD-26 / QCD-27</code></span>
   </div>
 </footer>
@@ -1502,56 +1484,54 @@
 (function () {
   "use strict";
 
-  var STORAGE_KEY = "lab20_team5_progress_board_v1";
+  var STORAGE_KEY = "lab20_bfts_progress_board_v7";
 
   var DEFAULT_ANNOUNCEMENTS = [
     {
       id: "ann-2",
       category: "urgent",
-      time: "Ngay bây giờ · Trước 10:05",
-      title: "Việc cần làm ngay: Clone repo, đăng nhập CVAT & nạp 10 XML pre-label",
+      time: "Bước tiếp theo",
+      title: "Việc cần làm ngay: Clone repo, tự tạo Task trên CVAT Local & trao đổi XML qua GitHub",
       author: "Lã Thái Hòa (Trưởng nhóm)",
-      body: "4 thành viên git pull bản mới nhất của repo, mở huong_dan_thanh_vien.html kiểm tra tab tên mình và đăng nhập sẵn CVAT + Sheet/Form lớp. Nguyễn Thế Phách tạo 14 task CVAT (6 task độc lập cho c01, c02 + 8 task c03..c10) và import sẵn 10 file XML từ cvat_export/prelabel/ trước mốc Coach kiểm 10:05.",
+      body: "Do nhóm dùng CVAT local trên máy từng người: mỗi thành viên git pull repo, dán file cvat_export/cvat_labels_bfts.json vào tab Raw khi tạo Project AI20K_Lab20_BFTS để đồng bộ 100% nhãn, tự tạo các Task được giao theo bảng Timeline, import XML từ cvat_export/prelabel/ và xuất CVAT for video 1.1 push lên repo để trao đổi.",
       custom: false
     },
     {
       id: "ann-1",
       category: "update",
       time: "Hoàn tất chuẩn bị",
-      title: "Đã hoàn tất 200 frame (10 clip VN), 10 file XML GPU, guideline_v0.pdf & 6 ảnh làm mờ",
+      title: "Đã hoàn tất 200 frame (10 clip VN), 10 file XML GPU Ensemble & guideline_v0.pdf",
       author: "Nguyễn Thế Phách (Data Lead T0)",
-      body: "Bộ kiểm định tools/check_dataset_local.py đạt 100% PASS (QCD-25 & QCD-27): đủ 10 clip × 20 frame (1280×720), min_step_mae = 5,62, đủ 4 loại cảnh + 1 clip ban đêm c09, 0 file .mp4. Đã xuất sẵn guideline_v0.pdf đúng 1 trang A4 và Slide 1–2 trong present_slides.html.",
+      body: "Bộ kiểm định tools/check_dataset_local.py đạt 100% PASS (QCD-25 & QCD-27): đủ 10 clip × 20 frame (1280×720, tên bfts_cXX_YYY.jpg), min_step_mae = 5,62, đủ 4 loại cảnh + 1 clip ban đêm c09, 0 file .mp4. Đã xuất sẵn guideline_v0.pdf đúng 1 trang A4.",
       custom: false
     },
     {
       id: "ann-3",
       category: "rule",
-      time: "Quy tắc buổi 09:30–13:00",
-      title: "Chốt 5 nhãn tối ưu · Cấm gán xe/người · Cấm sửa guideline bằng miệng (−5đ)",
+      time: "Quy tắc làm việc nhóm",
+      title: "Chốt 4 nhãn cốt lõi · Cấm gán xe/người · Mọi sửa quy tắc phải ghi vào changelog",
       author: "Phan Lê Hoàng Phúc (Guideline R1)",
-      body: "Nhóm dùng đúng 5 lớp Road v2.0: drivable, lane, traffic_light, traffic_sign, crosswalk (khi bị xe/người che chỉ bật occluded=true). Mọi thay đổi quy tắc từ v0 sang v1 BẮT BUỘC nộp Google Form CR kèm ảnh làm mờ trong evidence_blurred/ để Coach Approve.",
+      body: "Nhóm dùng đúng 4 lớp hình học mặt đường Road v2.0: drivable, lane, road_curb, stop_line (khi bị xe/người che chỉ bật occluded=true). Mọi thay đổi quy tắc từ v0 sang v1 đều chốt nội bộ qua phiếu CR-BFTS trong cr_forms_draft.md và ghi vào changelog.md.",
       custom: false
     },
     {
       id: "ann-4",
       category: "ai",
-      time: "Task 2 Pre-label GPU",
-      title: "Kết quả thật YOLO26x + Mask2Former Swin-L trên c03: 30% Giữ · 50% Sửa · 20% Xoá",
+      time: "Pre-label GPU (Ensemble 4 Model)",
+      title: "Kết quả YOLO26x + YOLOP + SAM 3 + Mask2Former trên c03: 15,4% Giữ · 53,8% Sửa · 30,8% Xoá",
       author: "Trịnh Đức Mạnh (Data Lead R2)",
-      body: "Pipeline chạy RTX 3060 xuất đủ 195 track cho 10 clip. Riêng trên c03 (10 track đầu T00–T09): giữ 30%, sửa 50% (chính là nối crosswalk T01→T02 bị người đi bộ cắt và sửa màu đèn T05–T06), xoá 20% nhiễu, ≥ 3 đối tượng bị bỏ sót. Bắt buộc review 100% track khi làm Round 1.",
+      body: "Đã chọn lại toàn bộ các clip yếu (c02, c03, c05, c06, c08, c09) bằng video 4K góc thẳng không fisheye/gương/watermark để làm nổi bật đủ 4 lớp (10/10 clip có lane & curb, 4/10 clip có stop_line). Pipeline xuất 172 track; trên c03 Ba Đình (13 track): giữ 15,4%, sửa 53,8%, xoá 30,8% nhiễu ngắn, 2 cặp ID switch.",
       custom: false
     }
   ];
 
   var PHASES = [
-    { id: "P0", time: "09:30–10:05", name: "Kickoff & Task 0 (200f + CVAT)" },
-    { id: "P1", time: "10:05–10:20", name: "Task 1 · Guideline v0 & Pilot" },
-    { id: "P2", time: "10:20–10:35", name: "Task 2 · Đánh giá Pre-label" },
-    { id: "P3", time: "10:35–11:05", name: "Task 3 · Round 1 độc lập (Cut 10:58)" },
-    { id: "P4", time: "11:05–11:20", name: "Task 4 · Đo IAA v0" },
-    { id: "P5", time: "11:30–11:50", name: "Task 5 · Triage A–D & Form CR" },
-    { id: "P6", time: "11:50–12:10", name: "Task 6 · Đổi vai R2, Team-Gold & QC" },
-    { id: "P7", time: "12:10–13:00", name: "Task 7 · Slide, Present (+10đ) & Exit" }
+    { id: "P0", time: "Chặng 0", name: "Dữ liệu 200f & Tự tạo Task CVAT Local" },
+    { id: "P1", time: "Chặng 1", name: "Chốt Guideline v0 & Pilot 3 frame" },
+    { id: "P2", time: "Chặng 2", name: "Review Pre-label Ensemble (c03)" },
+    { id: "P3", time: "Chặng 3", name: "Gán nhãn Round 1 (Độc lập)" },
+    { id: "P4", time: "Chặng 4", name: "Đo IAA v0, Triage A–D & Chốt v1" },
+    { id: "P5", time: "Chặng 5", name: "Đổi vai Round 2, QA & Nộp Repo" }
   ];
 
   var DEFAULT_MEMBERS = [
@@ -1560,17 +1540,16 @@
       name: "Lã Thái Hòa",
       initials: "LTH",
       mssv: "2A202603069 · Trưởng nhóm",
-      r1Role: "Reviewer / QA + Timekeeper",
-      r2Role: "Annotator R2 + Speaker 1 (2′ đầu)",
+      r1Role: "Reviewer / QA + Điều phối",
+      r2Role: "Annotator R2 + Chốt Repo nộp",
       clips: "c09 (đêm ĐN) R1 · c01, c02 (v1) R2",
       tasks: [
-        { id: "hoa-1", phase: "P0", round: "Chuẩn bị", title: "Chốt đội hình 5 người, nguồn 10 clip & kho tài liệu trên repo", detail: "Hoàn tất sources.csv, kiểm duyệt an toàn/bản quyền học tập và dựng bảng phân công 210′.", ref: "README.md", status: "done" },
-        { id: "hoa-2", phase: "P0", round: "Chuẩn bị", title: "Phát repo cho 4 thành viên & dẫn Kickoff chốt 4 luật buổi", detail: "Nhắc mở huong_dan_thanh_vien.html, đăng nhập CVAT & canh mốc Coach kiểm 10:05.", ref: "huong_dan_thanh_vien.html", status: "in_progress" },
-        { id: "hoa-3", phase: "P1", round: "Round 1", title: "Dẫn chốt Guideline v0 (5 lớp tối ưu) & vùng không gán", detail: "Dùng bản guideline_v0.pdf 1 trang; canh 15′ cho gán thử 3 frame pilot.", ref: "guideline_v0.pdf", status: "todo" },
-        { id: "hoa-4", phase: "P3", round: "Round 1", title: "Gán clip c09 (ban đêm) + kiểm chéo lỗi QC Round 1", detail: "Chú ý gương xe máy góc dưới trái thuộc vùng không gán; cắt trễ R1 lúc 10:58.", ref: "cvat_export/prelabel/team5_c09_prelabel.xml", status: "todo" },
-        { id: "hoa-5", phase: "P5", round: "Round 1", title: "Dẫn Triage A–D (8′) & nộp Google Form CR #1 trước 11:40", detail: "Chép nội dung CR #1 trong cr_forms_draft.md + đính ảnh c01_f007_blurred.jpg.", ref: "cr_forms_draft.md", status: "todo" },
-        { id: "hoa-6", phase: "P6", round: "Round 2", title: "Đổi vai: Sửa độc lập c01, c02 theo Guideline v1 → xuất XML v1", detail: "Xuất team5_c01_hoa_v1.xml & team5_c02_hoa_v1.xml vào cvat_export/.", ref: "cvat_export/README.md", status: "todo" },
-        { id: "hoa-7", phase: "P7", round: "Round 2", title: "Xung phong Present đầu tiên (+4đ), nói Slide 1, 2 & chốt Slide 5 + Exit", detail: "Giữ đúng 2′ đầu theo present_outline.md; hoàn tất Exit ticket lúc 12:50.", ref: "present_outline.md", status: "todo" }
+        { id: "hoa-1", phase: "P0", round: "Chuẩn bị", title: "Chốt đội hình 5 người, nguồn 10 clip & kho tài liệu trên repo", detail: "Hoàn tất sources.csv, kiểm duyệt chất lượng dữ liệu và phân công rõ ràng cho 5 thành viên.", ref: "README.md", status: "done" },
+        { id: "hoa-2", phase: "P0", round: "Chuẩn bị", title: "Điều phối nhóm git pull repo, dựng CVAT local từ JSON chuẩn & chốt 4 luật", detail: "Cả 5 máy dùng chung cvat_export/cvat_labels_bfts.json (4 lớp), tự tạo task của mình và không nhìn bài khi làm overlap.", ref: "cvat_export/cvat_labels_bfts.json", status: "in_progress" },
+        { id: "hoa-3", phase: "P1", round: "Round 1", title: "Dẫn chốt Guideline v0 (4 lớp cốt lõi) & vùng không gán", detail: "Dùng bản guideline_v0.pdf 1 trang; thống nhất tiêu chí sau khi gán thử 3 frame pilot.", ref: "guideline_v0.pdf", status: "todo" },
+        { id: "hoa-4", phase: "P3", round: "Round 1", title: "Gán clip c09 (ban đêm ĐN 4K) + kiểm chéo lỗi QC Round 1", detail: "Chú ý sửa màu vạch trắng bị đèn vàng ám màu và gắn đúng nhãn stop_line ở f014; xuất bfts_c09_hoa.xml.", ref: "cvat_export/prelabel/bfts_c09_prelabel.xml", status: "todo" },
+        { id: "hoa-5", phase: "P4", round: "Round 1", title: "Dẫn họp Triage A–D nội bộ & chốt phiếu CR-BFTS-01 (lane)", detail: "Hoàn thiện phiếu CR-BFTS-01 trong cr_forms_draft.md kèm bằng chứng c01 f01–f20 để cập nhật v1.", ref: "cr_forms_draft.md", status: "todo" },
+        { id: "hoa-6", phase: "P5", round: "Round 2", title: "Đổi vai: Sửa độc lập c01, c02 theo v1 → xuất XML v1 & chốt push Repo", detail: "Xuất bfts_c01_hoa_v1.xml, bfts_c02_hoa_v1.xml và kiểm đủ đầu mục nộp trên GitHub.", ref: "cvat_export/README.md", status: "todo" }
       ]
     },
     {
@@ -1579,16 +1558,15 @@
       initials: "PLP",
       mssv: "2A202603180 · Thành viên",
       r1Role: "Guideline Owner",
-      r2Role: "Annotator R2 + Speaker 2 (2′ sau)",
+      r2Role: "Annotator R2 + Rà soát tài liệu",
       clips: "c10 (Nha Trang) R1 · c01, c02 (v1) R2",
       tasks: [
-        { id: "phuc-1", phase: "P1", round: "Chuẩn bị", title: "Soạn hoàn chỉnh guideline_v0.md & xuất PDF đúng 1 trang A4", detail: "Đã khóa 5 lớp tối ưu, 5 quy tắc tracking và 4 ca pilot EC-01..EC-04.", ref: "guideline_v0.pdf", status: "done" },
-        { id: "phuc-2", phase: "P0", round: "Chuẩn bị", title: "Mở sẵn Google Sheet tổng & Form CR của lớp trước buổi học", detail: "Chuẩn bị tab Bảng đồng thuận và danh mục cr_id để điền ngay khi chạy xong Task 4–5.", ref: "cr_forms_draft.md", status: "in_progress" },
-        { id: "phuc-3", phase: "P2", round: "Round 1", title: "Chốt bảng prelabel_report.md sau khi 3 annotator soát XML c03 trên CVAT", detail: "Số liệu sơ bộ hiện có sẵn (30% giữ / 50% sửa / 20% xoá); xác nhận lại con số cuối cùng.", ref: "prelabel_report.md", status: "todo" },
-        { id: "phuc-4", phase: "P3", round: "Round 1", title: "Gán clip c10 + chuẩn bị khung Slide 3–4", detail: "Dùng team5_c10_prelabel.xml làm nền và xuất team5_c10_phuc.xml.", ref: "cvat_export/prelabel/team5_c10_prelabel.xml", status: "todo" },
-        { id: "phuc-5", phase: "P4", round: "Round 1", title: "Chạy script iaa_video trên c01, c02 (v0) & điền tab Bảng đồng thuận lớp", detail: "Bắt buộc ghi rõ loại cảnh của c01 (giao lộ đèn) & c02 (hẻm/vạch mờ) + chọn 3 điểm thấp nhất.", ref: "iaa_report.md", status: "todo" },
-        { id: "phuc-6", phase: "P5", round: "Round 1", title: "Hoàn thiện edge_cases.csv (≥ 5 ca) & gửi Google Form CR #2", detail: "Đính ảnh c01_f007_blurred.jpg cho ca đèn đếm ngược (EC-02); theo dõi Coach duyệt.", ref: "edge_cases.csv", status: "todo" },
-        { id: "phuc-7", phase: "P6", round: "Round 2", title: "Đổi vai: Sửa độc lập c01, c02 v1, điền Slide 3–4 & thuyết trình 2′ sau", detail: "Xuất team5_c01_phuc_v1.xml, team5_c02_phuc_v1.xml; làm Exit ticket 12:50.", ref: "present_slides.html", status: "todo" }
+        { id: "phuc-1", phase: "P1", round: "Chuẩn bị", title: "Soạn hoàn chỉnh guideline_v0.md & xuất PDF đúng 1 trang A4", detail: "Đã khóa 4 lớp cốt lõi (drivable, lane, road_curb, stop_line), 5 quy tắc tracking và 4 ca pilot EC-01..EC-04.", ref: "guideline_v0.pdf", status: "done" },
+        { id: "phuc-2", phase: "P0", round: "Chuẩn bị", title: "Rà soát sources.csv & các mẫu báo cáo nội bộ trước khi gán", detail: "Kiểm tra đầy đủ mẫu iaa_report.md, edge_cases.csv và cr_forms_draft.md trên repo.", ref: "cr_forms_draft.md", status: "in_progress" },
+        { id: "phuc-3", phase: "P2", round: "Round 1", title: "Chốt bảng prelabel_report.md sau khi 3 annotator soát XML c03 trên CVAT", detail: "Số liệu sơ bộ hiện có sẵn (15,4% giữ / 53,8% sửa / 30,8% xoá trên 13 track c03 Ba Đình); xác nhận lại con số cuối cùng.", ref: "prelabel_report.md", status: "todo" },
+        { id: "phuc-4", phase: "P3", round: "Round 1", title: "Gán clip c10 → xuất bfts_c10_phuc.xml & chuẩn bị script iaa_video", detail: "Dùng bfts_c10_prelabel.xml làm nền và xuất chuẩn CVAT for video 1.1.", ref: "cvat_export/prelabel/bfts_c10_prelabel.xml", status: "todo" },
+        { id: "phuc-5", phase: "P4", round: "Round 1", title: "Chạy iaa_video v0 trên c01, c02, chốt edge_cases.csv & phiếu CR-BFTS-02", detail: "Điền đầy đủ iaa_report.md, chọn 3 điểm yếu nhất và hoàn thiện CR-BFTS-02 (road_curb c02).", ref: "iaa_report.md", status: "todo" },
+        { id: "phuc-6", phase: "P5", round: "Round 2", title: "Đổi vai: Sửa độc lập c01, c02 v1 & rà khớp toàn bộ tài liệu Markdown", detail: "Xuất bfts_c01_phuc_v1.xml, bfts_c02_phuc_v1.xml và kiểm nhất quán số liệu trước khi push.", ref: "guideline_v1.md", status: "todo" }
       ]
     },
     {
@@ -1600,13 +1578,12 @@
       r2Role: "Reviewer / QA mới + Team-Gold",
       clips: "c01, c02 (overlap) + c03, c04 (80f)",
       tasks: [
-        { id: "vuong-1", phase: "P2", round: "Chuẩn bị", title: "Chuẩn bị sẵn bộ pre-label XML & 6 ảnh làm mờ bằng chứng QCD-26", detail: "Đã có sẵn c01..c04 XML + evidence_blurred/c01_f007_blurred.jpg, c03_f014_blurred.jpg.", ref: "evidence_blurred/c03_prelabel_overlay_blurred.jpg", status: "done" },
-        { id: "vuong-2", phase: "P0", round: "Chuẩn bị", title: "Đăng nhập CVAT lớp & xem trước contact_sheet.jpg của c01..c04", detail: "Làm 1 frame pilot theo guideline_v0 và rà 3 track đầu c03 ở Task 2.", ref: "contact_sheet.jpg", status: "in_progress" },
-        { id: "vuong-3", phase: "P3", round: "Round 1", title: "Gán ĐỘC LẬP 2 overlap clip c01, c02 trước (tuyệt đối không trao đổi)", detail: "Tận dụng nội suy keyframe, sửa kỹ crosswalk c01 & vạch mờ c02; xuất XML v0.", ref: "cvat_export/prelabel/team5_c01_prelabel.xml", status: "todo" },
-        { id: "vuong-4", phase: "P3", round: "Round 1", title: "Gán 2 clip riêng c03, c04 → xuất team5_c03_vuong.xml & team5_c04_vuong.xml", detail: "Trên c03 nhớ nối trọn polygon crosswalk bị người đi bộ che thành 1 ID + occluded=true.", ref: "cvat_export/README.md", status: "todo" },
-        { id: "vuong-5", phase: "P6", round: "Round 2", title: "Đổi vai Reviewer mới: So 3 bản R2 để chốt team-gold cho c01 & c02", detail: "Xuất team5_c01_gold.xml & team5_c02_gold.xml để tính điểm F1 chất lượng nhãn (13đ).", ref: "iaa_report.md", status: "todo" },
-        { id: "vuong-6", phase: "P6", round: "Round 2", title: "Chủ trì kiểm mẫu ≥ 60 nhãn (qc2_sheet.csv) & rà QCD-25..27 trên 200f", detail: "Rà lỗi chính ≤ 5%, kiểm mọi ảnh trên slide/form đã làm mờ theo QCD-26.", ref: "qc2_sheet.csv", status: "todo" },
-        { id: "vuong-7", phase: "P7", round: "Round 2", title: "Đặt 1 câu hỏi sắc bén cho nhóm bạn (+2đ) & làm Exit ticket 12:50", detail: "Dùng 2 câu hỏi gợi ý cuối file present_outline.md.", ref: "present_outline.md", status: "todo" }
+        { id: "vuong-1", phase: "P2", round: "Chuẩn bị", title: "Chuẩn bị sẵn bộ pre-label XML Ensemble 4 Model cho c01..c04", detail: "Đã có sẵn bfts_c01..c04_prelabel.xml và báo cáo prelabel_report.md.", ref: "prelabel_report.md", status: "done" },
+        { id: "vuong-2", phase: "P0", round: "Chuẩn bị", title: "Tự tạo Task c01..c04 trên CVAT local & nạp XML pre-label", detail: "Dán cvat_labels_bfts.json vào Project local, mở c03 Ba Đình kiểm hiển thị 4 lớp & chuẩn bị review T00, T01, T11.", ref: "cvat_export/README.md", status: "in_progress" },
+        { id: "vuong-3", phase: "P3", round: "Round 1", title: "Gán ĐỘC LẬP 2 overlap clip c01, c02 trước (tuyệt đối không trao đổi)", detail: "Tận dụng nội suy keyframe, sửa kỹ stop_line c01 & vạch tim vàng mờ/bó vỉa c02; xuất XML v0.", ref: "cvat_export/prelabel/bfts_c01_prelabel.xml", status: "todo" },
+        { id: "vuong-4", phase: "P3", round: "Round 1", title: "Gán 2 clip riêng c03, c04 → xuất bfts_c03_vuong.xml & bfts_c04_vuong.xml", detail: "Trên c03 Ba Đình nhớ nối trọn stop_line T01 xuyên dưới gầm SUV trắng (+ occluded=true) và mở rộng drivable f001–f003.", ref: "cvat_export/README.md", status: "todo" },
+        { id: "vuong-5", phase: "P5", round: "Round 2", title: "Đổi vai Reviewer mới: So 3 bản R2 để chốt team-gold cho c01 & c02", detail: "Xuất bfts_c01_gold.xml & bfts_c02_gold.xml làm chuẩn chấm F1 nội bộ.", ref: "iaa_report.md", status: "todo" },
+        { id: "vuong-6", phase: "P5", round: "Round 2", title: "Chủ trì kiểm mẫu ≥ 60 nhãn (qc2_sheet.csv) & rà QCD-25..27 trên 200f", detail: "Không tự chấm c03/c04; kiểm tỷ lệ lỗi chính ≤ 5% để chốt quyết định Release / Hold / Rework.", ref: "qc2_sheet.csv", status: "todo" }
       ]
     },
     {
@@ -1618,13 +1595,12 @@
       r2Role: "Guideline Owner + Data Lead mới",
       clips: "c01, c02 (overlap) + c05, c06 (80f)",
       tasks: [
-        { id: "manh-1", phase: "P2", round: "Chuẩn bị", title: "Chạy xong pipeline SOTA GPU (YOLO26x + Mask2Former Swin-L) cho 200 frame", detail: "Xuất 10 XML pre-label (195 track) và kiểm chứng bộ thông số thật trên clip c03.", ref: "tools/run_prelabel_cvat.py", status: "done" },
-        { id: "manh-2", phase: "P0", round: "Chuẩn bị", title: "Đăng nhập CVAT & kiểm tra vùng không gán trên c05 (HUD 70mai)", detail: "Đọc trước prelabel_report.md để sẵn sàng review track #04–#06 của c03 ở Task 2.", ref: "prelabel_report.md", status: "in_progress" },
-        { id: "manh-3", phase: "P3", round: "Round 1", title: "Gán ĐỘC LẬP c01, c02 trước rồi làm clip riêng c05, c06 → xuất XML", detail: "Trên c05 cấm vẽ đè dải GPS/tốc độ y ≥ 672 px & giọt nước kính; ghi nhận ca khó.", ref: "cvat_export/prelabel/team5_c05_prelabel.xml", status: "todo" },
-        { id: "manh-4", phase: "P5", round: "Round 1", title: "Nộp Google Form CR #3 (crosswalk c03 bị che) trước 11:40", detail: "Lấy ảnh c03_f014_blurred.jpg + ước lượng impact số track bị ảnh hưởng.", ref: "cr_forms_draft.md", status: "todo" },
-        { id: "manh-5", phase: "P6", round: "Round 2", title: "Đổi vai: Chốt guideline_v1.md & changelog.md (gắn đủ mã CR được duyệt)", detail: "Mỗi dòng thay đổi v0→v1 phải kèm cr_id để tránh trừ −5đ.", ref: "changelog.md", status: "todo" },
-        { id: "manh-6", phase: "P6", round: "Round 2", title: "Chạy iaa_video v1, gold_compare & chốt memo 5 dòng decision.md", detail: "Soát số liệu khớp 100% với qc2_sheet.csv, chốt Release / Hold / Rework.", ref: "decision.md", status: "todo" },
-        { id: "manh-7", phase: "P7", round: "Round 2", title: "Rà khớp số liệu Slide 1–5, kiểm đủ gói 8 mục & Exit ticket 12:50", detail: "Sẵn sàng hỗ trợ trả lời Q&A kỹ thuật lúc Present.", ref: "present_slides.html", status: "todo" }
+        { id: "manh-1", phase: "P2", round: "Chuẩn bị", title: "Chạy xong Ensemble 4 Model GPU (YOLO26x + YOLOP + SAM 3 + Mask2Former) cho 200f", detail: "Xuất 10 XML pre-label (172 track, 4 lớp) cho bộ 10 clip 4K góc thẳng và kiểm chứng số liệu thật trên clip c03 Ba Đình.", ref: "tools/run_prelabel_cvat.py", status: "done" },
+        { id: "manh-2", phase: "P0", round: "Chuẩn bị", title: "Tự tạo Task c01, c02, c05, c06 trên CVAT local & nạp XML pre-label", detail: "Dán cvat_labels_bfts.json vào Project local, mở thêm c03 để sẵn sàng review track T02–T07 (road_curb) ở Chặng 2.", ref: "cvat_export/README.md", status: "in_progress" },
+        { id: "manh-3", phase: "P3", round: "Round 1", title: "Gán ĐỘC LẬP c01, c02 trước rồi làm clip riêng c05, c06 → xuất XML", detail: "Kiểm tra nối đều vạch đứt lane trên c05 (Võ Nguyên Giáp) & đủ 4 lớp (có stop_line + bó vỉa đỏ-trắng) trên c06 Trần Duy Hưng.", ref: "cvat_export/prelabel/bfts_c05_prelabel.xml", status: "todo" },
+        { id: "manh-4", phase: "P4", round: "Round 1", title: "Soạn phiếu nội bộ CR-BFTS-03 (stop_line c03 bị che)", detail: "Ghi rõ bằng chứng c03 f01–f20 + ước lượng impact số track bị ảnh hưởng.", ref: "cr_forms_draft.md", status: "todo" },
+        { id: "manh-5", phase: "P5", round: "Round 2", title: "Đổi vai: Chốt guideline_v1.md & changelog.md (gắn đủ mã CR-BFTS)", detail: "Mỗi dòng thay đổi v0→v1 phải kèm cr_id thống nhất trong nhóm.", ref: "changelog.md", status: "todo" },
+        { id: "manh-6", phase: "P5", round: "Round 2", title: "Chạy iaa_video v1, gold_compare & chốt memo 5 dòng decision.md", detail: "Soát số liệu khớp 100% giữa iaa_report.md, qc2_sheet.csv và decision.md trước khi push repo.", ref: "decision.md", status: "todo" }
       ]
     },
     {
@@ -1632,17 +1608,16 @@
       name: "Nguyễn Thế Phách",
       initials: "NTP",
       mssv: "2A202603045 · Thành viên",
-      r1Role: "Annotator 3 + Data Lead (Task 0)",
+      r1Role: "Annotator 3 + Data Lead (T0)",
       r2Role: "Annotator R2 + XML/Track Audit & PDF",
       clips: "c01, c02 (overlap) + c07, c08 (80f)",
       tasks: [
         { id: "phach-1", phase: "P0", round: "Chuẩn bị", title: "Thu thập & chuẩn hóa xong 200 frame (10 clip VN), sources.csv & check_dataset", detail: "Đạt 100% PASS QCD-25 & QCD-27 (1280×720, min_step_mae = 5,62, 0 video .mp4).", ref: "tools/check_dataset_local.py", status: "done" },
-        { id: "phach-2", phase: "P0", round: "Chuẩn bị", title: "Tạo 14 task CVAT & upload sẵn 10 file XML pre-label trước 10:05", detail: "6 task riêng cho c01, c02 (Vượng/Mạnh/Phách) + 8 task c03..c10; mở sources.csv & frames/ đợi Coach kiểm 10:05.", ref: "cvat_export/README.md", status: "in_progress" },
-        { id: "phach-3", phase: "P2", round: "Round 1", title: "Review track #07–#10 của c03 trên CVAT & góp ý Task 1 pilot", detail: "Xác nhận nhiễu 1 frame T09 (xoá) và ghi 3 chỗ model bỏ sót vào edge_cases.csv.", ref: "prelabel_report.md", status: "todo" },
-        { id: "phach-4", phase: "P3", round: "Round 1", title: "Gán ĐỘC LẬP c01, c02 trước rồi làm clip riêng c07, c08 → xuất XML", detail: "Kiểm lại định dạng CVAT for video 1.1 của cả nhóm ở Task 4.", ref: "cvat_export/prelabel/team5_c07_prelabel.xml", status: "todo" },
-        { id: "phach-5", phase: "P5", round: "Round 1", title: "Cập nhật lỗi dữ liệu Loại D vào note của sources.csv & chạy check_tracks", detail: "Ghi chính xác dải frame/nhiễu (c05 HUD 70mai, c09 gương) — không thay clip sau 10:05.", ref: "sources.csv", status: "todo" },
-        { id: "phach-6", phase: "P6", round: "Round 2", title: "Đổi vai: Sửa độc lập c01, c02 theo v1 & chạy check_tracks / check_dataset lần cuối", detail: "Xuất team5_c01_phach_v1.xml, team5_c02_phach_v1.xml sạch lỗi QCV-21..24.", ref: "tools/check_dataset_local.py", status: "todo" },
-        { id: "phach-7", phase: "P7", round: "Round 2", title: "Chạy python tools/export_pdfs.py --all xuất guideline_v1.pdf & present.pdf + Exit", detail: "Bấm slide lúc Present, soát không nhầm raw/ vào gói nộp, làm Exit ticket 12:50.", ref: "tools/export_pdfs.py", status: "todo" }
+        { id: "phach-2", phase: "P0", round: "Chuẩn bị", title: "Kiểm thử schema cvat_labels_bfts.json, tự tạo Task c01, c02, c07, c08 trên CVAT local", detail: "Xác nhận import CVAT 1.1 chạy mượt trên CVAT local và hướng dẫn cả nhóm xuất đúng định dạng trao đổi qua repo.", ref: "cvat_export/README.md", status: "in_progress" },
+        { id: "phach-3", phase: "P2", round: "Round 1", title: "Review track T08–T10, T12 của c03 trên CVAT & góp ý Task 1 pilot", detail: "Xác nhận nhiễu ngắn 1–2f (xoá) và ghi 3 chỗ model bỏ sót/sai màu đêm c09 vào edge_cases.csv.", ref: "prelabel_report.md", status: "todo" },
+        { id: "phach-4", phase: "P3", round: "Round 1", title: "Gán ĐỘC LẬP c01, c02 trước rồi làm clip riêng c07, c08 → xuất XML", detail: "Kiểm lại định dạng CVAT for video 1.1 của cả nhóm trước khi đo IAA v0.", ref: "cvat_export/prelabel/bfts_c07_prelabel.xml", status: "todo" },
+        { id: "phach-5", phase: "P4", round: "Round 1", title: "Cập nhật lỗi dữ liệu Loại D vào note của sources.csv & kiểm lỗi XML", detail: "Ghi chú vùng lóa đèn pha/ám đèn vàng c09 & bóng râm dưới cầu c06 vào sources.csv.", ref: "sources.csv", status: "todo" },
+        { id: "phach-6", phase: "P5", round: "Round 2", title: "Đổi vai: Sửa c01, c02 v1, chạy check_tracks/check_dataset & xuất guideline_v1.pdf", detail: "Xuất bfts_c01/c02_phach_v1.xml, chạy python tools/export_pdfs.py --all và kiểm không lọt .mp4.", ref: "tools/export_pdfs.py", status: "todo" }
       ]
     }
   ];
@@ -1650,79 +1625,79 @@
   var TIMELINE_SLOTS = [
     {
       id: "S01",
-      time: "09:30–09:40",
-      mins: "10′",
-      title: "Kickoff: Chia vai & Quy tắc",
+      time: "Bước 1",
+      mins: "Khởi động",
+      title: "Đồng bộ Repo & Phân vai 5 thành viên",
       round: "Round 1",
       gate: "",
       isBreak: false,
       cells: {
-        hoa:   { text: "Dẫn Kickoff, chốt 4 luật buổi & kiểm quyền riêng tư/nguồn 10 clip", taskId: "hoa-2", defaultStatus: "in_progress" },
-        phuc:  { text: "Mở sẵn Google Sheet lớp, Form CR & repo nhóm", taskId: "phuc-2", defaultStatus: "in_progress" },
-        vuong: { text: "Đăng nhập CVAT lớp, mở contact_sheet.jpg của c01..c04", taskId: "vuong-2", defaultStatus: "in_progress" },
-        manh:  { text: "Đăng nhập CVAT lớp, kiểm 4 loại cảnh & thông số pre-label", taskId: "manh-2", defaultStatus: "in_progress" },
-        phach: { text: "Chạy lại check_dataset_local.py, mở sẵn 10 thư mục frames/", taskId: "phach-1", defaultStatus: "done" }
+        hoa:   { text: "Điều phối nhóm git pull repo, gửi hướng dẫn dán cvat_labels_bfts.json trên CVAT local", taskId: "hoa-2", defaultStatus: "in_progress" },
+        phuc:  { text: "Rà soát sources.csv và chuẩn bị Project CVAT local cho c10", taskId: "phuc-2", defaultStatus: "in_progress" },
+        vuong: { text: "Pull repo, xem contact_sheet.jpg & dựng Project CVAT local cho c01..c04", taskId: "vuong-2", defaultStatus: "in_progress" },
+        manh:  { text: "Pull repo, dựng Project CVAT local cho c01, c02, c05, c06 & kiểm Ensemble", taskId: "manh-2", defaultStatus: "in_progress" },
+        phach: { text: "Chạy check_dataset_local.py & test nhập schema cvat_labels_bfts.json trên CVAT local", taskId: "phach-1", defaultStatus: "done" }
       }
     },
     {
       id: "S02",
-      time: "09:40–10:05",
-      mins: "25′",
-      title: "Task 0: 200 frame & Tạo Task CVAT",
+      time: "Bước 2",
+      mins: "Task 0",
+      title: "Mỗi người tự tạo Task trên CVAT Local & Nạp Pre-label",
       round: "Round 1",
-      gate: "Coach kiểm 10:05",
+      gate: "Đồng bộ Schema CVAT Local",
       isBreak: false,
       cells: {
-        hoa:   { text: "Canh giờ mốc 10:05; cùng Phách trả lời Coach về 5 clip đã loại", defaultStatus: "todo" },
-        phuc:  { text: "Đối chiếu cột licence_or_consent & note trong sources.csv trước kiểm tra", defaultStatus: "todo" },
-        vuong: { text: "Kiểm thử upload annotation XML vào 1 task c03 trên CVAT", defaultStatus: "todo" },
-        manh:  { text: "Chuẩn bị giải trình model pre-label & dải HUD Loại D ở c05", defaultStatus: "todo" },
-        phach: { text: "Tạo 14 task CVAT (6 overlap + 8 riêng) & import 10 XML pre-label trước 10:05", taskId: "phach-2", defaultStatus: "in_progress" }
+        hoa:   { text: "Tự tạo Task c09 (đêm) trên CVAT local & nạp bfts_c09_prelabel.xml", defaultStatus: "todo" },
+        phuc:  { text: "Tự tạo Task c10 trên CVAT local, nạp bfts_c10_prelabel.xml & rà sources.csv", defaultStatus: "todo" },
+        vuong: { text: "Tự tạo 4 Task c01, c02, c03, c04 trên CVAT local & nạp 4 XML pre-label", defaultStatus: "todo" },
+        manh:  { text: "Tự tạo 4 Task c01, c02, c05, c06 (+ c03 review) trên CVAT local & nạp pre-label", defaultStatus: "todo" },
+        phach: { text: "Tự tạo 4 Task c01, c02, c07, c08 (+ c03 review) trên CVAT local & xác nhận chuẩn xuất XML", taskId: "phach-2", defaultStatus: "in_progress" }
       }
     },
     {
       id: "S03",
-      time: "10:05–10:20",
-      mins: "15′",
-      title: "Task 1: Guideline v0 & Pilot 3 frame",
+      time: "Bước 3",
+      mins: "Task 1",
+      title: "Chốt Guideline v0 & Pilot 3 frame",
       round: "Round 1",
       gate: "",
       isBreak: false,
       cells: {
-        hoa:   { text: "Chủ trì chốt 5 lớp tối ưu & vùng không gán trên guideline_v0.pdf", taskId: "hoa-3", defaultStatus: "todo" },
-        phuc:  { text: "Giữ guideline_v0.pdf (1 trang), cập nhật bổ sung ca mới vào edge_cases.csv", taskId: "phuc-1", defaultStatus: "done" },
+        hoa:   { text: "Chủ trì chốt 4 lớp cốt lõi & vùng không gán trên guideline_v0.pdf", taskId: "hoa-3", defaultStatus: "todo" },
+        phuc:  { text: "Giữ guideline_v0.pdf (1 trang), cập nhật ca mới vào edge_cases.csv", taskId: "phuc-1", defaultStatus: "done" },
         vuong: { text: "Gán thử frame pilot #1 (c01) theo guideline v0 & ghi ca phân vân", defaultStatus: "todo" },
-        manh:  { text: "Gán thử frame pilot #2 (c05) kiểm tra vùng không gán HUD", defaultStatus: "todo" },
+        manh:  { text: "Gán thử frame pilot #2 (c05) kiểm tra nối vạch đứt lane trên đại lộ rộng", defaultStatus: "todo" },
         phach: { text: "Gán thử frame pilot #3 (c02) kiểm tra ngưỡng vẽ lane vạch mờ", defaultStatus: "todo" }
       }
     },
     {
       id: "S04",
-      time: "10:20–10:35",
-      mins: "15′",
-      title: "Task 2: Đánh giá Pre-label (c03)",
+      time: "Bước 4",
+      mins: "Task 2",
+      title: "Review Pre-label Ensemble (clip c03)",
       round: "Round 1",
       gate: "",
       isBreak: false,
       cells: {
-        hoa:   { text: "Chốt tiêu chí Giữ/Sửa/Xoá & yêu cầu rà 100% track để tránh IAA cao ảo", defaultStatus: "todo" },
+        hoa:   { text: "Chốt tiêu chí Giữ/Sửa/Xoá & yêu cầu rà 100% track tránh IAA cao ảo", defaultStatus: "todo" },
         phuc:  { text: "Chốt bảng số liệu & 3 chỗ bỏ sót cuối cùng trong prelabel_report.md", taskId: "phuc-3", defaultStatus: "todo" },
-        vuong: { text: "Review track #01–#03 trên c03 trên CVAT (drivable, crosswalk T01–T02)", defaultStatus: "todo" },
-        manh:  { text: "Review track #04–#06 trên c03 trên CVAT (traffic_light & 2 dòng lý do)", taskId: "manh-1", defaultStatus: "done" },
-        phach: { text: "Review track #07–#10 trên c03 trên CVAT (traffic_light/sign nhiễu 1f)", taskId: "phach-3", defaultStatus: "todo" }
+        vuong: { text: "Review track T00, T01, T11 trên c03 Ba Đình (drivable, stop_line, lane)", defaultStatus: "todo" },
+        manh:  { text: "Review track T02–T07 trên c03 Ba Đình (road_curb & 2 dòng lý do)", taskId: "manh-1", defaultStatus: "done" },
+        phach: { text: "Review track T08–T10, T12 trên c03 Ba Đình (mẩu nhiễu ngắn 1–2f)", taskId: "phach-3", defaultStatus: "todo" }
       }
     },
     {
       id: "S05",
-      time: "10:35–11:05",
-      mins: "30′",
-      title: "Task 3: Gán nhãn Round 1 (Độc lập)",
+      time: "Bước 5",
+      mins: "Task 3",
+      title: "Gán nhãn Round 1 (Độc lập)",
       round: "Round 1",
-      gate: "Cut-off trễ 10:58",
+      gate: "Không nhìn bài c01, c02",
       isBreak: false,
       cells: {
         hoa:   { text: "Gán c09 (ban đêm, 20f); chuẩn bị qc2_sheet.csv & kiểm chéo clip xong sớm", taskId: "hoa-4", defaultStatus: "todo" },
-        phuc:  { text: "Gán c10 (20f); soạn sẵn Slide 3–4 & test trước lệnh iaa_video", taskId: "phuc-4", defaultStatus: "todo" },
+        phuc:  { text: "Gán c10 (20f); chuẩn bị & test trước lệnh iaa_video", taskId: "phuc-4", defaultStatus: "todo" },
         vuong: { text: "Gán ĐỘC LẬP c01, c02 trước (không trao đổi) → xong làm c03, c04 (80f)", taskId: "vuong-3", defaultStatus: "todo" },
         manh:  { text: "Gán ĐỘC LẬP c01, c02 trước (không trao đổi) → xong làm c05, c06 (80f)", taskId: "manh-3", defaultStatus: "todo" },
         phach: { text: "Gán ĐỘC LẬP c01, c02 trước (không trao đổi) → xong làm c07, c08 (80f)", taskId: "phach-4", defaultStatus: "todo" }
@@ -1730,15 +1705,15 @@
     },
     {
       id: "S06",
-      time: "11:05–11:20",
-      mins: "15′",
-      title: "Task 4: Đo đồng thuận IAA v0",
+      time: "Bước 6",
+      mins: "Task 4",
+      title: "Đo đồng thuận IAA v0",
       round: "Round 1",
       gate: "",
       isBreak: false,
       cells: {
-        hoa:   { text: "Đọc kết quả IAA v0 & chọn đúng 3 chỗ đồng thuận thấp nhất đưa vào Task 5", defaultStatus: "todo" },
-        phuc:  { text: "Chạy iaa_video trên 6 XML (c01, c02 v0), điền iaa_report.md & Sheet lớp", taskId: "phuc-5", defaultStatus: "todo" },
+        hoa:   { text: "Đọc kết quả IAA v0 & chọn đúng 3 chỗ đồng thuận thấp nhất đưa vào Triage", defaultStatus: "todo" },
+        phuc:  { text: "Chạy iaa_video trên 6 XML (c01, c02 v0) & điền iaa_report.md", taskId: "phuc-5", defaultStatus: "todo" },
         vuong: { text: "Mở frame bằng chứng bất đồng trên CVAT cho đội soi trực tiếp", defaultStatus: "todo" },
         manh:  { text: "Đối chiếu từng chỉ số F1, độ lệch vạch px, Kappa, ID switch, Flicker", defaultStatus: "todo" },
         phach: { text: "Soát 100% file export chuẩn CVAT for video 1.1, không lỗi parse XML", defaultStatus: "todo" }
@@ -1746,92 +1721,50 @@
     },
     {
       id: "S07",
-      time: "11:20–11:30",
-      mins: "10′",
-      title: "Nghỉ giữa giờ",
-      round: "Nghỉ",
-      gate: "",
-      isBreak: true,
-      cells: {}
-    },
-    {
-      id: "S08",
-      time: "11:30–11:50",
-      mins: "20′",
-      title: "Task 5: Triage A–D & Gửi Form CR",
+      time: "Bước 7",
+      mins: "Task 5",
+      title: "Triage A–D & Chốt Guideline v1 nội bộ",
       round: "Round 1",
-      gate: "Nộp CR ≤ 11:40",
+      gate: "Chốt v1 + changelog",
       isBreak: false,
       cells: {
-        hoa:   { text: "Dẫn Triage A–D (8′) & nộp Form CR #1 (EC-01 lane) + ảnh làm mờ c01", taskId: "hoa-5", defaultStatus: "todo" },
-        phuc:  { text: "Hoàn thiện edge_cases.csv (≥ 5 ca) & nộp Form CR #2 (EC-02 đếm ngược)", taskId: "phuc-6", defaultStatus: "todo" },
-        vuong: { text: "Chiếu CVAT làm rõ ca bất đồng & đối chiếu ảnh làm mờ evidence_blurred/", defaultStatus: "todo" },
-        manh:  { text: "Nộp Form CR #3 (EC-03 crosswalk c03) & tính impact số track ảnh hưởng", taskId: "manh-4", defaultStatus: "todo" },
-        phach: { text: "Ghi lỗi dữ liệu Loại D vào cột note của sources.csv (không thay clip)", taskId: "phach-5", defaultStatus: "todo" }
+        hoa:   { text: "Dẫn họp Triage A–D & hoàn thiện phiếu CR-BFTS-01 (EC-01 lane c01)", taskId: "hoa-5", defaultStatus: "todo" },
+        phuc:  { text: "Hoàn thiện edge_cases.csv (≥ 5 ca) & phiếu CR-BFTS-02 (EC-02 road_curb c02)", defaultStatus: "todo" },
+        vuong: { text: "Chiếu CVAT làm rõ ca bất đồng (c01, c02, c03) để cả nhóm chốt quy tắc", defaultStatus: "todo" },
+        manh:  { text: "Hoàn thiện phiếu CR-BFTS-03 (EC-03 stop_line c03) & ước lượng impact", taskId: "manh-4", defaultStatus: "todo" },
+        phach: { text: "Ghi lỗi dữ liệu Loại D vào cột note của sources.csv & vùng không gán", taskId: "phach-5", defaultStatus: "todo" }
       }
     },
     {
-      id: "S09",
-      time: "11:50–12:10",
-      mins: "20′",
-      title: "Task 6: Đổi vai Round 2, Team-Gold & QA",
+      id: "S08",
+      time: "Bước 8",
+      mins: "Task 6",
+      title: "Đổi vai Round 2, Team-Gold & QA mẫu",
       round: "Round 2",
       gate: "ĐỔI VAI ROUND 2",
       isBreak: false,
       cells: {
-        hoa:   { text: "[Annotator R2] Sửa độc lập c01, c02 theo v1 → xuất XML v1; phụ đếm QA", taskId: "hoa-6", defaultStatus: "todo" },
-        phuc:  { text: "[Annotator R2] Sửa độc lập c01, c02 theo v1 → xuất XML v1; điền Slide 3", defaultStatus: "todo" },
-        vuong: { text: "[Reviewer / QA mới] Chốt team-gold c01, c02 & QA ≥ 60 nhãn (QCD-25..27)", taskId: "vuong-5", defaultStatus: "todo" },
+        hoa:   { text: "[Annotator R2] Sửa độc lập c01, c02 theo v1 → xuất XML v1 & phụ đếm QA", taskId: "hoa-6", defaultStatus: "todo" },
+        phuc:  { text: "[Annotator R2] Sửa độc lập c01, c02 theo v1 → xuất XML v1", taskId: "phuc-6", defaultStatus: "todo" },
+        vuong: { text: "[Reviewer/QA mới] Chốt team-gold (c01, c02) & chấm QA ≥ 60 nhãn + QCD-25..27", taskId: "vuong-5", defaultStatus: "todo" },
         manh:  { text: "[Guideline + Data Lead mới] Chốt v1/changelog, IAA v1, gold_compare & decision.md", taskId: "manh-6", defaultStatus: "todo" },
         phach: { text: "[Annotator R2 + Audit] Sửa c01, c02 v1 & chạy check_tracks / check_dataset", taskId: "phach-6", defaultStatus: "todo" }
       }
     },
     {
-      id: "S10",
-      time: "12:10–12:20",
-      mins: "10′",
-      title: "Task 7: Điền Slide & Xuất PDF",
+      id: "S09",
+      time: "Bước 9",
+      mins: "Hoàn tất",
+      title: "Kiểm định cuối, Xuất PDF & Nộp Repo GitHub",
       round: "Round 2",
-      gate: "",
+      gate: "NỘP REPO",
       isBreak: false,
       cells: {
-        hoa:   { text: "Chốt nội dung Slide 1, 2, 5 & nhẩm timing đúng 2′ đầu", defaultStatus: "todo" },
-        phuc:  { text: "Chốt Slide 3, 4 & nhẩm timing đúng 2′ sau theo present_outline.md", taskId: "phuc-7", defaultStatus: "todo" },
-        vuong: { text: "Kiểm duyệt QCD-26: mọi ảnh trên Slide/Form đã làm mờ biển số, mặt, GPS", taskId: "vuong-6", defaultStatus: "todo" },
-        manh:  { text: "Rà khớp 100% số liệu trên Slide với iaa_report, qc2_sheet & decision.md", taskId: "manh-7", defaultStatus: "todo" },
-        phach: { text: "Chạy python tools/export_pdfs.py --all xuất guideline_v1.pdf & present.pdf", taskId: "phach-7", defaultStatus: "todo" }
-      }
-    },
-    {
-      id: "S11",
-      time: "12:20–12:50",
-      mins: "30′",
-      title: "Present: 4′ trình bày + 1′ Q&A",
-      round: "Round 2",
-      gate: "XUNG PHONG +10đ",
-      isBreak: false,
-      cells: {
-        hoa:   { text: "Giơ tay XUNG PHONG lượt đầu (+4đ), nói 2′ đầu (Slide 1, 2 & chốt 5)", taskId: "hoa-7", defaultStatus: "todo" },
-        phuc:  { text: "Nói 2′ sau (Slide 3 IAA v0→v1 & Slide 4 Edge case + Form CR)", defaultStatus: "todo" },
-        vuong: { text: "Đặt 1 câu hỏi sắc bén cho nhóm bạn lấy điểm cộng Q&A (+2đ)", taskId: "vuong-7", defaultStatus: "todo" },
-        manh:  { text: "Hỗ trợ trả lời Q&A kỹ thuật (pre-label GPU, IAA, gold_compare)", defaultStatus: "todo" },
-        phach: { text: "Trình chiếu slide mượt & hỗ trợ giải đáp Q&A về dữ liệu 200 frame", defaultStatus: "todo" }
-      }
-    },
-    {
-      id: "S12",
-      time: "12:50–13:00",
-      mins: "10′",
-      title: "Nộp đủ 8 mục, Exit Ticket & Retro",
-      round: "Round 2",
-      gate: "Chốt buổi 13:00",
-      isBreak: false,
-      cells: {
-        hoa:   { text: "Làm Exit ticket 3 câu (7đ) + Retro 3 câu (3đ) & chốt nộp bài nhóm", defaultStatus: "todo" },
-        phuc:  { text: "Làm Exit ticket + Retro cá nhân, kiểm bản nộp PDF cuối cùng", defaultStatus: "todo" },
-        vuong: { text: "Làm Exit ticket + Retro cá nhân", defaultStatus: "todo" },
-        manh:  { text: "Soát đủ 8 mục nộp chuẩn + làm Exit ticket & Retro cá nhân", defaultStatus: "todo" },
-        phach: { text: "Kiểm lần cuối KHÔNG lọt raw/ .mp4 + làm Exit ticket & Retro cá nhân", defaultStatus: "todo" }
+        hoa:   { text: "Soát toàn bộ danh mục file repo & chốt merge/push nhánh main", defaultStatus: "todo" },
+        phuc:  { text: "Kiểm nhất quán số liệu giữa guideline_v1, changelog, iaa_report & decision", defaultStatus: "todo" },
+        vuong: { text: "Xác nhận qc2_sheet.csv đủ ≥ 60 nhãn, tỷ lệ lỗi chính ≤ 5% và khớp quyết định", taskId: "vuong-6", defaultStatus: "todo" },
+        manh:  { text: "Xác nhận memo 5 dòng decision.md khớp mọi bảng số liệu trong repo", taskId: "manh-5", defaultStatus: "todo" },
+        phach: { text: "Chạy python tools/export_pdfs.py --all xuất guideline_v1.pdf & kiểm 0 file .mp4", defaultStatus: "todo" }
       }
     }
   ];
@@ -2220,9 +2153,9 @@
       var itemsHtml = [];
 
       TIMELINE_SLOTS.forEach(function (slot) {
-        if (slot.id === "S09") {
+        if (slot.id === "S08") {
           itemsHtml.push(
-            '<div class="v-swap-divider">CHUYỂN GIAO ĐỔI VAI ROUND 1 → ROUND 2 (11:50) · Vai mới của ' +
+            '<div class="v-swap-divider">CHUYỂN GIAO ĐỔI VAI ROUND 1 → ROUND 2 · Vai mới của ' +
               escapeHtml(mem.name) + ": " + escapeHtml(mem.r2Role) +
             "</div>"
           );
@@ -2270,7 +2203,7 @@
         '<h3 style="margin:0; font-size:17px; color:var(--brand-900);">Timeline cá nhân: ' + escapeHtml(mem.name) + "</h3>" +
         '<div style="font-size:13px; color:var(--text-secondary);">Round 1: <strong>' + escapeHtml(mem.r1Role) + '</strong> → Round 2: <strong>' + escapeHtml(mem.r2Role) + '</strong> · Clip: <code>' + escapeHtml(mem.clips) + "</code></div>" +
         "</div>" +
-        '<span class="badge ai">09:30 → 13:00 (12 mốc)</span>' +
+        '<span class="badge ai">9 bước phối hợp (R1 → R2)</span>' +
         "</div>" +
         '<div class="v-timeline-list">' + itemsHtml.join("") + "</div>" +
         "</div>";
@@ -2292,7 +2225,7 @@
     var rowsHtml = TIMELINE_SLOTS.map(function (slot) {
       var rowClasses = [];
       if (slot.id === state.currentSlot) rowClasses.push("is-current-row");
-      if (slot.id === "S09") rowClasses.push("is-r2-start");
+      if (slot.id === "S08") rowClasses.push("is-r2-start");
       var rowAttr = rowClasses.length ? ' class="' + rowClasses.join(" ") + '"' : "";
 
       var curPill = slot.id === state.currentSlot ? '<span class="badge update">ĐANG DIỄN RA</span> ' : "";
@@ -2515,7 +2448,7 @@
   document.getElementById("btn-export-json").addEventListener("click", function () {
     var payload = {
       exported_at: new Date().toISOString(),
-      team: "Nhóm 5 (AI20K K5)",
+      team: "Nhóm BFTS (AI20K K5)",
       announcements: state.announcements,
       members: state.members.map(function (m) {
         return {
@@ -2533,12 +2466,12 @@
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
     a.href = url;
-    a.download = "team5_progress_report.json";
+    a.download = "bfts_progress_report.json";
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    showToast("Đã tải file team5_progress_report.json");
+    showToast("Đã tải file bfts_progress_report.json");
   });
 
   document.getElementById("btn-reset-all").addEventListener("click", function () {
