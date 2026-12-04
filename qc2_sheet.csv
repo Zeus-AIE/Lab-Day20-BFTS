@@ -1,7 +1,76 @@
 sample_id,clip,frame,track_id,class,annotator,error_code,severity,description,action_needed
-S01,c03,f08,T06,road_curb,Nguyen Huy Vuong,NONE,ok,[Mau dat chuan - khong loi],None
-S02,c05,f04,T03,lane,Trinh Duc Manh,QCV-22,chinh,[Vi du: thuoc tinh style nhap nhay solid->dashed->solid f04-f06],Sua thuoc tinh track T03
-S03,c07,f12,T02,lane,Nguyen The Phach,QCV-21,chinh,[Vi du: doi ID sau khi bi xe may che 2 frame],Noi lai cung 1 Track ID
-S04,c09,f15,T00,drivable,La Thai Hoa,QCV-23,nhe,[Vi du: polygon giat >10px giua f14-f15],Lam muot keyframe
-S05,c03,f18,T01,stop_line,Phan Le Hoang Phuc,QCV-24,chinh,[Vi du: vach dung bi nguoi che nhung quen bat occluded=true],Bat occluded=true tai f14-f18
-S06,c04,f01,-,dataset,Nguyen The Phach,QCD-27,nhe,[Vi du check_dataset: phat hien frame trung hoac sai ten],Kiem lai frames/ va sources.csv
+S01,c03,f02,T00,drivable,Nguyen Huy Vuong,QCV-23,nhe,Goc polygon drivable quanh SUV trang hoi sac o f02 [Reviewer: La Thai Hoa],Da lam muot trong ban final
+S02,c03,f01,T00,drivable,Nguyen Huy Vuong,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: La Thai Hoa],None
+S03,c03,f20,T00,drivable,Nguyen Huy Vuong,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: La Thai Hoa],None
+S04,c03,f09,T01,stop_line,Nguyen Huy Vuong,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: La Thai Hoa],None
+S05,c03,f01,T02,road_curb,Nguyen Huy Vuong,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: La Thai Hoa],None
+S06,c03,f20,T02,road_curb,Nguyen Huy Vuong,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: La Thai Hoa],None
+S07,c03,f15,T03,road_curb,Nguyen Huy Vuong,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: La Thai Hoa],None
+S08,c03,f14,T04,road_curb,Nguyen Huy Vuong,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: La Thai Hoa],None
+S09,c03,f20,T04,road_curb,Nguyen Huy Vuong,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: La Thai Hoa],None
+S10,c04,f01,T00,drivable,Nguyen Huy Vuong,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: La Thai Hoa],None
+S11,c04,f20,T00,drivable,Nguyen Huy Vuong,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: La Thai Hoa],None
+S12,c04,f11,T01,road_curb,Nguyen Huy Vuong,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: La Thai Hoa],None
+S13,c04,f01,T02,road_curb,Nguyen Huy Vuong,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: La Thai Hoa],None
+S14,c04,f20,T02,road_curb,Nguyen Huy Vuong,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: La Thai Hoa],None
+S15,c04,f11,T03,lane,Nguyen Huy Vuong,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: La Thai Hoa],None
+S16,c04,f01,T04,lane,Nguyen Huy Vuong,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: La Thai Hoa],None
+S17,c04,f20,T04,lane,Nguyen Huy Vuong,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: La Thai Hoa],None
+S18,c04,f11,T05,lane,Nguyen Huy Vuong,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: La Thai Hoa],None
+S19,c05,f05,T01,road_curb,Trinh Duc Manh,QCV-23,nhe,Doan noi bo via trai f04-f05 hoi lech nhe sau khi gop track [Reviewer: Nguyen Huy Vuong],"Khong vuot nguong 10 px, dat yeu cau"
+S20,c05,f01,T00,drivable,Trinh Duc Manh,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S21,c05,f01,T01,road_curb,Trinh Duc Manh,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S22,c05,f01,T02,road_curb,Trinh Duc Manh,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S23,c05,f01,T03,lane,Trinh Duc Manh,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S24,c05,f01,T04,lane,Trinh Duc Manh,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S25,c05,f12,T05,lane,Trinh Duc Manh,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S26,c05,f01,T06,lane,Trinh Duc Manh,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S27,c05,f05,T07,lane,Trinh Duc Manh,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S28,c06,f12,T10,lane,Trinh Duc Manh,QCV-24,chinh,Vach lane dung o f12 truoc khi vao giao lo; can kiem xac nhan het vach son [Reviewer: Nguyen Huy Vuong],Da ra xac nhan do xe khuat xa
+S29,c06,f01,T00,drivable,Trinh Duc Manh,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S30,c06,f06,T01,stop_line,Trinh Duc Manh,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S31,c06,f01,T02,road_curb,Trinh Duc Manh,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S32,c06,f02,T03,road_curb,Trinh Duc Manh,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S33,c06,f06,T04,road_curb,Trinh Duc Manh,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S34,c06,f04,T05,lane,Trinh Duc Manh,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S35,c06,f01,T06,lane,Trinh Duc Manh,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S36,c06,f01,T07,lane,Trinh Duc Manh,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S37,c07,f07,T01,road_curb,Nguyen The Phach,QC1-01,chinh,Bo via phia doi dien bi hang xe do che nhieu doan nen chi gan 1 bo via chinh [Reviewer: Nguyen Huy Vuong],Ap dung CR-BFTS-02 (>30% khuat)
+S38,c07,f01,T00,lane,Nguyen The Phach,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S39,c07,f11,T00,lane,Nguyen The Phach,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S40,c07,f20,T00,lane,Nguyen The Phach,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S41,c07,f01,T01,road_curb,Nguyen The Phach,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S42,c07,f11,T01,road_curb,Nguyen The Phach,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S43,c07,f20,T01,road_curb,Nguyen The Phach,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S44,c07,f01,T02,drivable,Nguyen The Phach,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S45,c07,f11,T02,drivable,Nguyen The Phach,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S46,c08,f01,T00,lane,Nguyen The Phach,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S47,c08,f11,T00,lane,Nguyen The Phach,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S48,c08,f20,T00,lane,Nguyen The Phach,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S49,c08,f01,T01,road_curb,Nguyen The Phach,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S50,c08,f11,T01,road_curb,Nguyen The Phach,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S51,c08,f20,T01,road_curb,Nguyen The Phach,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S52,c08,f01,T02,road_curb,Nguyen The Phach,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S53,c08,f11,T02,road_curb,Nguyen The Phach,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S54,c08,f20,T02,road_curb,Nguyen The Phach,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S55,c09,f07,T08,lane,La Thai Hoa,QCV-23,nhe,Vach lane ngoai gan mep trai f07 di chuyen nhanh khi om cua [Reviewer: Nguyen Huy Vuong],Trong nguong sai so cho phep
+S56,c09,f01,T00,drivable,La Thai Hoa,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S57,c09,f01,T01,road_curb,La Thai Hoa,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S58,c09,f01,T02,road_curb,La Thai Hoa,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S59,c09,f01,T03,road_curb,La Thai Hoa,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S60,c09,f01,T04,road_curb,La Thai Hoa,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S61,c09,f01,T05,lane,La Thai Hoa,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S62,c09,f01,T06,lane,La Thai Hoa,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S63,c09,f01,T07,lane,La Thai Hoa,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S64,c10,f01,T00,drivable,Phan Le Hoang Phuc,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S65,c10,f20,T00,drivable,Phan Le Hoang Phuc,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S66,c10,f11,T01,road_curb,Phan Le Hoang Phuc,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S67,c10,f01,T02,road_curb,Phan Le Hoang Phuc,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S68,c10,f20,T02,road_curb,Phan Le Hoang Phuc,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S69,c10,f11,T03,lane,Phan Le Hoang Phuc,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S70,c10,f01,T04,lane,Phan Le Hoang Phuc,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S71,c10,f20,T04,lane,Phan Le Hoang Phuc,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+S72,c10,f11,T05,lane,Phan Le Hoang Phuc,NONE,ok,Dat chuan 4 lop Road v2.0 & QCV-21..24 [Reviewer: Nguyen Huy Vuong],None
+D01,c01-c10,f01-f20,-,dataset,Nguyen The Phach,QCD-25,ok,10/10 clip du nguon & giay phep hoc tap YouTube trong sources.csv [Reviewer: Nguyen Huy Vuong],None
+D02,c01-c10,f01-f20,-,dataset,La Thai Hoa,QCD-26,ok,Khong cong bo anh tho ra ngoai; 3 anh trong present.pdf da lam mo bien so/mat nguoi [Reviewer: Nguyen Huy Vuong],None
+D03,c01-c10,f01-f20,-,dataset,Nguyen The Phach,QCD-27,ok,"check_dataset_local PASS 200/200 JPG 1280px, min_step_mae=5.62, 0 video .mp4 [Reviewer: Nguyen Huy Vuong]",None
