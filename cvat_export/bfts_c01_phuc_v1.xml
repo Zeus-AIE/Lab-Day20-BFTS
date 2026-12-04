@@ -153,8 +153,8 @@ unknown</values>
     <polyline frame="2" outside="0" occluded="1" keyframe="1" z_order="0" points="660.43,492.39;673.84,492.47;687.28,492.41;700.83,492.18;714.53,491.86;728.39,491.50;742.34,491.20;756.31,491.04">
       <attribute name="occluded">true</attribute>
     </polyline>
-    <polyline frame="3" outside="0" occluded="0" keyframe="1" z_order="0" points="658.42,493.40;672.59,493.53;686.79,493.51;701.10,493.34;715.57,493.06;730.19,492.75;744.90,492.50;759.63,492.39">
-      <attribute name="occluded">false</attribute>
+    <polyline frame="3" outside="0" occluded="1" keyframe="1" z_order="0" points="658.42,493.40;672.59,493.53;686.79,493.51;701.10,493.34;715.57,493.06;730.19,492.75;744.90,492.50;759.63,492.39">
+      <attribute name="occluded">true</attribute>
     </polyline>
     <polyline frame="4" outside="0" occluded="0" keyframe="1" z_order="0" points="657.04,494.72;671.50,494.94;685.99,495.02;700.59,494.94;715.34,494.76;730.24,494.54;745.24,494.39;760.25,494.37">
       <attribute name="occluded">false</attribute>
@@ -171,11 +171,11 @@ unknown</values>
     <polyline frame="8" outside="0" occluded="0" keyframe="1" z_order="0" points="657.47,498.67;674.57,498.76;691.70,498.69;708.94,498.47;726.34,498.14;743.88,497.79;761.53,497.49;779.18,497.33">
       <attribute name="occluded">false</attribute>
     </polyline>
-    <polyline frame="9" outside="0" occluded="0" keyframe="1" z_order="0" points="657.20,499.85;674.71,499.98;692.24,499.96;709.89,499.79;727.69,499.51;745.64,499.20;763.69,498.95;781.75,498.83">
-      <attribute name="occluded">false</attribute>
+    <polyline frame="9" outside="0" occluded="1" keyframe="1" z_order="0" points="657.20,499.85;674.71,499.98;692.24,499.96;709.89,499.79;727.69,499.51;745.64,499.20;763.69,498.95;781.75,498.83">
+      <attribute name="occluded">true</attribute>
     </polyline>
-    <polyline frame="10" outside="0" occluded="0" keyframe="1" z_order="0" points="656.54,502.00;674.57,502.13;692.63,502.12;710.80,501.94;729.12,501.66;747.60,501.35;766.17,501.11;784.75,500.99">
-      <attribute name="occluded">false</attribute>
+    <polyline frame="10" outside="0" occluded="1" keyframe="1" z_order="0" points="656.54,502.00;674.57,502.13;692.63,502.12;710.80,501.94;729.12,501.66;747.60,501.35;766.17,501.11;784.75,500.99">
+      <attribute name="occluded">true</attribute>
     </polyline>
     <polyline frame="11" outside="0" occluded="1" keyframe="1" z_order="0" points="654.83,504.14;673.59,504.28;692.39,504.26;711.30,504.08;730.36,503.80;749.57,503.49;768.88,503.25;788.21,503.13">
       <attribute name="occluded">true</attribute>
