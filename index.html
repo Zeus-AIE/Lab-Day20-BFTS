@@ -1215,7 +1215,7 @@
       <a class="nav-pill" href="#members-sec">Nhiệm vụ từng thành viên</a>
       <a class="nav-pill" href="#evidence-sec">Kho tài liệu Repo</a>
     </div>
-    <span class="nav-deadline">Mục tiêu nhóm BFTS: Hoàn tất 14 Task CVAT → Round 1 độc lập → Đổi vai R2 &amp; Nộp Repo</span>
+    <span class="nav-deadline">Mục tiêu nhóm BFTS: Tự tạo Task CVAT Local → Round 1 độc lập → Đổi vai R2 &amp; Trao đổi qua Repo</span>
   </div>
 </nav>
 
@@ -1360,7 +1360,7 @@
         <label for="tl-current-slot">Bước đang làm (highlight)</label>
         <select id="tl-current-slot">
           <option value="S01">Bước 1 · Khởi động &amp; Đồng bộ Repo</option>
-          <option value="S02" selected>Bước 2 · Tạo 14 Task CVAT &amp; Nạp Pre-label</option>
+          <option value="S02" selected>Bước 2 · Tự tạo Task CVAT Local &amp; Nạp Pre-label</option>
           <option value="S03">Bước 3 · Chốt Guideline v0 &amp; Pilot 3 frame</option>
           <option value="S04">Bước 4 · Review Pre-label (c03)</option>
           <option value="S05">Bước 5 · Gán nhãn Round 1 (Độc lập)</option>
@@ -1484,16 +1484,16 @@
 (function () {
   "use strict";
 
-  var STORAGE_KEY = "lab20_bfts_progress_board_v6";
+  var STORAGE_KEY = "lab20_bfts_progress_board_v7";
 
   var DEFAULT_ANNOUNCEMENTS = [
     {
       id: "ann-2",
       category: "urgent",
       time: "Bước tiếp theo",
-      title: "Việc cần làm ngay: Clone repo, tạo 14 Task CVAT & nạp 10 XML pre-label",
+      title: "Việc cần làm ngay: Clone repo, tự tạo Task trên CVAT Local & trao đổi XML qua GitHub",
       author: "Lã Thái Hòa (Trưởng nhóm)",
-      body: "4 thành viên git pull bản mới nhất của repo và kiểm tra cột nhiệm vụ tên mình trên bảng Timeline. Nguyễn Thế Phách tạo Project AI20K_Lab20_BFTS (4 nhãn), tạo 14 task CVAT (6 task độc lập cho c01, c02 + 8 task c03..c10) và import sẵn 10 file XML từ cvat_export/prelabel/.",
+      body: "Do nhóm dùng CVAT local trên máy từng người: mỗi thành viên git pull repo, dán file cvat_export/cvat_labels_bfts.json vào tab Raw khi tạo Project AI20K_Lab20_BFTS để đồng bộ 100% nhãn, tự tạo các Task được giao theo bảng Timeline, import XML từ cvat_export/prelabel/ và xuất CVAT for video 1.1 push lên repo để trao đổi.",
       custom: false
     },
     {
@@ -1526,7 +1526,7 @@
   ];
 
   var PHASES = [
-    { id: "P0", time: "Chặng 0", name: "Dữ liệu 200f & Tạo 14 Task CVAT" },
+    { id: "P0", time: "Chặng 0", name: "Dữ liệu 200f & Tự tạo Task CVAT Local" },
     { id: "P1", time: "Chặng 1", name: "Chốt Guideline v0 & Pilot 3 frame" },
     { id: "P2", time: "Chặng 2", name: "Review Pre-label Ensemble (c03)" },
     { id: "P3", time: "Chặng 3", name: "Gán nhãn Round 1 (Độc lập)" },
@@ -1545,7 +1545,7 @@
       clips: "c09 (đêm ĐN) R1 · c01, c02 (v1) R2",
       tasks: [
         { id: "hoa-1", phase: "P0", round: "Chuẩn bị", title: "Chốt đội hình 5 người, nguồn 10 clip & kho tài liệu trên repo", detail: "Hoàn tất sources.csv, kiểm duyệt chất lượng dữ liệu và phân công rõ ràng cho 5 thành viên.", ref: "README.md", status: "done" },
-        { id: "hoa-2", phase: "P0", round: "Chuẩn bị", title: "Điều phối nhóm git pull repo, đăng nhập CVAT & chốt 4 luật làm việc", detail: "Đảm bảo cả 5 thành viên dùng đúng 4 lớp (drivable, lane, road_curb, stop_line) và không nhìn bài khi làm overlap.", ref: "index.html", status: "in_progress" },
+        { id: "hoa-2", phase: "P0", round: "Chuẩn bị", title: "Điều phối nhóm git pull repo, dựng CVAT local từ JSON chuẩn & chốt 4 luật", detail: "Cả 5 máy dùng chung cvat_export/cvat_labels_bfts.json (4 lớp), tự tạo task của mình và không nhìn bài khi làm overlap.", ref: "cvat_export/cvat_labels_bfts.json", status: "in_progress" },
         { id: "hoa-3", phase: "P1", round: "Round 1", title: "Dẫn chốt Guideline v0 (4 lớp cốt lõi) & vùng không gán", detail: "Dùng bản guideline_v0.pdf 1 trang; thống nhất tiêu chí sau khi gán thử 3 frame pilot.", ref: "guideline_v0.pdf", status: "todo" },
         { id: "hoa-4", phase: "P3", round: "Round 1", title: "Gán clip c09 (ban đêm ĐN 4K) + kiểm chéo lỗi QC Round 1", detail: "Chú ý sửa màu vạch trắng bị đèn vàng ám màu và gắn đúng nhãn stop_line ở f014; xuất bfts_c09_hoa.xml.", ref: "cvat_export/prelabel/bfts_c09_prelabel.xml", status: "todo" },
         { id: "hoa-5", phase: "P4", round: "Round 1", title: "Dẫn họp Triage A–D nội bộ & chốt phiếu CR-BFTS-01 (lane)", detail: "Hoàn thiện phiếu CR-BFTS-01 trong cr_forms_draft.md kèm bằng chứng c01 f01–f20 để cập nhật v1.", ref: "cr_forms_draft.md", status: "todo" },
@@ -1579,7 +1579,7 @@
       clips: "c01, c02 (overlap) + c03, c04 (80f)",
       tasks: [
         { id: "vuong-1", phase: "P2", round: "Chuẩn bị", title: "Chuẩn bị sẵn bộ pre-label XML Ensemble 4 Model cho c01..c04", detail: "Đã có sẵn bfts_c01..c04_prelabel.xml và báo cáo prelabel_report.md.", ref: "prelabel_report.md", status: "done" },
-        { id: "vuong-2", phase: "P0", round: "Chuẩn bị", title: "Đăng nhập CVAT & xem trước contact_sheet.jpg của c01..c04", detail: "Làm 1 frame pilot theo guideline_v0 và rà track T00, T01, T11 của c03 Ba Đình ở Chặng 2.", ref: "contact_sheet.jpg", status: "in_progress" },
+        { id: "vuong-2", phase: "P0", round: "Chuẩn bị", title: "Tự tạo Task c01..c04 trên CVAT local & nạp XML pre-label", detail: "Dán cvat_labels_bfts.json vào Project local, mở c03 Ba Đình kiểm hiển thị 4 lớp & chuẩn bị review T00, T01, T11.", ref: "cvat_export/README.md", status: "in_progress" },
         { id: "vuong-3", phase: "P3", round: "Round 1", title: "Gán ĐỘC LẬP 2 overlap clip c01, c02 trước (tuyệt đối không trao đổi)", detail: "Tận dụng nội suy keyframe, sửa kỹ stop_line c01 & vạch tim vàng mờ/bó vỉa c02; xuất XML v0.", ref: "cvat_export/prelabel/bfts_c01_prelabel.xml", status: "todo" },
         { id: "vuong-4", phase: "P3", round: "Round 1", title: "Gán 2 clip riêng c03, c04 → xuất bfts_c03_vuong.xml & bfts_c04_vuong.xml", detail: "Trên c03 Ba Đình nhớ nối trọn stop_line T01 xuyên dưới gầm SUV trắng (+ occluded=true) và mở rộng drivable f001–f003.", ref: "cvat_export/README.md", status: "todo" },
         { id: "vuong-5", phase: "P5", round: "Round 2", title: "Đổi vai Reviewer mới: So 3 bản R2 để chốt team-gold cho c01 & c02", detail: "Xuất bfts_c01_gold.xml & bfts_c02_gold.xml làm chuẩn chấm F1 nội bộ.", ref: "iaa_report.md", status: "todo" },
@@ -1596,7 +1596,7 @@
       clips: "c01, c02 (overlap) + c05, c06 (80f)",
       tasks: [
         { id: "manh-1", phase: "P2", round: "Chuẩn bị", title: "Chạy xong Ensemble 4 Model GPU (YOLO26x + YOLOP + SAM 3 + Mask2Former) cho 200f", detail: "Xuất 10 XML pre-label (172 track, 4 lớp) cho bộ 10 clip 4K góc thẳng và kiểm chứng số liệu thật trên clip c03 Ba Đình.", ref: "tools/run_prelabel_cvat.py", status: "done" },
-        { id: "manh-2", phase: "P0", round: "Chuẩn bị", title: "Đăng nhập CVAT & xem trước bộ clip mới c05 (Võ Nguyên Giáp) + c06 (Trần Duy Hưng)", detail: "Đọc trước prelabel_report.md để sẵn sàng review track T02–T07 (road_curb) của c03 ở Chặng 2.", ref: "prelabel_report.md", status: "in_progress" },
+        { id: "manh-2", phase: "P0", round: "Chuẩn bị", title: "Tự tạo Task c01, c02, c05, c06 trên CVAT local & nạp XML pre-label", detail: "Dán cvat_labels_bfts.json vào Project local, mở thêm c03 để sẵn sàng review track T02–T07 (road_curb) ở Chặng 2.", ref: "cvat_export/README.md", status: "in_progress" },
         { id: "manh-3", phase: "P3", round: "Round 1", title: "Gán ĐỘC LẬP c01, c02 trước rồi làm clip riêng c05, c06 → xuất XML", detail: "Kiểm tra nối đều vạch đứt lane trên c05 (Võ Nguyên Giáp) & đủ 4 lớp (có stop_line + bó vỉa đỏ-trắng) trên c06 Trần Duy Hưng.", ref: "cvat_export/prelabel/bfts_c05_prelabel.xml", status: "todo" },
         { id: "manh-4", phase: "P4", round: "Round 1", title: "Soạn phiếu nội bộ CR-BFTS-03 (stop_line c03 bị che)", detail: "Ghi rõ bằng chứng c03 f01–f20 + ước lượng impact số track bị ảnh hưởng.", ref: "cr_forms_draft.md", status: "todo" },
         { id: "manh-5", phase: "P5", round: "Round 2", title: "Đổi vai: Chốt guideline_v1.md & changelog.md (gắn đủ mã CR-BFTS)", detail: "Mỗi dòng thay đổi v0→v1 phải kèm cr_id thống nhất trong nhóm.", ref: "changelog.md", status: "todo" },
@@ -1613,7 +1613,7 @@
       clips: "c01, c02 (overlap) + c07, c08 (80f)",
       tasks: [
         { id: "phach-1", phase: "P0", round: "Chuẩn bị", title: "Thu thập & chuẩn hóa xong 200 frame (10 clip VN), sources.csv & check_dataset", detail: "Đạt 100% PASS QCD-25 & QCD-27 (1280×720, min_step_mae = 5,62, 0 video .mp4).", ref: "tools/check_dataset_local.py", status: "done" },
-        { id: "phach-2", phase: "P0", round: "Chuẩn bị", title: "Tạo Project AI20K_Lab20_BFTS, 14 task CVAT & upload sẵn 10 XML pre-label", detail: "6 task riêng cho c01, c02 (Vượng/Mạnh/Phách) + 8 task c03..c10 dùng đúng 4 lớp.", ref: "cvat_export/README.md", status: "in_progress" },
+        { id: "phach-2", phase: "P0", round: "Chuẩn bị", title: "Kiểm thử schema cvat_labels_bfts.json, tự tạo Task c01, c02, c07, c08 trên CVAT local", detail: "Xác nhận import CVAT 1.1 chạy mượt trên CVAT local và hướng dẫn cả nhóm xuất đúng định dạng trao đổi qua repo.", ref: "cvat_export/README.md", status: "in_progress" },
         { id: "phach-3", phase: "P2", round: "Round 1", title: "Review track T08–T10, T12 của c03 trên CVAT & góp ý Task 1 pilot", detail: "Xác nhận nhiễu ngắn 1–2f (xoá) và ghi 3 chỗ model bỏ sót/sai màu đêm c09 vào edge_cases.csv.", ref: "prelabel_report.md", status: "todo" },
         { id: "phach-4", phase: "P3", round: "Round 1", title: "Gán ĐỘC LẬP c01, c02 trước rồi làm clip riêng c07, c08 → xuất XML", detail: "Kiểm lại định dạng CVAT for video 1.1 của cả nhóm trước khi đo IAA v0.", ref: "cvat_export/prelabel/bfts_c07_prelabel.xml", status: "todo" },
         { id: "phach-5", phase: "P4", round: "Round 1", title: "Cập nhật lỗi dữ liệu Loại D vào note của sources.csv & kiểm lỗi XML", detail: "Ghi chú vùng lóa đèn pha/ám đèn vàng c09 & bóng râm dưới cầu c06 vào sources.csv.", ref: "sources.csv", status: "todo" },
@@ -1632,27 +1632,27 @@
       gate: "",
       isBreak: false,
       cells: {
-        hoa:   { text: "Điều phối nhóm git pull repo, chốt 4 lớp nhãn & nguyên tắc gán độc lập", taskId: "hoa-2", defaultStatus: "in_progress" },
-        phuc:  { text: "Rà soát sources.csv và các file mẫu báo cáo trên repo", taskId: "phuc-2", defaultStatus: "in_progress" },
-        vuong: { text: "Đăng nhập CVAT, mở contact_sheet.jpg xem trước c01..c04", taskId: "vuong-2", defaultStatus: "in_progress" },
-        manh:  { text: "Đăng nhập CVAT, kiểm clip mới c05 (Võ Nguyên Giáp 4K) & Ensemble 4 Model", taskId: "manh-2", defaultStatus: "in_progress" },
-        phach: { text: "Chạy lại check_dataset_local.py, kiểm đủ 200 ảnh bfts_cXX_YYY.jpg", taskId: "phach-1", defaultStatus: "done" }
+        hoa:   { text: "Điều phối nhóm git pull repo, gửi hướng dẫn dán cvat_labels_bfts.json trên CVAT local", taskId: "hoa-2", defaultStatus: "in_progress" },
+        phuc:  { text: "Rà soát sources.csv và chuẩn bị Project CVAT local cho c10", taskId: "phuc-2", defaultStatus: "in_progress" },
+        vuong: { text: "Pull repo, xem contact_sheet.jpg & dựng Project CVAT local cho c01..c04", taskId: "vuong-2", defaultStatus: "in_progress" },
+        manh:  { text: "Pull repo, dựng Project CVAT local cho c01, c02, c05, c06 & kiểm Ensemble", taskId: "manh-2", defaultStatus: "in_progress" },
+        phach: { text: "Chạy check_dataset_local.py & test nhập schema cvat_labels_bfts.json trên CVAT local", taskId: "phach-1", defaultStatus: "done" }
       }
     },
     {
       id: "S02",
       time: "Bước 2",
       mins: "Task 0",
-      title: "Tạo 14 Task CVAT & Nạp 10 XML Pre-label",
+      title: "Mỗi người tự tạo Task trên CVAT Local & Nạp Pre-label",
       round: "Round 1",
-      gate: "Cổng vào CVAT",
+      gate: "Đồng bộ Schema CVAT Local",
       isBreak: false,
       cells: {
-        hoa:   { text: "Kiểm phân quyền & danh sách 14 task CVAT đúng tên thành viên", defaultStatus: "todo" },
-        phuc:  { text: "Đối chiếu cột licence_or_consent & note trong sources.csv", defaultStatus: "todo" },
-        vuong: { text: "Kiểm thử mở Job c03 trên CVAT xem hiển thị đủ 4 lớp pre-label", defaultStatus: "todo" },
-        manh:  { text: "Kiểm thử mở Job c05 xác nhận vạch đứt lane & bó vỉa hiển thị chuẩn", defaultStatus: "todo" },
-        phach: { text: "Tạo Project AI20K_Lab20_BFTS (4 nhãn), tạo 14 task & upload 10 XML pre-label", taskId: "phach-2", defaultStatus: "in_progress" }
+        hoa:   { text: "Tự tạo Task c09 (đêm) trên CVAT local & nạp bfts_c09_prelabel.xml", defaultStatus: "todo" },
+        phuc:  { text: "Tự tạo Task c10 trên CVAT local, nạp bfts_c10_prelabel.xml & rà sources.csv", defaultStatus: "todo" },
+        vuong: { text: "Tự tạo 4 Task c01, c02, c03, c04 trên CVAT local & nạp 4 XML pre-label", defaultStatus: "todo" },
+        manh:  { text: "Tự tạo 4 Task c01, c02, c05, c06 (+ c03 review) trên CVAT local & nạp pre-label", defaultStatus: "todo" },
+        phach: { text: "Tự tạo 4 Task c01, c02, c07, c08 (+ c03 review) trên CVAT local & xác nhận chuẩn xuất XML", taskId: "phach-2", defaultStatus: "in_progress" }
       }
     },
     {

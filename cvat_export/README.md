@@ -1,49 +1,52 @@
-# Quy ước xuất & nhập file CVAT (`cvat_export/`)
+# Quy ước CVAT Local & Trao đổi file XML qua Repo (`cvat_export/`)
 
-> **Định dạng bắt buộc:** **CVAT for video 1.1** (`.xml`).  
-> Khi xuất trên CVAT: chọn **Export task dataset** → Export format: **`CVAT for video 1.1`** → lấy file `annotations.xml` và đặt tên theo chuẩn `bfts_clip_nguoigan.xml` dưới đây.
-
----
-
-## 0. File Pre-label sẵn sàng Import (`cvat_export/prelabel/`)
-
-Nhóm đã chạy sẵn pipeline **Ensemble 4 mô hình chuyên dụng trên GPU** (`YOLO26x + YOLOP BDD100K + Meta SAM 3 + Mask2Former Swin-Large Mapillary Vistas Panoptic`) cho toàn bộ 10 clip (`c01..c10`) và xuất chuẩn **CVAT for video 1.1**:
-* Thư mục: `cvat_export/prelabel/bfts_c01_prelabel.xml` → `bfts_c10_prelabel.xml` (tổng **172 track**, đủ đúng **4 lớp chọn**: `drivable`, `lane`, `road_curb`, `stop_line`; **đã lọc bỏ xe/người**, chỉ dùng để bật `occluded`).
-* **Cách import vào CVAT:** Vào Task trên CVAT → **Actions → Upload annotations → CVAT 1.1** → chọn đúng file `bfts_cXX_prelabel.xml`.
-* *(Với 2 overlap clip `c01`, `c02`: import `bfts_c01_prelabel.xml` và `bfts_c02_prelabel.xml` làm nền khởi điểm giống nhau cho cả 3 task riêng của Vượng, Mạnh, Phách, sau đó mỗi người tự sửa độc lập và không nhìn bài nhau.)*
+> **Mô hình làm việc (CVAT Local):** Nhóm chạy **CVAT cài cục bộ trên máy từng người** (`localhost:8080`). Mỗi thành viên **tự tạo Project và các Task được phân công** trên CVAT local của mình, nạp sẵn file pre-label XML, gán xong thì xuất **`CVAT for video 1.1` (`.xml`)** đúng tên chuẩn rồi **commit & push lên repo GitHub** để trao đổi, chạy IAA và chốt QA.
 
 ---
 
-## 1. File xuất cho 2 Overlap Clip (`c01`, `c02` — tổng 40 frame)
+## 0. Hướng dẫn tự tạo Project & Task trên CVAT Local (5 bước chuẩn giống nhau cho 5 máy)
+
+1. **Pull repo mới nhất:** `git pull origin main`
+2. **Tạo Project trên CVAT local (`AI20K_Lab20_BFTS`):**
+   * Vào **Projects → + Create a new project** → Đặt tên `AI20K_Lab20_BFTS`.
+   * Chuyển sang tab **Raw** trong phần Labels → copy dán toàn bộ nội dung file [`cvat_labels_bfts.json`](cvat_labels_bfts.json) để đảm bảo cả 5 máy có **100% cùng tên lớp & thuộc tính** (`drivable`, `lane`, `road_curb`, `stop_line`).
+3. **Tự tạo Task cho các clip thuộc phần mình:**
+   * Vào Project `AI20K_Lab20_BFTS` → **+ Create a new task** → chọn đủ **20 ảnh JPG** trong thư mục `frames/cXX/` (ví dụ `frames/c01/bfts_c01_001.jpg` → `020.jpg`), đảm bảo **Image quality / Sorting = natural** để đúng thứ tự `001 → 020`.
+4. **Import sẵn file Pre-label GPU (Ensemble 4 Model + SAM 3, tổng 172 track):**
+   * Mở Task vừa tạo → **Actions → Upload annotations → `CVAT 1.1`** → chọn đúng file `cvat_export/prelabel/bfts_cXX_prelabel.xml`.
+   * *(Đã lọc bỏ hoàn toàn xe/người — chỉ dùng nội bộ để bật cờ `occluded`.)*
+5. **Xuất XML & đẩy lên Repo để trao đổi với nhóm:**
+   * Gán xong → **Actions → Export task dataset** → Format: **`CVAT for video 1.1`** → giải nén lấy `annotations.xml` → đổi tên đúng quy ước bảng dưới đây → lưu vào `cvat_export/` → `git pull --rebase origin main` → `git add cvat_export/...` → `git commit` → `git push`.
+
+---
+
+## 1. Bảng các Task mỗi người tự tạo & tên file XML trao đổi qua Repo
 
 ### Round 1 — Gán độc lập theo `guideline_v0` (đo IAA v0 ở Task 4)
-* **Clip `c01`:** `bfts_c01_vuong_v0.xml` · `bfts_c01_manh_v0.xml` · `bfts_c01_phach_v0.xml`
-* **Clip `c02`:** `bfts_c02_vuong_v0.xml` · `bfts_c02_manh_v0.xml` · `bfts_c02_phach_v0.xml`
+
+| Thành viên | Các Task tự tạo trên CVAT Local (Round 1) | Tên file XML xuất & push vào `cvat_export/` |
+|---|---|---|
+| **Nguyễn Huy Vượng** (`2A202603133`) | `c01`, `c02` *(overlap — làm trước)* + `c03` *(Ba Đình)*, `c04` *(Cầu Nhật Tân)* | `bfts_c01_vuong_v0.xml`, `bfts_c02_vuong_v0.xml`, `bfts_c03_vuong.xml`, `bfts_c04_vuong.xml` |
+| **Trịnh Đức Mạnh** (`2A202603167`) | `c01`, `c02` *(overlap — làm trước)* + `c05` *(Võ Nguyên Giáp)*, `c06` *(Trần Duy Hưng)* | `bfts_c01_manh_v0.xml`, `bfts_c02_manh_v0.xml`, `bfts_c05_manh.xml`, `bfts_c06_manh.xml` |
+| **Nguyễn Thế Phách** (`2A202603045`) | `c01`, `c02` *(overlap — làm trước)* + `c07` *(Đà Lạt)*, `c08` *(TP.HCM)* | `bfts_c01_phach_v0.xml`, `bfts_c02_phach_v0.xml`, `bfts_c07_phach.xml`, `bfts_c08_phach.xml` |
+| **Lã Thái Hòa** (`2A202603069`) | `c09` *(Đà Nẵng ban đêm)* | `bfts_c09_hoa.xml` |
+| **Phan Lê Hoàng Phúc** (`2A202603180`) | `c10` *(Nha Trang)* | `bfts_c10_phuc.xml` |
+
+*(Ghi chú: Riêng **Task 2 review pre-label**, Vượng/Mạnh/Phách có thể tự tạo Task `c03` và nạp `cvat_export/prelabel/bfts_c03_prelabel.xml` trên CVAT local của mình để kiểm chéo nhanh 13 track trước khi chốt `prelabel_report.md`.)*
 
 ### Round 2 — Đổi vai sửa theo `guideline_v1` & Team-Gold (Task 6)
-* **Clip `c01`:** `bfts_c01_hoa_v1.xml` · `bfts_c01_phuc_v1.xml` · `bfts_c01_phach_v1.xml` + `bfts_c01_gold.xml` *(Vượng chốt)*
-* **Clip `c02`:** `bfts_c02_hoa_v1.xml` · `bfts_c02_phuc_v1.xml` · `bfts_c02_phach_v1.xml` + `bfts_c02_gold.xml` *(Vượng chốt)*
+
+| Thành viên | Các Task tự tạo trên CVAT Local (Round 2) | Tên file XML xuất & push vào `cvat_export/` |
+|---|---|---|
+| **Lã Thái Hòa** *(đổi vai Annotator R2)* | `c01`, `c02` *(theo `guideline_v1`)* | `bfts_c01_hoa_v1.xml`, `bfts_c02_hoa_v1.xml` |
+| **Phan Lê Hoàng Phúc** *(đổi vai Annotator R2)* | `c01`, `c02` *(theo `guideline_v1`)* | `bfts_c01_phuc_v1.xml`, `bfts_c02_phuc_v1.xml` |
+| **Nguyễn Thế Phách** *(Annotator R2)* | `c01`, `c02` *(sửa lại theo `guideline_v1`)* | `bfts_c01_phach_v1.xml`, `bfts_c02_phach_v1.xml` |
+| **Nguyễn Huy Vượng** *(đổi vai Reviewer/QA)* | Import 3 bản v1 từ repo lên CVAT local để so & chốt `team-gold` | `bfts_c01_gold.xml`, `bfts_c02_gold.xml` |
 
 ---
 
-## 2. File xuất cho 8 Clip riêng (`c03` → `c10` — tổng 160 frame)
-
-| Clip | Người phụ trách Round 1 | Tên file export chuẩn | Ghi chú nếu trễ > 5′ ở Task 3 (cắt sau 10:58) |
-|---|---|---|---|
-| `c03` | Nguyễn Huy Vượng (`2A202603133`) | `bfts_c03_vuong.xml` | Ưu tiên xong (giao lộ Ba Đình Hà Nội — clip test pre-label Task 2) |
-| `c04` | Nguyễn Huy Vượng (`2A202603133`) | `bfts_c04_vuong.xml` | Có thể bớt nếu trễ > 5′ |
-| `c05` | Trịnh Đức Mạnh (`2A202603167`) | `bfts_c05_manh.xml` | Ưu tiên xong (đại lộ Võ Nguyên Giáp 4K góc thẳng) |
-| `c06` | Trịnh Đức Mạnh (`2A202603167`) | `bfts_c06_manh.xml` | Có thể bớt nếu trễ > 5′ |
-| `c07` | Nguyễn Thế Phách (`2A202603045`) | `bfts_c07_phach.xml` | Ưu tiên xong |
-| `c08` | Nguyễn Thế Phách (`2A202603045`) | `bfts_c08_phach.xml` | Có thể bớt nếu trễ > 5′ |
-| `c09` | Lã Thái Hòa (`2A202603069`) | `bfts_c09_hoa.xml` | Clip riêng ban đêm do Reviewer phụ trách |
-| `c10` | Phan Lê Hoàng Phúc (`2A202603180`) | `bfts_c10_phuc.xml` | Clip riêng do Guideline Owner phụ trách |
-
-*(Bản gốc Task 2 để chạy `prelabel_acceptance` nằm tại `cvat_export/prelabel/bfts_c03_prelabel.xml`.)*
-
----
-
-## 3. Checklist kiểm lỗi XML (Nguyễn Thế Phách kiểm bằng `check_tracks`)
+## 2. Checklist kiểm lỗi XML trước khi push (Nguyễn Thế Phách kiểm chéo cả nhóm)
+- [ ] Đúng schema từ `cvat_labels_bfts.json` (4 lớp: `drivable`, `lane`, `road_curb`, `stop_line`).
 - [ ] Mọi file đều là **CVAT for video 1.1** (chứa thẻ `<track>`, không xuất nhầm sang *CVAT for images 1.1*).
 - [ ] Không lọt đối tượng cấm gán (`car`, `motorbike`, `person`, `bus`, `truck`, `bicycle`).
 - [ ] Không chứa file video `.mp4` gốc trong thư mục nộp.
