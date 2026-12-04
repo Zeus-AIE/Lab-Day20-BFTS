@@ -6,6 +6,14 @@ raw/
 *.mkv
 *.webm
 
+# Model weights & local caches
+models/
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.ckpt
+
 # Packaged frame archives (individual JPGs live in frames/c01..c10/)
 frames_*.zip
 

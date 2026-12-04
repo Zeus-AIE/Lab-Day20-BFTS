@@ -11,11 +11,10 @@
 * **Loại D (lỗi dữ liệu: chữ in, chói nắng, kính bẩn, frame trùng):** Ghi vào cột `note` của `sources.csv` và thêm vào **vùng không gán** — **không thay clip** sau 10:05.
 
 ## Checklist tự kiểm chống `Reject` / `Need info` & `QCD-26`
-- [ ] **Có bằng chứng clip + dải frame cụ thể** (VD: `c01 f08–f15`).
-- [ ] **BẮT BUỘC LÀM MỜ BIỂN SỐ XE, MẶT NGƯỜI & CHE TỌA ĐỘ GPS** trên mọi ảnh chụp đính kèm Form (`QCD-26`!).
+- [x] **Đã chuẩn bị sẵn ảnh bằng chứng LÀM MỜ BIỂN SỐ, MẶT NGƯỜI & CHE GPS** trong thư mục `evidence_blurred/` (`QCD-26`!).
+- [ ] **Cập nhật đúng dải frame & số liệu IAA v0 / impact thực tế** sau khi đo xong Task 4.
 - [ ] **Không nêu tên cá nhân làm sai.**
 - [ ] **Quy tắc đề xuất cụ thể, kiểm tra được, không trái QCVN 41 / Road v2.0.**
-- [ ] **Có `impact` ước lượng rõ** (lớp nào, bao nhiêu track bị ảnh hưởng).
 
 ---
 
@@ -23,15 +22,15 @@
 
 | Cột Google Form | Nội dung chuẩn bị điền |
 |---|---|
-| `cr_id` | *(Mã tự sinh trên Sheet sau khi gửi, VD: `CR-TeamX-01` — chép vào `changelog.md` & `edge_cases.csv`)* |
-| `team` | `[Tên nhóm]` |
+| `cr_id` | *(Mã tự sinh trên Sheet sau khi gửi, VD: `CR-Team5-01` — chép vào `changelog.md` & `edge_cases.csv`)* |
+| `team` | `Nhóm 5 (AI20K K5)` |
 | `proposer` | `Lã Thái Hòa` |
-| `evidence` | `[VD: c01 f05–f12 (ảnh đính kèm ĐÃ LÀM MỜ biển số, mặt người & che GPS)]` |
-| `current_rule` | `[Chép nguyên văn quy tắc đang dùng trong guideline_v0.md]` |
-| `problem` | `[Hai cách hiểu khác nhau đang làm F1/Kappa/ID switch thấp; kèm số liệu IAA v0]` |
-| `proposed_rule` | `[Viết quy tắc mới thật cụ thể, kiểm tra được]` |
-| `impact` | `[VD: Lớp lane; ảnh hưởng 4 track trên c01, c02 và khoảng 6 track trên clip riêng]` |
-| `status` / `coach_note` | *(Coach điền: Approve / Reject / Need info)* |
+| `evidence` | `c01 f01–f20 (ảnh đã làm mờ biển số & mặt người: evidence_blurred/c01_f007_blurred.jpg)` |
+| `current_rule` | `guideline_v0 mục 3.2: "Bị che ≤ 4 frame (0,8 s) và chắc chắn cùng vật thể → giữ ID cũ, bật occluded=true; > 4 frame thì ngắt track."` |
+| `problem` | `Trong c01 xe máy chạy song song liên tục che một phần vạch ở giao lộ đúng ngưỡng 4–5 frame; 2 người hiểu là ngắt track mới, 1 người giữ ID cũ làm ID switch tăng ở IAA v0 ([điền số liệu IAA v0]).` |
+| `proposed_rule` | `Cho phép giữ nguyên Track ID nếu vẫn thấy ít nhất 1 đoạn vạch dài ≥ 20 px thẳng hàng trước và sau xe máy trong ≤ 5 frame (1,0 s) và độ lệch tâm đường thẳng nối ≤ 8 px; ngược lại ngắt track.` |
+| `impact` | `Lớp lane; ảnh hưởng [X] track trên c01, c02 và [Y] track trên c06, c08.` |
+| `status` / `coach_note` | *(Coach điền sau Task 5: Approve / Reject / Need info)* |
 
 ---
 
@@ -39,15 +38,15 @@
 
 | Cột Google Form | Nội dung chuẩn bị điền |
 |---|---|
-| `cr_id` | *(Tự sinh, VD: `CR-TeamX-02`)* |
-| `team` | `[Tên nhóm]` |
+| `cr_id` | *(Mã tự sinh, VD: `CR-Team5-02`)* |
+| `team` | `Nhóm 5 (AI20K K5)` |
 | `proposer` | `Phan Lê Hoàng Phúc` |
-| `evidence` | `[Clip c01/c02 + dải frame; ảnh đính kèm ĐÃ LÀM MỜ biển số, mặt người & GPS]` |
-| `current_rule` | `[Quy tắc hiện hành trong v0]` |
-| `problem` | `[Vì sao quy tắc chưa đủ; hai cách hiểu khác nhau là gì]` |
-| `proposed_rule` | `[Quy tắc đề xuất cụ thể, kiểm tra được]` |
-| `impact` | `[Lớp nhãn và ước lượng số track bị ảnh hưởng]` |
-| `status` / `coach_note` | *(Coach điền)* |
+| `evidence` | `c01 f01–f20 (ảnh đã làm mờ biển số & mặt người: evidence_blurred/c01_f007_blurred.jpg)` |
+| `current_rule` | `guideline_v0 EC-02: "Tạm chỉ bọc hộp đèn 3 màu, bỏ bảng đếm ngược."` |
+| `problem` | `Cụm đèn tại giao lộ Huế (c01) có bảng số đếm ngược gắn sát cạnh cụm đèn xanh/đỏ: pre-label gộp cả 2 thành 1 box lớn, còn annotator tách hoặc bỏ khiến IoU < 0,5 ([điền F1/Kappa traffic_light ở IAA v0]).` |
+| `proposed_rule` | `Với đèn giao lộ có bảng đếm ngược gắn liền hoặc đặt cạnh: box traffic_light CHỈ bọc khung 3 bóng đèn chính (bắt đầu từ viền khung đèn), không mở rộng box sang bảng số đếm ngược (trừ trường hợp số đếm ngược hiển thị ngay trong thân 1 bóng tròn).` |
+| `impact` | `Lớp traffic_light; ảnh hưởng [X] track trên c01, c03, c09.` |
+| `status` / `coach_note` | *(Coach điền sau Task 5)* |
 
 ---
 
@@ -55,12 +54,12 @@
 
 | Cột Google Form | Nội dung chuẩn bị điền |
 |---|---|
-| `cr_id` | *(Tự sinh, VD: `CR-TeamX-03`)* |
-| `team` | `[Tên nhóm]` |
+| `cr_id` | *(Mã tự sinh, VD: `CR-Team5-03`)* |
+| `team` | `Nhóm 5 (AI20K K5)` |
 | `proposer` | `Trịnh Đức Mạnh` |
-| `evidence` | `[Clip c01/c02 + dải frame; ảnh đính kèm ĐÃ LÀM MỜ biển số, mặt người & GPS]` |
-| `current_rule` | `[Quy tắc hiện hành trong v0]` |
-| `problem` | `[Vì sao quy tắc chưa đủ; hai cách hiểu khác nhau là gì]` |
-| `proposed_rule` | `[Quy tắc đề xuất cụ thể, kiểm tra được]` |
-| `impact` | `[Lớp nhãn và ước lượng số track bị ảnh hưởng]` |
-| `status` / `coach_note` | *(Coach điền)* |
+| `evidence` | `c03 f07–f20 (ảnh đã làm mờ mặt người & biển số: evidence_blurred/c03_f014_blurred.jpg)` *(kèm đối chiếu vạch mờ c02: `c02_f007_blurred.jpg`)* |
+| `current_rule` | `guideline_v0 EC-04: "Nối polygon crosswalk + occluded khi bị che; không vẽ lane quá mờ."` |
+| `problem` | `Khi đoàn người đi bộ hoặc nhiều xe máy chắn ngang vạch qua đường (crosswalk), một người vẽ thành 2–3 mảnh đa giác rời hai bên chân người đi bộ, người kia nối thành 1 polygon liền + occluded=true làm giảm IoU ở IAA v0 ([điền số liệu]).` |
+| `proposed_rule` | `Nếu các vệt sơn trắng của cùng 1 cụm vạch qua đường vẫn thẳng hàng ở hai phía và khoảng bị người/xe che ≤ 50% bề rộng vạch, gán DUY NHẤT 1 polygon xuyên suốt bao trọn cả vùng bị che và bật occluded=true.` |
+| `impact` | `Lớp crosswalk; ảnh hưởng [X] track trên c01, c03, c08, c09.` |
+| `status` / `coach_note` | *(Coach điền sau Task 5)* |
