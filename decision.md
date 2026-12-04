@@ -7,7 +7,7 @@ Nhóm: Nhóm BFTS (AI20K K5)   Guideline: v1   Ngày: 2026-12-04   Dữ liệu: 
 Mẫu kiểm: [N >= 60] nhãn (≥ 60) · lỗi nặng: [L_nang] · lỗi chính: [X,X]% · lỗi nhẹ: [L_nhe] · lỗi dữ liệu (QCD): [L_qcd]
 Đồng thuận (2 overlap clip): F1 [v0] → [v1], kappa [v0] → [v1], ID switch [v0] → [v1]
 Quyết định: [Release / Hold / Rework] — lý do: [Điền sau Task 6 khớp ngưỡng quy tắc & số liệu thực]
-Rủi ro còn lại: [Điền sau Task 6: VD các ca che khuất bởi xe máy/người đi bộ ở c01/c03, dải HUD c05, cảnh đêm c09]
+Rủi ro còn lại: [Điền sau Task 6: VD các ca SUV/xe máy che vạch dừng c01/c03, bóng đổ dưới cầu c06, ánh đèn vàng ám màu vạch trắng ban đêm c09]
 ```
 
 ---

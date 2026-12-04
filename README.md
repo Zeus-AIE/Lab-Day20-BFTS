@@ -1,7 +1,7 @@
 # Lab Ngày 20 · Xưởng nhãn video Road/SVM — Repo Nhóm BFTS (5 thành viên)
 
 > **Bảng tiến độ & timeline nhóm:** Mở [index.html](index.html) hoặc GitHub Pages https://zeus-aie.github.io/Lab-Day20-Team5/ để xem **tiến độ từng bước, bảng thông báo nhóm, timeline 5 người và nhiệm vụ chi tiết từng thành viên**.  
-> **Phạm vi làm việc nhóm & nộp repo:** Thu thập **10 clip giao thông Việt Nam × 20 frame = 200 frame** (`1280×720`, 4 s @ 5 fps), chạy pre-label GPU (**Ensemble 4 Model + SAM 3**) cho **4 lớp cốt lõi** (`drivable`, `lane`, `road_curb`, `stop_line`), gán nhãn độc lập Round 1, đo đồng thuận IAA v0, xử lý ca khó & cập nhật `guideline_v1`, đổi vai Round 2, chấm QA mẫu ≥ 60 nhãn và chốt `decision.md` nộp trọn bộ trên repo GitHub.
+> **Phạm vi làm việc nhóm & nộp repo:** Thu thập **10 clip 4K góc thẳng Việt Nam × 20 frame = 200 frame** (`1280×720`) tối ưu làm nổi bật **4 lớp Road v2.0** (`drivable`, `lane`, `road_curb`, `stop_line`), chạy pre-label GPU (**Ensemble 4 Model + SAM 3**, 172 track), gán nhãn độc lập Round 1, đo đồng thuận IAA v0, xử lý ca khó & cập nhật `guideline_v1`, đổi vai Round 2, chấm QA mẫu ≥ 60 nhãn và chốt `decision.md` nộp trọn bộ trên repo GitHub.
 
 ---
 
@@ -21,9 +21,9 @@
 
 | Chặng | Nội dung chính | Lã Thái Hòa | Phan Lê Hoàng Phúc | Nguyễn Huy Vượng | Trịnh Đức Mạnh | Nguyễn Thế Phách |
 |---|---|---|---|---|---|---|
-| **Chặng 0 · Dữ liệu & CVAT** | Chuẩn hóa 200 frame, tạo 14 task CVAT & import pre-label | Kiểm quy cách `QCD-25..27` & lọc clip lỗi | Rà `sources.csv` & tài liệu nhóm | Kiểm thử import XML trên CVAT | Rà thông số Ensemble 4 Model & HUD `c05` | Chạy `check_dataset_local.py`, tạo 14 task CVAT & nạp 10 XML pre-label |
+| **Chặng 0 · Dữ liệu & CVAT** | Chuẩn hóa 200 frame, tạo 14 task CVAT & import pre-label | Kiểm quy cách `QCD-25..27` & lọc clip lỗi | Rà `sources.csv` & tài liệu nhóm | Kiểm thử import XML trên CVAT | Rà thông số Ensemble 4 Model (172 track) | Chạy `check_dataset_local.py`, tạo 14 task CVAT & nạp 10 XML pre-label |
 | **Chặng 1 · Guideline v0 & Pilot** | Chốt 4 lớp (`drivable, lane, road_curb, stop_line`) & gán thử 3 frame | Dẫn chốt `guideline_v0.pdf` & vùng không gán | Giữ `guideline_v0.pdf` (1 trang) & cập nhật `edge_cases.csv` | Gán thử frame pilot #1 (`c01`) | Gán thử frame pilot #2 (`c05`) | Gán thử frame pilot #3 (`c02`) |
-| **Chặng 2 · Đánh giá Pre-label** | Soát 8 track trên `c03`, chốt báo cáo Task 2 | Chốt tiêu chí Giữ / Sửa / Xoá | Hoàn thiện `prelabel_report.md` | Review `T00–T02` (`drivable, stop_line`) | Review `T03, T04, T06` (`road_curb`) | Review `T05, T07` (nhiễu ngắn 2–3f) |
+| **Chặng 2 · Đánh giá Pre-label** | Soát 13 track trên `c03` (Ba Đình), chốt báo cáo Task 2 | Chốt tiêu chí Giữ / Sửa / Xoá | Hoàn thiện `prelabel_report.md` | Review `T00, T01, T11` (`drivable, stop_line, lane`) | Review `T02–T07` (`road_curb`) | Review `T08–T10, T12` (nhiễu ngắn 1–2f) |
 | **Chặng 3 · Round 1 Độc lập** | 3 annotator gán riêng `c01, c02` trước rồi làm clip riêng | Gán `c09` (đêm) + kiểm chéo clip xong sớm | Gán `c10` + chuẩn bị script `iaa_video` | Gán độc lập `c01, c02` → `c03, c04` → XML | Gán độc lập `c01, c02` → `c05, c06` → XML | Gán độc lập `c01, c02` → `c07, c08` → XML |
 | **Chặng 4 · IAA v0 & Chốt v1** | Đo đồng thuận v0, Triage A–D, lập 3 phiếu `CR-BFTS` nội bộ | Đọc IAA v0, dẫn Triage A–D & soạn `CR-BFTS-01` | Chạy `iaa_video` v0, điền `iaa_report.md`, `edge_cases.csv` & `CR-BFTS-02` | Chiếu CVAT đối chiếu ca bất đồng | Cross-check số liệu & soạn `CR-BFTS-03` | Cập nhật lỗi Loại D vào `sources.csv` & kiểm lỗi XML |
 | **Chặng 5 · Đổi vai R2, QA & Nộp Repo** | Đổi vai sửa `c01, c02` v1, chốt `team-gold`, QA ≥ 60 nhãn & push repo | *(Đổi vai)* Sửa `c01, c02` v1 + soát toàn repo nộp | *(Đổi vai)* Sửa `c01, c02` v1 + rà đối chiếu tài liệu | *(Đổi vai)* Chốt `team-gold` (`c01, c02`) & chấm QA ≥ 60 nhãn (`qc2_sheet.csv`) | *(Đổi vai)* Chốt `guideline_v1.md`, `changelog.md`, IAA v1, `gold_compare` & `decision.md` | *(Đổi vai)* Sửa `c01, c02` v1, chạy `check_tracks`/`check_dataset`, xuất `guideline_v1.pdf` |

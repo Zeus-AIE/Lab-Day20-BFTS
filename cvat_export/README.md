@@ -8,7 +8,7 @@
 ## 0. File Pre-label sẵn sàng Import (`cvat_export/prelabel/`)
 
 Nhóm đã chạy sẵn pipeline **Ensemble 4 mô hình chuyên dụng trên GPU** (`YOLO26x + YOLOP BDD100K + Meta SAM 3 + Mask2Former Swin-Large Mapillary Vistas Panoptic`) cho toàn bộ 10 clip (`c01..c10`) và xuất chuẩn **CVAT for video 1.1**:
-* Thư mục: `cvat_export/prelabel/bfts_c01_prelabel.xml` → `bfts_c10_prelabel.xml` (tổng **136 track**, đủ đúng **4 lớp chọn**: `drivable`, `lane`, `road_curb`, `stop_line`; **đã lọc bỏ xe/người**, chỉ dùng để bật `occluded`).
+* Thư mục: `cvat_export/prelabel/bfts_c01_prelabel.xml` → `bfts_c10_prelabel.xml` (tổng **172 track**, đủ đúng **4 lớp chọn**: `drivable`, `lane`, `road_curb`, `stop_line`; **đã lọc bỏ xe/người**, chỉ dùng để bật `occluded`).
 * **Cách import vào CVAT:** Vào Task trên CVAT → **Actions → Upload annotations → CVAT 1.1** → chọn đúng file `bfts_cXX_prelabel.xml`.
 * *(Với 2 overlap clip `c01`, `c02`: import `bfts_c01_prelabel.xml` và `bfts_c02_prelabel.xml` làm nền khởi điểm giống nhau cho cả 3 task riêng của Vượng, Mạnh, Phách, sau đó mỗi người tự sửa độc lập và không nhìn bài nhau.)*
 
@@ -30,9 +30,9 @@ Nhóm đã chạy sẵn pipeline **Ensemble 4 mô hình chuyên dụng trên GPU
 
 | Clip | Người phụ trách Round 1 | Tên file export chuẩn | Ghi chú nếu trễ > 5′ ở Task 3 (cắt sau 10:58) |
 |---|---|---|---|
-| `c03` | Nguyễn Huy Vượng (`2A202603133`) | `bfts_c03_vuong.xml` | Ưu tiên xong (cùng clip test pre-label Task 2) |
+| `c03` | Nguyễn Huy Vượng (`2A202603133`) | `bfts_c03_vuong.xml` | Ưu tiên xong (giao lộ Ba Đình Hà Nội — clip test pre-label Task 2) |
 | `c04` | Nguyễn Huy Vượng (`2A202603133`) | `bfts_c04_vuong.xml` | Có thể bớt nếu trễ > 5′ |
-| `c05` | Trịnh Đức Mạnh (`2A202603167`) | `bfts_c05_manh.xml` | Ưu tiên xong (lưu ý vùng không gán HUD 70mai) |
+| `c05` | Trịnh Đức Mạnh (`2A202603167`) | `bfts_c05_manh.xml` | Ưu tiên xong (đại lộ Võ Nguyên Giáp 4K góc thẳng) |
 | `c06` | Trịnh Đức Mạnh (`2A202603167`) | `bfts_c06_manh.xml` | Có thể bớt nếu trễ > 5′ |
 | `c07` | Nguyễn Thế Phách (`2A202603045`) | `bfts_c07_phach.xml` | Ưu tiên xong |
 | `c08` | Nguyễn Thế Phách (`2A202603045`) | `bfts_c08_phach.xml` | Có thể bớt nếu trễ > 5′ |

@@ -62,8 +62,8 @@ SAM3_PROMPTS = [
     "white stop line across road", # 3
 ]
 
-# Clip-specific non-annotatable HUD y-cutoff (c05 has 70mai GPS/speed/date HUD at y >= 672)
-CLIP_HUD_MAX_Y = {"c05": 670}
+# Clip-specific non-annotatable HUD y-cutoff (none needed after replacing c05)
+CLIP_HUD_MAX_Y: dict[str, int] = {}
 
 
 @dataclass

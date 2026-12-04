@@ -16,7 +16,7 @@
 | `v0 → v1` | `CR-BFTS-01` | `EC-01` | `[Approve / Cần bổ sung / Huỷ]` | `Tạm giữ ID lane nếu khuất ≤ 4 frame` | `[Điền nguyên văn quy tắc nhóm đã chốt]` | `[Điền số track sửa trên c01, c02]` | Phan Lê Hoàng Phúc |
 | `v0 → v1` | `CR-BFTS-02` | `EC-02` | `[Approve / Cần bổ sung / Huỷ]` | `Tạm chỉ vẽ đoạn thấy chân road_curb khi xe máy đỗ che` | `[Điền nguyên văn quy tắc nhóm đã chốt]` | `[Điền số track sửa trên c02]` | Phan Lê Hoàng Phúc |
 | `v0 → v1` | `CR-BFTS-03` | `EC-03` | `[Approve / Cần bổ sung / Huỷ]` | `Tạm nối 1 polyline stop_line + occluded khi bị che giữa` | `[Điền quy tắc chốt hoặc giữ nguyên v0]` | `[Điền số track trên c01]` | Trịnh Đức Mạnh |
-| `v0 → v1` | `Loại D (không qua CR)` | `EC-05` | `Ghi nhận dữ liệu` | `Đã cảnh báo sơ bộ ở Task 0` | `Khóa vùng không gán dải HUD đáy y ≥ 670 px & giọt nước kính clip c05 + ghi sources.csv` | `0 track lỗi trên c01, c02; áp dụng toàn bộ clip c05 (20 frame)` | Trịnh Đức Mạnh |
+| `v0 → v1` | `Loại D (không qua CR)` | `EC-05` | `Ghi nhận dữ liệu` | `Đã thay toàn bộ 6 clip lỗi góc cong/gương/che xe bằng video 4K góc thẳng` | `Ghi chú vùng lóa đèn pha & ám màu đèn vàng ban đêm ở c09 (giữ đúng color=white cho vạch trắng & sửa stop_line f014) cùng bóng râm sâu dưới cầu vượt c06` | `0 track lỗi trên c01, c02; áp dụng cho c06, c09` | Trịnh Đức Mạnh |
 
 ---
 
