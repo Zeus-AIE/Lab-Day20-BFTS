@@ -1,5 +1,6 @@
 # Lab Ngày 20 · Xưởng nhãn video Road/SVM — Playbook Nhóm 5 Người
 
+> **Bảng điều phối trực tiếp:** Mở [index.html](index.html) (hoặc GitHub Pages `https://zeus-aie.github.io/Lab-Day20-Team5/`) để xem **tiến độ thời gian thực, bảng thông báo nhóm và nhiệm vụ chi tiết 5 thành viên**.  
 > **Mục tiêu:** Tự thu thập, lọc và cắt **10 video giao thông Việt Nam** thành **10 clip × 20 frame = 200 frame** (4 s @ 5 fps), đi hết quy trình gán nhãn chuyên nghiệp trong **210 phút (09:30–13:00)**, nộp đủ **8 hạng mục sản phẩm** và xung phong present đầu tiên để ăn tối đa **+10 điểm cộng**.
 
 ---
@@ -43,25 +44,30 @@
 
 ```text
 Lab_Day20_Team5/
+├── index.html                # Trang web tiến độ, bảng thông báo & nhiệm vụ 5 thành viên
+├── huong_dan_thanh_vien.html # Sổ tay tác chiến chi tiết 6 tab + đồng hồ bấm giờ
 ├── sources.csv               # Mục 1: Nguồn, giấy phép & note lỗi Loại D cho 10 clip
 ├── contact_sheet.jpg         # Mục 1: Ảnh ghép tổng quan 10 clip × 20 frame (tạo ở Task 0)
 ├── frames/                   # Mục 1: 10 thư mục c01..c10 × 20 ảnh JPG (1280px, %03d) = 200 frame
 │   └── README.md             # Lệnh ffmpeg, yt-dlp & quy chuẩn QCD-25..27
-├── guideline_v0.md           # Mục 2: → xuất thành guideline_v0.pdf (đúng 1 trang + vùng không gán)
+├── evidence_blurred/         # Ảnh bằng chứng đã làm mờ biển số, mặt người & che GPS (QCD-26)
+├── tools/                    # 4 script hỗ trợ (check_dataset_local, run_prelabel_cvat, blur_privacy, export_pdfs)
+├── guideline_v0.md / .pdf    # Mục 2: Đã xuất bản PDF đúng 1 trang A4 + vùng không gán
 ├── guideline_v1.md           # Mục 2: → xuất thành guideline_v1.pdf (gắn CR-ID)
 ├── changelog.md              # Mục 2: Nhật ký v0 → v1 (MỖI dòng bắt buộc ghi mã form cr_id)
-├── cvat_export/              # Mục 3: Toàn bộ file CVAT for video 1.1 (.xml)
-│   └── README.md             # Quy ước tên file cho 2 overlap (c01, c02) & 8 clip riêng (c03..c10)
+├── cvat_export/              # Mục 3: File CVAT for video 1.1 (.xml) của từng clip
+│   ├── prelabel/             # 10 file XML pre-label sẵn (YOLO26x + Mask2Former Swin-L)
+│   └── README.md             # Hướng dẫn import pre-label & quy ước tên file
 ├── iaa_report.md             # Mục 4: Đồng thuận v0 & v1 (F1, polyline px, Kappa, ID switch, Flicker)
-├── prelabel_report.md        # Mục 5: Model, giữ/sửa/xóa/bỏ sót, 3 chỗ bỏ sót cảnh Việt Nam
+├── prelabel_report.md        # Mục 5: Model GPU, giữ/sửa/xóa/bỏ sót, 3 chỗ sai/bỏ sót trên c03
 ├── edge_cases.csv            # Mục 6: ≥ 5 ca (A–D) + ≥ 3 mã Form CR (ít nhất 1 Approve)
-├── cr_forms_draft.md         # Mục 6: Bản nháp & lưu trữ ≥ 3 Google Form CR (ảnh đã làm mờ biển/mặt/GPS)
+├── cr_forms_draft.md         # Mục 6: Bản nháp & lưu trữ ≥ 3 Google Form CR (kèm ảnh evidence_blurred/)
 ├── qc2_sheet.csv             # Mục 7: ≥ 60 nhãn mẫu từ clip riêng (QC1/QC2/QCV-21..24 + QCD-25..27)
 ├── qc_codes_reference.md     # Mục 7: Bảng tra nhanh QCV-21..24, QCD-25..27 & cây quyết định
 ├── decision.md               # Mục 7: Memo quyết định 5 dòng đúng mẫu mới của bài lab
-├── present_slides.html       # Mục 8: → xuất thành present.pdf (5 slide 16:9, ảnh đã làm mờ)
+├── present_slides.html       # Mục 8: → xuất thành present.pdf (5 slide 16:9, Slide 1–2 đã điền)
 ├── present_outline.md        # Kịch bản thuyết trình 4 phút (Hòa 2′ + Phúc 2′)
-└── README.md / huong_dan_thanh_vien.html  # Playbook & Sổ tay tác chiến nhóm 5 người
+└── README.md                 # Playbook & phân vai tổng thể
 ```
 *(Ghi chú: Thư mục `raw/` chứa video gốc để tại máy cục bộ phục vụ cắt frame; **không gửi video gốc** qua email hay nộp kèm gói bài nếu không cần thiết.)*
 

@@ -1,0 +1,1871 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab Ngày 20 · Bảng Tiến Độ &amp; Thông Báo Nhóm 5 (AI20K K5)</title>
+<style>
+  :root {
+    --brand-900: hsl(215 53% 18%);
+    --brand-800: hsl(215 53% 24%);
+    --brand-700: hsl(215 50% 34%);
+    --brand-600: hsl(215 52% 42%);
+    --brand-100: hsl(215 62% 94%);
+    --brand-050: hsl(215 50% 97%);
+
+    --bg-canvas: hsl(216 33% 97%);
+    --surface: hsl(0 0% 100%);
+    --surface-muted: hsl(215 28% 95%);
+    --border: hsl(216 28% 86%);
+    --border-strong: hsl(215 26% 74%);
+
+    --text-primary: hsl(218 30% 15%);
+    --text-secondary: hsl(216 18% 36%);
+    --text-muted: hsl(215 15% 43%);
+
+    --ok-fg: hsl(150 56% 28%);
+    --ok-bg: hsl(150 48% 93%);
+    --ok-border: hsl(150 42% 72%);
+
+    --prog-fg: hsl(206 78% 34%);
+    --prog-bg: hsl(206 75% 94%);
+    --prog-border: hsl(206 60% 74%);
+
+    --warn-fg: hsl(30 84% 32%);
+    --warn-bg: hsl(36 88% 93%);
+    --warn-border: hsl(34 74% 72%);
+
+    --urgent-fg: hsl(358 62% 40%);
+    --urgent-bg: hsl(358 72% 95%);
+    --urgent-border: hsl(358 58% 76%);
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --shadow-sm: 0 2px 8px hsla(215, 45%, 18%, 0.06);
+    --shadow-md: 0 8px 24px hsla(215, 45%, 18%, 0.10);
+    --inset-hi: inset 0 1px 0 hsla(0, 0%, 100%, 0.65);
+
+    --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "Consolas", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  * { box-sizing: border-box; }
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: clamp(14px, 1vw + 10px, 15.5px);
+    line-height: 1.55;
+    color: var(--text-primary);
+    background: var(--bg-canvas);
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 3px solid hsl(206 90% 44%);
+    outline-offset: 2px;
+  }
+
+  a { color: var(--brand-700); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.87em;
+    font-weight: 600;
+    background: var(--brand-100);
+    color: var(--brand-800);
+    padding: 2px 6px;
+    border-radius: 5px;
+    word-break: break-word;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--brand-900) 0%, var(--brand-800) 58%, var(--brand-700) 100%);
+    color: hsl(0 0% 100%);
+    padding: 28px 0 24px;
+    border-bottom: 4px solid hsl(358 62% 48%);
+    position: relative;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 20px;
+    align-items: center;
+  }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: hsl(212 85% 84%);
+  }
+  .hero h1 {
+    margin: 6px 0 8px;
+    font-size: clamp(22px, 2.8vw, 32px);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+  }
+  .hero-sub {
+    margin: 0 0 14px;
+    color: hsl(214 45% 90%);
+    font-size: clamp(13.5px, 1.1vw, 15px);
+    max-width: 740px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn-hero {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 13px;
+    background: hsl(0 0% 100%);
+    color: var(--brand-900);
+    box-shadow: 0 2px 8px hsla(215, 60%, 10%, 0.25);
+    transition: all 0.24s var(--ease);
+  }
+  .btn-hero:hover {
+    background: var(--brand-100);
+    text-decoration: none;
+    transform: translateY(-1px);
+  }
+  .btn-hero:active { transform: scale(0.975); }
+  .btn-hero.secondary {
+    background: hsla(0, 0%, 100%, 0.14);
+    color: hsl(0 0% 100%);
+    border: 1px solid hsla(0, 0%, 100%, 0.32);
+    box-shadow: none;
+  }
+  .btn-hero.secondary:hover {
+    background: hsla(0, 0%, 100%, 0.24);
+  }
+
+  .progress-ring-card {
+    background: hsla(215, 60%, 12%, 0.45);
+    border: 1px solid hsla(0, 0%, 100%, 0.22);
+    border-radius: var(--radius-lg);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 240px;
+    box-shadow: var(--inset-hi);
+  }
+  .ring-wrap {
+    position: relative;
+    width: 76px;
+    height: 76px;
+    flex-shrink: 0;
+  }
+  .ring-wrap svg {
+    width: 76px;
+    height: 76px;
+    transform: rotate(-90deg);
+  }
+  .ring-bg {
+    fill: none;
+    stroke: hsla(0, 0%, 100%, 0.2);
+    stroke-width: 7;
+  }
+  .ring-fg {
+    fill: none;
+    stroke: hsl(150 65% 58%);
+    stroke-width: 7;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.5s var(--ease);
+  }
+  .ring-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 16px;
+    font-weight: 800;
+    color: hsl(0 0% 100%);
+  }
+  .ring-meta-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: hsl(212 85% 84%);
+  }
+  .ring-meta-val {
+    font-family: var(--font-mono);
+    font-size: 20px;
+    font-weight: 800;
+    color: hsl(0 0% 100%);
+  }
+  .ring-meta-sub {
+    font-size: 12px;
+    color: hsl(214 45% 88%);
+  }
+
+  /* STICKY NAV */
+  .top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: hsl(0 0% 100% / 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .nav-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 16px;
+  }
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .nav-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--brand-800);
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    transition: all 0.2s var(--ease);
+  }
+  .nav-pill:hover {
+    background: var(--brand-100);
+    border-color: var(--brand-600);
+    text-decoration: none;
+  }
+  .nav-deadline {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--urgent-fg);
+    background: var(--urgent-bg);
+    border: 1px solid var(--urgent-border);
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+
+  main {
+    padding: 20px 0 48px;
+  }
+  .section-block {
+    margin-bottom: 24px;
+  }
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: clamp(18px, 1.8vw, 22px);
+    font-weight: 800;
+    color: var(--brand-900);
+  }
+  .section-desc {
+    margin: 2px 0 0;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+  }
+
+  /* KPI ROW */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    box-shadow: var(--shadow-sm);
+  }
+  .kpi-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+  }
+  .kpi-val {
+    font-family: var(--font-mono);
+    font-size: clamp(19px, 2vw, 24px);
+    font-weight: 800;
+    color: var(--brand-900);
+    margin: 4px 0;
+  }
+  .kpi-sub {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+  }
+  .label-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 6px;
+  }
+  .chip {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--brand-100);
+    color: var(--brand-800);
+    border: 1px solid hsl(215 48% 82%);
+  }
+
+  /* BUTTONS & BADGES */
+  button {
+    font-family: var(--font-sans);
+    cursor: pointer;
+    transition: all 0.24s var(--ease);
+  }
+  button:active { transform: scale(0.975); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 700;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--brand-900);
+  }
+  .btn:hover { background: var(--brand-050); border-color: var(--brand-600); }
+  .btn.primary {
+    background: var(--brand-800);
+    color: hsl(0 0% 100%);
+    border-color: var(--brand-900);
+  }
+  .btn.primary:hover { background: var(--brand-700); }
+  .btn.danger {
+    background: var(--urgent-bg);
+    color: var(--urgent-fg);
+    border-color: var(--urgent-border);
+  }
+  .btn.danger:hover { background: hsl(358 72% 90%); }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .badge.urgent { background: var(--urgent-bg); color: var(--urgent-fg); border: 1px solid var(--urgent-border); }
+  .badge.update { background: var(--prog-bg); color: var(--prog-fg); border: 1px solid var(--prog-border); }
+  .badge.rule { background: var(--warn-bg); color: var(--warn-fg); border: 1px solid var(--warn-border); }
+  .badge.ai { background: var(--ok-bg); color: var(--ok-fg); border: 1px solid var(--ok-border); }
+
+  /* ANNOUNCEMENTS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  .toolbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .filter-btn {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    background: var(--surface-muted);
+    color: var(--brand-800);
+    border: 1px solid var(--border);
+  }
+  .filter-btn:hover { background: var(--brand-100); }
+  .filter-btn.active {
+    background: var(--brand-800);
+    color: hsl(0 0% 100%);
+    border-color: var(--brand-900);
+  }
+
+  .announce-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .announce-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--brand-700);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: var(--shadow-sm);
+  }
+  .announce-card.type-urgent { border-left-color: var(--urgent-fg); background: hsl(358 60% 99%); }
+  .announce-card.type-update { border-left-color: var(--prog-fg); }
+  .announce-card.type-rule { border-left-color: var(--warn-fg); background: hsl(38 80% 99%); }
+  .announce-card.type-ai { border-left-color: var(--ok-fg); }
+
+  .announce-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .announce-time {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+  .announce-card h3 {
+    margin: 0;
+    font-size: 15.5px;
+    color: var(--brand-900);
+    line-height: 1.35;
+  }
+  .announce-card p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+  }
+  .announce-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: auto;
+    padding-top: 6px;
+    border-top: 1px dashed var(--border);
+  }
+  .btn-mini-del {
+    background: transparent;
+    border: 1px solid var(--urgent-border);
+    color: var(--urgent-fg);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .btn-mini-del:hover { background: var(--urgent-bg); }
+
+  .announce-form {
+    background: var(--brand-050);
+    border: 1px solid hsl(215 44% 82%);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    display: none;
+  }
+  .announce-form.open { display: block; }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .field label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--brand-900);
+  }
+  .field input, .field select, .field textarea {
+    width: 100%;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    padding: 8px 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text-primary);
+  }
+
+  /* 8 PHASES GRID */
+  .phase-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .phase-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .phase-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .phase-time {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--brand-700);
+  }
+  .phase-title {
+    margin: 0 0 6px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--brand-900);
+  }
+  .phase-bar-bg {
+    height: 7px;
+    border-radius: 999px;
+    background: var(--surface-muted);
+    overflow: hidden;
+  }
+  .phase-bar-fg {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--ok-fg);
+    transition: width 0.35s var(--ease);
+  }
+  .phase-meta {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* MEMBER FILTERS & TASK CARDS */
+  .member-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .member-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 13px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 700;
+    background: var(--surface);
+    color: var(--brand-900);
+    border: 1px solid var(--border-strong);
+  }
+  .member-tab:hover { background: var(--brand-050); border-color: var(--brand-600); }
+  .member-tab.active {
+    background: var(--brand-800);
+    color: hsl(0 0% 100%);
+    border-color: var(--brand-900);
+  }
+  .tab-count {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--brand-100);
+    color: var(--brand-900);
+  }
+  .member-tab.active .tab-count {
+    background: hsla(0, 0%, 100%, 0.22);
+    color: hsl(0 0% 100%);
+  }
+
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .controls-left {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: flex-end;
+  }
+  .ctrl-inline {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .ctrl-inline label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .ctrl-inline select, .ctrl-inline input {
+    padding: 6px 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    background: var(--surface);
+    color: var(--text-primary);
+  }
+  .controls-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .member-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .member-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+  }
+  .member-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+  .member-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--brand-800), var(--brand-600));
+    color: hsl(0 0% 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .member-name {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--brand-900);
+  }
+  .member-sub {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+  }
+  .member-prog-box {
+    min-width: 210px;
+  }
+  .member-prog-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--brand-900);
+    margin-bottom: 5px;
+  }
+
+  .role-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .role-chip {
+    font-size: 12.5px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+  }
+
+  .task-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .task-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+    padding: 11px 13px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    transition: all 0.2s var(--ease);
+  }
+  .task-item.st-done {
+    background: hsl(150 45% 97%);
+    border-color: var(--ok-border);
+  }
+  .task-item.st-in_progress {
+    background: hsl(206 75% 97%);
+    border-color: var(--prog-border);
+  }
+
+  .status-btn {
+    min-width: 108px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid transparent;
+    text-align: center;
+  }
+  .status-btn.done {
+    background: var(--ok-bg);
+    color: var(--ok-fg);
+    border-color: var(--ok-border);
+  }
+  .status-btn.in_progress {
+    background: var(--prog-bg);
+    color: var(--prog-fg);
+    border-color: var(--prog-border);
+  }
+  .status-btn.todo {
+    background: var(--surface-muted);
+    color: var(--text-secondary);
+    border-color: var(--border-strong);
+  }
+
+  .task-main-title {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text-primary);
+  }
+  .task-item.st-done .task-main-title {
+    color: var(--ok-fg);
+  }
+  .task-detail {
+    font-size: 12.8px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+  }
+  .task-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  .tag-pill {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--surface-muted);
+    color: var(--brand-800);
+    border: 1px solid var(--border);
+  }
+
+  /* EVIDENCE & QUICK LINKS */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  .evidence-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .ev-figure {
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+  .ev-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .ev-figure figcaption {
+    padding: 10px 12px;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+  }
+
+  .resource-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .res-link {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: all 0.2s var(--ease);
+  }
+  .res-link:hover {
+    border-color: var(--brand-600);
+    background: var(--brand-050);
+    text-decoration: none;
+    transform: translateY(-1px);
+  }
+  .res-link strong {
+    font-size: 13.5px;
+    color: var(--brand-900);
+  }
+  .res-link span {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .empty-state {
+    padding: 24px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    font-size: 14px;
+  }
+
+  .toast {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 60;
+    background: var(--brand-900);
+    color: hsl(0 0% 100%);
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: all 0.24s var(--ease);
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  footer.site-footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 18px 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  @media (max-width: 1024px) {
+    .kpi-grid, .phase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .two-col { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .announce-list, .form-grid, .evidence-grid, .resource-grid { grid-template-columns: 1fr; }
+    .kpi-grid, .phase-grid { grid-template-columns: 1fr; }
+    .task-item { grid-template-columns: 1fr; align-items: flex-start; }
+    .task-tags { justify-content: flex-start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">VinUni AI20K K5 · Lab Ngày 20 · Xưởng nhãn video Road/SVM</div>
+      <h1>Bảng Tiến Độ &amp; Thông Báo Nhóm 5</h1>
+      <p class="hero-sub">
+        Theo dõi trực tiếp tiến độ chuẩn bị &amp; tác chiến buổi lab (09:30–13:00), cập nhật thông báo nhóm và nhiệm vụ chi tiết của từng thành viên (Round 1 → Đổi vai Round 2).
+      </p>
+      <div class="hero-actions">
+        <a class="btn-hero" href="huong_dan_thanh_vien.html">Mở sổ tay 5 thành viên</a>
+        <a class="btn-hero secondary" href="guideline_v0.pdf">Guideline v0 (1 trang PDF)</a>
+        <a class="btn-hero secondary" href="present_slides.html">Khuôn 5 Slide Present</a>
+        <a class="btn-hero secondary" href="https://github.com/Zeus-AIE/Lab-Day20-Team5" target="_blank" rel="noopener">Repo GitHub nhóm</a>
+      </div>
+    </div>
+
+    <div class="progress-ring-card" aria-label="Tiến độ tổng thể nhóm">
+      <div class="ring-wrap">
+        <svg viewBox="0 0 80 80" aria-hidden="true">
+          <circle class="ring-bg" cx="40" cy="40" r="33"></circle>
+          <circle id="hero-ring-fg" class="ring-fg" cx="40" cy="40" r="33" stroke-dasharray="207.35" stroke-dashoffset="207.35"></circle>
+        </svg>
+        <div id="hero-ring-pct" class="ring-text">0%</div>
+      </div>
+      <div>
+        <div class="ring-meta-title">Tiến độ toàn nhóm</div>
+        <div id="hero-ring-count" class="ring-meta-val">0 / 0 việc</div>
+        <div class="ring-meta-sub">Tự động lưu trên trình duyệt</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="top-nav" aria-label="Điều hướng nhanh các mục">
+  <div class="container nav-inner">
+    <div class="nav-links">
+      <a class="nav-pill" href="#kpi-sec">Tổng quan dữ liệu</a>
+      <a class="nav-pill" href="#announcements-sec">Thông báo nhóm</a>
+      <a class="nav-pill" href="#phases-sec">8 Giai đoạn Lab</a>
+      <a class="nav-pill" href="#members-sec">Nhiệm vụ từng thành viên</a>
+      <a class="nav-pill" href="#evidence-sec">Bằng chứng &amp; Tài liệu</a>
+    </div>
+    <span class="nav-deadline">Mốc cứng gần nhất: 10:05 Coach kiểm Task 0 · 10:58 Cut-off R1</span>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- KPI SECTION -->
+  <section id="kpi-sec" class="section-block" aria-labelledby="kpi-heading">
+    <div class="section-head">
+      <div>
+        <h2 id="kpi-heading">1. Trạng thái dữ liệu &amp; Bộ nhãn tối ưu đã chốt</h2>
+        <p class="section-desc">Toàn bộ dữ liệu Task 0, kiểm định quy cách <code>QCD-25 / QCD-27</code> và pre-label GPU cho 10 clip đã sẵn sàng trên repo.</p>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <article class="kpi-card">
+        <div class="kpi-label">Bộ dữ liệu 10 clip Việt Nam</div>
+        <div class="kpi-val">10 × 20 = 200f</div>
+        <div class="kpi-sub">1280×720 JPG · 3 giao lộ đèn · 2 vạch rõ · 2 hẻm/vạch mờ · 3 nhiều biển · 1 ban đêm (<code>c09</code>) · <code>min_step_mae = 5,62</code> · 0 video <code>.mp4</code> trong repo</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-label">Pre-label GPU SOTA đã chạy</div>
+        <div class="kpi-val">195 Track / 10 XML</div>
+        <div class="kpi-sub"><code>YOLO26x + Mask2Former Swin-L (Mapillary Vistas)</code> · Review <code>c03</code>: 30% giữ · 50% sửa · 20% xoá · 1 ID switch · ≥ 3 bỏ sót</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-label">5 Nhãn tối ưu (Road v2.0)</div>
+        <div class="label-chips">
+          <span class="chip">drivable</span>
+          <span class="chip">lane</span>
+          <span class="chip">traffic_light</span>
+          <span class="chip">traffic_sign</span>
+          <span class="chip">crosswalk</span>
+        </div>
+        <div class="kpi-sub" style="margin-top:6px;">Loại <code>road_curb</code> (xe máy che mép dễ tụt F1) &amp; 3 lớp thưa (<code>stop_line, road_arrow, road_text</code>).</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-label">Sẵn sàng Checklist &amp; Bảo mật</div>
+        <div id="kpi-ready-val" class="kpi-val">QCD-25..27 PASS</div>
+        <div class="kpi-sub"><code>guideline_v0.pdf</code> (1 trang A4) · 6 ảnh bằng chứng làm mờ sẵn tại <code>evidence_blurred/</code> · 4 script trong <code>tools/</code></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ANNOUNCEMENTS SECTION -->
+  <section id="announcements-sec" class="section-block" aria-labelledby="ann-heading">
+    <div class="section-head">
+      <div>
+        <h2 id="ann-heading">2. Bảng thông báo &amp; chỉ đạo điều phối nhóm</h2>
+        <p class="section-desc">Các thông báo mới nhất từ Trưởng nhóm &amp; quy tắc bắt buộc; có thể thêm thông báo trực tiếp trong buổi lab.</p>
+      </div>
+      <div class="filter-group">
+        <button id="btn-copy-summary" class="btn" type="button">Sao chép tóm tắt gửi nhóm</button>
+        <button id="btn-toggle-ann-form" class="btn primary" type="button" aria-expanded="false">+ Thêm thông báo mới</button>
+      </div>
+    </div>
+
+    <div id="ann-form-box" class="announce-form">
+      <div class="form-grid">
+        <div class="field">
+          <label for="ann-title">Tiêu đề thông báo</label>
+          <input id="ann-title" type="text" placeholder="VD: Đã chốt Form CR-Team5-01 được Coach Approve">
+        </div>
+        <div class="field">
+          <label for="ann-category">Phân loại</label>
+          <select id="ann-category">
+            <option value="urgent">Khẩn / Mốc giờ</option>
+            <option value="update">Cập nhật tiến độ</option>
+            <option value="rule">Quy tắc bắt buộc</option>
+            <option value="ai">Kết quả AI / Kỹ thuật</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ann-author">Người đăng</label>
+          <select id="ann-author">
+            <option value="Lã Thái Hòa (Trưởng nhóm)">Lã Thái Hòa (Trưởng nhóm)</option>
+            <option value="Phan Lê Hoàng Phúc (Guideline R1)">Phan Lê Hoàng Phúc (Guideline R1)</option>
+            <option value="Nguyễn Huy Vượng (QA R2)">Nguyễn Huy Vượng (QA R2)</option>
+            <option value="Trịnh Đức Mạnh (Data Lead R2)">Trịnh Đức Mạnh (Data Lead R2)</option>
+            <option value="Nguyễn Thế Phách (Data Lead T0)">Nguyễn Thế Phách (Data Lead T0)</option>
+          </select>
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:10px;">
+        <label for="ann-body">Nội dung chi tiết</label>
+        <textarea id="ann-body" rows="2" placeholder="Nhập thông tin cần cả nhóm nắm ngay..."></textarea>
+      </div>
+      <div class="filter-group">
+        <button id="btn-submit-ann" class="btn primary" type="button">Đăng thông báo</button>
+        <button id="btn-cancel-ann" class="btn" type="button">Đóng</button>
+      </div>
+    </div>
+
+    <div class="toolbar-row">
+      <div class="filter-group" role="group" aria-label="Lọc loại thông báo">
+        <button class="filter-btn active" type="button" data-ann-filter="all">Tất cả</button>
+        <button class="filter-btn" type="button" data-ann-filter="urgent">Khẩn</button>
+        <button class="filter-btn" type="button" data-ann-filter="update">Cập nhật</button>
+        <button class="filter-btn" type="button" data-ann-filter="rule">Quy tắc</button>
+        <button class="filter-btn" type="button" data-ann-filter="ai">AI Pre-label</button>
+      </div>
+      <span id="ann-count-label" class="section-desc">Đang hiển thị 4 thông báo</span>
+    </div>
+
+    <div id="announce-list" class="announce-list"></div>
+  </section>
+
+  <!-- 8 PHASES SECTION -->
+  <section id="phases-sec" class="section-block" aria-labelledby="phases-heading">
+    <div class="section-head">
+      <div>
+        <h2 id="phases-heading">3. Tiến độ theo 8 chặng Lab (210 phút · 09:30–13:00)</h2>
+        <p class="section-desc">Phần trăm từng chặng tự động tính theo trạng thái hoàn thành nhiệm vụ của 5 thành viên bên dưới.</p>
+      </div>
+    </div>
+    <div id="phase-grid" class="phase-grid"></div>
+  </section>
+
+  <!-- MEMBER TASKS SECTION -->
+  <section id="members-sec" class="section-block" aria-labelledby="members-heading">
+    <div class="section-head">
+      <div>
+        <h2 id="members-heading">4. Nhiệm vụ chi tiết từng thành viên (bấm vào nhãn trạng thái để cập nhật)</h2>
+        <p class="section-desc">Mỗi thành viên giữ 1 vai ở Round 1 (09:30–11:50) và đổi vai chéo ở Round 2 (11:50–13:00). Nhấn vào nút trạng thái để chuyển vòng: Chưa làm → Đang làm → Hoàn thành.</p>
+      </div>
+    </div>
+
+    <div id="member-tabs" class="member-tabs" role="tablist" aria-label="Chọn thành viên"></div>
+
+    <div class="controls-bar">
+      <div class="controls-left">
+        <div class="ctrl-inline">
+          <label for="filter-round">Giai đoạn</label>
+          <select id="filter-round">
+            <option value="all">Tất cả vòng</option>
+            <option value="Chuẩn bị">Chuẩn bị &amp; Trước lớp</option>
+            <option value="Round 1">Round 1 (09:30–11:50)</option>
+            <option value="Round 2">Round 2 (11:50–13:00)</option>
+          </select>
+        </div>
+        <div class="ctrl-inline">
+          <label for="filter-status">Trạng thái</label>
+          <select id="filter-status">
+            <option value="all">Tất cả</option>
+            <option value="in_progress">Đang làm / Tiếp theo</option>
+            <option value="todo">Chưa làm</option>
+            <option value="done">Đã xong</option>
+          </select>
+        </div>
+        <div class="ctrl-inline">
+          <label for="task-search">Tìm theo từ khóa / clip / file</label>
+          <input id="task-search" type="search" placeholder="VD: c01, CVAT, Form CR, team-gold...">
+        </div>
+      </div>
+
+      <div class="controls-right">
+        <button id="btn-export-json" class="btn" type="button">Xuất JSON tiến độ</button>
+        <button id="btn-reset-all" class="btn danger" type="button">Đặt lại mặc định</button>
+      </div>
+    </div>
+
+    <div id="member-list" class="member-list"></div>
+  </section>
+
+  <!-- EVIDENCE & RESOURCES SECTION -->
+  <section id="evidence-sec" class="section-block" aria-labelledby="ev-heading">
+    <div class="section-head">
+      <div>
+        <h2 id="ev-heading">5. Ảnh bằng chứng đạt chuẩn QCD-26 &amp; Kho tài liệu nhóm</h2>
+        <p class="section-desc">Chỉ hiển thị ảnh đã làm mờ mặt người, biển số xe và che thanh GPS từ <code>evidence_blurred/</code>; tuyệt đối không chèn ảnh thô chưa che ra slide hay Form công khai.</p>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="evidence-grid">
+        <figure class="ev-figure">
+          <img src="evidence_blurred/c03_prelabel_overlay_blurred.jpg" alt="Kết quả pre-label YOLO26x và Mask2Former Swin-Large trên clip c03 đã làm mờ khuôn mặt và biển số xe đạt chuẩn QCD-26">
+          <figcaption><strong>Pre-label c03 (đã làm mờ QCD-26):</strong> 18 track qua 4 frame mốc <code>f001, f007, f014, f020</code>; thấy rõ lỗi đứt <code>crosswalk T01→T02</code> khi người đi bộ che.</figcaption>
+        </figure>
+        <figure class="ev-figure">
+          <img src="evidence_blurred/c05_f014_blurred.jpg" alt="Khung hình c05 f014 dashcam 70mai đã che dòng tốc độ và tọa độ GPS dưới đáy cùng biển số xe">
+          <figcaption><strong>Lỗi dữ liệu Loại D (c05):</strong> Che thanh tốc độ &amp; tọa độ GPS dưới đáy (<code>y ≥ 672 px</code>) + làm mờ biển số xe; đã đưa giọt nước kính vào Vùng không gán.</figcaption>
+        </figure>
+      </div>
+
+      <aside class="card" aria-label="Truy cập nhanh tài liệu nhóm">
+        <h3 style="margin:0 0 10px; font-size:16px; color:var(--brand-900);">Danh mục file cốt lõi trên Repo</h3>
+        <div class="resource-grid">
+          <a class="res-link" href="huong_dan_thanh_vien.html">
+            <strong>huong_dan_thanh_vien.html</strong>
+            <span>Checklist cá nhân 6 tab + timer bấm giờ</span>
+          </a>
+          <a class="res-link" href="guideline_v0.pdf">
+            <strong>guideline_v0.pdf</strong>
+            <span>Guideline v0 chuẩn đúng 1 trang A4</span>
+          </a>
+          <a class="res-link" href="present_slides.html">
+            <strong>present_slides.html</strong>
+            <span>Khuôn 5 Slide (Slide 1–2 đã điền sẵn)</span>
+          </a>
+          <a class="res-link" href="prelabel_report.md">
+            <strong>prelabel_report.md</strong>
+            <span>Số liệu Task 2 thật trên <code>c03</code></span>
+          </a>
+          <a class="res-link" href="cr_forms_draft.md">
+            <strong>cr_forms_draft.md</strong>
+            <span>3 Form CR chuẩn bị sẵn chống Reject</span>
+          </a>
+          <a class="res-link" href="cvat_export/README.md">
+            <strong>cvat_export/README.md</strong>
+            <span>Hướng dẫn import 10 XML pre-label &amp; quy ước tên</span>
+          </a>
+          <a class="res-link" href="sources.csv">
+            <strong>sources.csv</strong>
+            <span>Metadata 10 clip (Huế, Đà Lạt, HCM, HN, ĐN, HP, NT)</span>
+          </a>
+          <a class="res-link" href="README.md">
+            <strong>README.md</strong>
+            <span>Playbook 210′ &amp; Rubric chấm 100đ (+10đ)</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span><strong>Nhóm 5 (AI20K K5)</strong> · Lab Ngày 20: Xưởng nhãn video Road/SVM · Thành viên: Hòa, Phúc, Vượng, Mạnh, Phách</span>
+    <span>Lưu cục bộ qua <code>localStorage</code> · Dữ liệu tuân thủ <code>QCD-25 / QCD-26 / QCD-27</code></span>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "lab20_team5_progress_board_v1";
+
+  var DEFAULT_ANNOUNCEMENTS = [
+    {
+      id: "ann-2",
+      category: "urgent",
+      time: "Ngay bây giờ · Trước 10:05",
+      title: "Việc cần làm ngay: Clone repo, đăng nhập CVAT & nạp 10 XML pre-label",
+      author: "Lã Thái Hòa (Trưởng nhóm)",
+      body: "4 thành viên git pull bản mới nhất của repo, mở huong_dan_thanh_vien.html kiểm tra tab tên mình và đăng nhập sẵn CVAT + Sheet/Form lớp. Nguyễn Thế Phách tạo 14 task CVAT (6 task độc lập cho c01, c02 + 8 task c03..c10) và import sẵn 10 file XML từ cvat_export/prelabel/ trước mốc Coach kiểm 10:05.",
+      custom: false
+    },
+    {
+      id: "ann-1",
+      category: "update",
+      time: "Hoàn tất chuẩn bị",
+      title: "Đã hoàn tất 200 frame (10 clip VN), 10 file XML GPU, guideline_v0.pdf & 6 ảnh làm mờ",
+      author: "Nguyễn Thế Phách (Data Lead T0)",
+      body: "Bộ kiểm định tools/check_dataset_local.py đạt 100% PASS (QCD-25 & QCD-27): đủ 10 clip × 20 frame (1280×720), min_step_mae = 5,62, đủ 4 loại cảnh + 1 clip ban đêm c09, 0 file .mp4. Đã xuất sẵn guideline_v0.pdf đúng 1 trang A4 và Slide 1–2 trong present_slides.html.",
+      custom: false
+    },
+    {
+      id: "ann-3",
+      category: "rule",
+      time: "Quy tắc buổi 09:30–13:00",
+      title: "Chốt 5 nhãn tối ưu · Cấm gán xe/người · Cấm sửa guideline bằng miệng (−5đ)",
+      author: "Phan Lê Hoàng Phúc (Guideline R1)",
+      body: "Nhóm dùng đúng 5 lớp Road v2.0: drivable, lane, traffic_light, traffic_sign, crosswalk (khi bị xe/người che chỉ bật occluded=true). Mọi thay đổi quy tắc từ v0 sang v1 BẮT BUỘC nộp Google Form CR kèm ảnh làm mờ trong evidence_blurred/ để Coach Approve.",
+      custom: false
+    },
+    {
+      id: "ann-4",
+      category: "ai",
+      time: "Task 2 Pre-label GPU",
+      title: "Kết quả thật YOLO26x + Mask2Former Swin-L trên c03: 30% Giữ · 50% Sửa · 20% Xoá",
+      author: "Trịnh Đức Mạnh (Data Lead R2)",
+      body: "Pipeline chạy RTX 3060 xuất đủ 195 track cho 10 clip. Riêng trên c03 (10 track đầu T00–T09): giữ 30%, sửa 50% (chính là nối crosswalk T01→T02 bị người đi bộ cắt và sửa màu đèn T05–T06), xoá 20% nhiễu, ≥ 3 đối tượng bị bỏ sót. Bắt buộc review 100% track khi làm Round 1.",
+      custom: false
+    }
+  ];
+
+  var PHASES = [
+    { id: "P0", time: "09:30–10:05", name: "Kickoff & Task 0 (200f + CVAT)" },
+    { id: "P1", time: "10:05–10:20", name: "Task 1 · Guideline v0 & Pilot" },
+    { id: "P2", time: "10:20–10:35", name: "Task 2 · Đánh giá Pre-label" },
+    { id: "P3", time: "10:35–11:05", name: "Task 3 · Round 1 độc lập (Cut 10:58)" },
+    { id: "P4", time: "11:05–11:20", name: "Task 4 · Đo IAA v0" },
+    { id: "P5", time: "11:30–11:50", name: "Task 5 · Triage A–D & Form CR" },
+    { id: "P6", time: "11:50–12:10", name: "Task 6 · Đổi vai R2, Team-Gold & QC" },
+    { id: "P7", time: "12:10–13:00", name: "Task 7 · Slide, Present (+10đ) & Exit" }
+  ];
+
+  var DEFAULT_MEMBERS = [
+    {
+      id: "hoa",
+      name: "Lã Thái Hòa",
+      initials: "LTH",
+      mssv: "2A202603069 · Trưởng nhóm",
+      r1Role: "Reviewer / QA + Timekeeper",
+      r2Role: "Annotator R2 + Speaker 1 (2′ đầu)",
+      clips: "c09 (đêm ĐN) R1 · c01, c02 (v1) R2",
+      tasks: [
+        { id: "hoa-1", phase: "P0", round: "Chuẩn bị", title: "Chốt đội hình 5 người, nguồn 10 clip & kho tài liệu trên repo", detail: "Hoàn tất sources.csv, kiểm duyệt an toàn/bản quyền học tập và dựng bảng phân công 210′.", ref: "README.md", status: "done" },
+        { id: "hoa-2", phase: "P0", round: "Chuẩn bị", title: "Phát repo cho 4 thành viên & dẫn Kickoff chốt 4 luật buổi", detail: "Nhắc mở huong_dan_thanh_vien.html, đăng nhập CVAT & canh mốc Coach kiểm 10:05.", ref: "huong_dan_thanh_vien.html", status: "in_progress" },
+        { id: "hoa-3", phase: "P1", round: "Round 1", title: "Dẫn chốt Guideline v0 (5 lớp tối ưu) & vùng không gán", detail: "Dùng bản guideline_v0.pdf 1 trang; canh 15′ cho gán thử 3 frame pilot.", ref: "guideline_v0.pdf", status: "todo" },
+        { id: "hoa-4", phase: "P3", round: "Round 1", title: "Gán clip c09 (ban đêm) + kiểm chéo lỗi QC Round 1", detail: "Chú ý gương xe máy góc dưới trái thuộc vùng không gán; cắt trễ R1 lúc 10:58.", ref: "cvat_export/prelabel/team5_c09_prelabel.xml", status: "todo" },
+        { id: "hoa-5", phase: "P5", round: "Round 1", title: "Dẫn Triage A–D (8′) & nộp Google Form CR #1 trước 11:40", detail: "Chép nội dung CR #1 trong cr_forms_draft.md + đính ảnh c01_f007_blurred.jpg.", ref: "cr_forms_draft.md", status: "todo" },
+        { id: "hoa-6", phase: "P6", round: "Round 2", title: "Đổi vai: Sửa độc lập c01, c02 theo Guideline v1 → xuất XML v1", detail: "Xuất team5_c01_hoa_v1.xml & team5_c02_hoa_v1.xml vào cvat_export/.", ref: "cvat_export/README.md", status: "todo" },
+        { id: "hoa-7", phase: "P7", round: "Round 2", title: "Xung phong Present đầu tiên (+4đ), nói Slide 1, 2 & chốt Slide 5 + Exit", detail: "Giữ đúng 2′ đầu theo present_outline.md; hoàn tất Exit ticket lúc 12:50.", ref: "present_outline.md", status: "todo" }
+      ]
+    },
+    {
+      id: "phuc",
+      name: "Phan Lê Hoàng Phúc",
+      initials: "PLP",
+      mssv: "2A202603180 · Thành viên",
+      r1Role: "Guideline Owner",
+      r2Role: "Annotator R2 + Speaker 2 (2′ sau)",
+      clips: "c10 (Nha Trang) R1 · c01, c02 (v1) R2",
+      tasks: [
+        { id: "phuc-1", phase: "P1", round: "Chuẩn bị", title: "Soạn hoàn chỉnh guideline_v0.md & xuất PDF đúng 1 trang A4", detail: "Đã khóa 5 lớp tối ưu, 5 quy tắc tracking và 4 ca pilot EC-01..EC-04.", ref: "guideline_v0.pdf", status: "done" },
+        { id: "phuc-2", phase: "P0", round: "Chuẩn bị", title: "Mở sẵn Google Sheet tổng & Form CR của lớp trước buổi học", detail: "Chuẩn bị tab Bảng đồng thuận và danh mục cr_id để điền ngay khi chạy xong Task 4–5.", ref: "cr_forms_draft.md", status: "in_progress" },
+        { id: "phuc-3", phase: "P2", round: "Round 1", title: "Chốt bảng prelabel_report.md sau khi 3 annotator soát XML c03 trên CVAT", detail: "Số liệu sơ bộ hiện có sẵn (30% giữ / 50% sửa / 20% xoá); xác nhận lại con số cuối cùng.", ref: "prelabel_report.md", status: "todo" },
+        { id: "phuc-4", phase: "P3", round: "Round 1", title: "Gán clip c10 + chuẩn bị khung Slide 3–4", detail: "Dùng team5_c10_prelabel.xml làm nền và xuất team5_c10_phuc.xml.", ref: "cvat_export/prelabel/team5_c10_prelabel.xml", status: "todo" },
+        { id: "phuc-5", phase: "P4", round: "Round 1", title: "Chạy script iaa_video trên c01, c02 (v0) & điền tab Bảng đồng thuận lớp", detail: "Bắt buộc ghi rõ loại cảnh của c01 (giao lộ đèn) & c02 (hẻm/vạch mờ) + chọn 3 điểm thấp nhất.", ref: "iaa_report.md", status: "todo" },
+        { id: "phuc-6", phase: "P5", round: "Round 1", title: "Hoàn thiện edge_cases.csv (≥ 5 ca) & gửi Google Form CR #2", detail: "Đính ảnh c01_f007_blurred.jpg cho ca đèn đếm ngược (EC-02); theo dõi Coach duyệt.", ref: "edge_cases.csv", status: "todo" },
+        { id: "phuc-7", phase: "P6", round: "Round 2", title: "Đổi vai: Sửa độc lập c01, c02 v1, điền Slide 3–4 & thuyết trình 2′ sau", detail: "Xuất team5_c01_phuc_v1.xml, team5_c02_phuc_v1.xml; làm Exit ticket 12:50.", ref: "present_slides.html", status: "todo" }
+      ]
+    },
+    {
+      id: "vuong",
+      name: "Nguyễn Huy Vượng",
+      initials: "NHV",
+      mssv: "2A202603133 · Thành viên",
+      r1Role: "Annotator 1 (Overlap + 2 clip)",
+      r2Role: "Reviewer / QA mới + Team-Gold",
+      clips: "c01, c02 (overlap) + c03, c04 (80f)",
+      tasks: [
+        { id: "vuong-1", phase: "P2", round: "Chuẩn bị", title: "Chuẩn bị sẵn bộ pre-label XML & 6 ảnh làm mờ bằng chứng QCD-26", detail: "Đã có sẵn c01..c04 XML + evidence_blurred/c01_f007_blurred.jpg, c03_f014_blurred.jpg.", ref: "evidence_blurred/c03_prelabel_overlay_blurred.jpg", status: "done" },
+        { id: "vuong-2", phase: "P0", round: "Chuẩn bị", title: "Đăng nhập CVAT lớp & xem trước contact_sheet.jpg của c01..c04", detail: "Làm 1 frame pilot theo guideline_v0 và rà 3 track đầu c03 ở Task 2.", ref: "contact_sheet.jpg", status: "in_progress" },
+        { id: "vuong-3", phase: "P3", round: "Round 1", title: "Gán ĐỘC LẬP 2 overlap clip c01, c02 trước (tuyệt đối không trao đổi)", detail: "Tận dụng nội suy keyframe, sửa kỹ crosswalk c01 & vạch mờ c02; xuất XML v0.", ref: "cvat_export/prelabel/team5_c01_prelabel.xml", status: "todo" },
+        { id: "vuong-4", phase: "P3", round: "Round 1", title: "Gán 2 clip riêng c03, c04 → xuất team5_c03_vuong.xml & team5_c04_vuong.xml", detail: "Trên c03 nhớ nối trọn polygon crosswalk bị người đi bộ che thành 1 ID + occluded=true.", ref: "cvat_export/README.md", status: "todo" },
+        { id: "vuong-5", phase: "P6", round: "Round 2", title: "Đổi vai Reviewer mới: So 3 bản R2 để chốt team-gold cho c01 & c02", detail: "Xuất team5_c01_gold.xml & team5_c02_gold.xml để tính điểm F1 chất lượng nhãn (13đ).", ref: "iaa_report.md", status: "todo" },
+        { id: "vuong-6", phase: "P6", round: "Round 2", title: "Chủ trì kiểm mẫu ≥ 60 nhãn (qc2_sheet.csv) & rà QCD-25..27 trên 200f", detail: "Rà lỗi chính ≤ 5%, kiểm mọi ảnh trên slide/form đã làm mờ theo QCD-26.", ref: "qc2_sheet.csv", status: "todo" },
+        { id: "vuong-7", phase: "P7", round: "Round 2", title: "Đặt 1 câu hỏi sắc bén cho nhóm bạn (+2đ) & làm Exit ticket 12:50", detail: "Dùng 2 câu hỏi gợi ý cuối file present_outline.md.", ref: "present_outline.md", status: "todo" }
+      ]
+    },
+    {
+      id: "manh",
+      name: "Trịnh Đức Mạnh",
+      initials: "TDM",
+      mssv: "2A202603167 · Thành viên",
+      r1Role: "Annotator 2 (Overlap + 2 clip)",
+      r2Role: "Guideline Owner + Data Lead mới",
+      clips: "c01, c02 (overlap) + c05, c06 (80f)",
+      tasks: [
+        { id: "manh-1", phase: "P2", round: "Chuẩn bị", title: "Chạy xong pipeline SOTA GPU (YOLO26x + Mask2Former Swin-L) cho 200 frame", detail: "Xuất 10 XML pre-label (195 track) và kiểm chứng bộ thông số thật trên clip c03.", ref: "tools/run_prelabel_cvat.py", status: "done" },
+        { id: "manh-2", phase: "P0", round: "Chuẩn bị", title: "Đăng nhập CVAT & kiểm tra vùng không gán trên c05 (HUD 70mai)", detail: "Đọc trước prelabel_report.md để sẵn sàng review track #04–#06 của c03 ở Task 2.", ref: "prelabel_report.md", status: "in_progress" },
+        { id: "manh-3", phase: "P3", round: "Round 1", title: "Gán ĐỘC LẬP c01, c02 trước rồi làm clip riêng c05, c06 → xuất XML", detail: "Trên c05 cấm vẽ đè dải GPS/tốc độ y ≥ 672 px & giọt nước kính; ghi nhận ca khó.", ref: "cvat_export/prelabel/team5_c05_prelabel.xml", status: "todo" },
+        { id: "manh-4", phase: "P5", round: "Round 1", title: "Nộp Google Form CR #3 (crosswalk c03 bị che) trước 11:40", detail: "Lấy ảnh c03_f014_blurred.jpg + ước lượng impact số track bị ảnh hưởng.", ref: "cr_forms_draft.md", status: "todo" },
+        { id: "manh-5", phase: "P6", round: "Round 2", title: "Đổi vai: Chốt guideline_v1.md & changelog.md (gắn đủ mã CR được duyệt)", detail: "Mỗi dòng thay đổi v0→v1 phải kèm cr_id để tránh trừ −5đ.", ref: "changelog.md", status: "todo" },
+        { id: "manh-6", phase: "P6", round: "Round 2", title: "Chạy iaa_video v1, gold_compare & chốt memo 5 dòng decision.md", detail: "Soát số liệu khớp 100% với qc2_sheet.csv, chốt Release / Hold / Rework.", ref: "decision.md", status: "todo" },
+        { id: "manh-7", phase: "P7", round: "Round 2", title: "Rà khớp số liệu Slide 1–5, kiểm đủ gói 8 mục & Exit ticket 12:50", detail: "Sẵn sàng hỗ trợ trả lời Q&A kỹ thuật lúc Present.", ref: "present_slides.html", status: "todo" }
+      ]
+    },
+    {
+      id: "phach",
+      name: "Nguyễn Thế Phách",
+      initials: "NTP",
+      mssv: "2A202603045 · Thành viên",
+      r1Role: "Annotator 3 + Data Lead (Task 0)",
+      r2Role: "Annotator R2 + XML/Track Audit & PDF",
+      clips: "c01, c02 (overlap) + c07, c08 (80f)",
+      tasks: [
+        { id: "phach-1", phase: "P0", round: "Chuẩn bị", title: "Thu thập & chuẩn hóa xong 200 frame (10 clip VN), sources.csv & check_dataset", detail: "Đạt 100% PASS QCD-25 & QCD-27 (1280×720, min_step_mae = 5,62, 0 video .mp4).", ref: "tools/check_dataset_local.py", status: "done" },
+        { id: "phach-2", phase: "P0", round: "Chuẩn bị", title: "Tạo 14 task CVAT & upload sẵn 10 file XML pre-label trước 10:05", detail: "6 task riêng cho c01, c02 (Vượng/Mạnh/Phách) + 8 task c03..c10; mở sources.csv & frames/ đợi Coach kiểm 10:05.", ref: "cvat_export/README.md", status: "in_progress" },
+        { id: "phach-3", phase: "P2", round: "Round 1", title: "Review track #07–#10 của c03 trên CVAT & góp ý Task 1 pilot", detail: "Xác nhận nhiễu 1 frame T09 (xoá) và ghi 3 chỗ model bỏ sót vào edge_cases.csv.", ref: "prelabel_report.md", status: "todo" },
+        { id: "phach-4", phase: "P3", round: "Round 1", title: "Gán ĐỘC LẬP c01, c02 trước rồi làm clip riêng c07, c08 → xuất XML", detail: "Kiểm lại định dạng CVAT for video 1.1 của cả nhóm ở Task 4.", ref: "cvat_export/prelabel/team5_c07_prelabel.xml", status: "todo" },
+        { id: "phach-5", phase: "P5", round: "Round 1", title: "Cập nhật lỗi dữ liệu Loại D vào note của sources.csv & chạy check_tracks", detail: "Ghi chính xác dải frame/nhiễu (c05 HUD 70mai, c09 gương) — không thay clip sau 10:05.", ref: "sources.csv", status: "todo" },
+        { id: "phach-6", phase: "P6", round: "Round 2", title: "Đổi vai: Sửa độc lập c01, c02 theo v1 & chạy check_tracks / check_dataset lần cuối", detail: "Xuất team5_c01_phach_v1.xml, team5_c02_phach_v1.xml sạch lỗi QCV-21..24.", ref: "tools/check_dataset_local.py", status: "todo" },
+        { id: "phach-7", phase: "P7", round: "Round 2", title: "Chạy python tools/export_pdfs.py --all xuất guideline_v1.pdf & present.pdf + Exit", detail: "Bấm slide lúc Present, soát không nhầm raw/ vào gói nộp, làm Exit ticket 12:50.", ref: "tools/export_pdfs.py", status: "todo" }
+      ]
+    }
+  ];
+
+  function deepClone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function loadState() {
+    var base = {
+      announcements: deepClone(DEFAULT_ANNOUNCEMENTS),
+      members: deepClone(DEFAULT_MEMBERS),
+      activeMember: "all",
+      annFilter: "all"
+    };
+    try {
+      var savedRaw = localStorage.getItem(STORAGE_KEY);
+      if (!savedRaw) return base;
+      var saved = JSON.parse(savedRaw);
+      if (saved && Array.isArray(saved.announcements)) {
+        base.announcements = saved.announcements;
+      }
+      if (saved && saved.taskStatuses && typeof saved.taskStatuses === "object") {
+        base.members.forEach(function (m) {
+          m.tasks.forEach(function (t) {
+            if (saved.taskStatuses[t.id]) {
+              t.status = saved.taskStatuses[t.id];
+            }
+          });
+        });
+      }
+      if (saved && saved.activeMember) base.activeMember = saved.activeMember;
+      if (saved && saved.annFilter) base.annFilter = saved.annFilter;
+    } catch (e) {
+      return base;
+    }
+    return base;
+  }
+
+  function saveState() {
+    var taskStatuses = {};
+    state.members.forEach(function (m) {
+      m.tasks.forEach(function (t) {
+        taskStatuses[t.id] = t.status;
+      });
+    });
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({
+          announcements: state.announcements,
+          taskStatuses: taskStatuses,
+          activeMember: state.activeMember,
+          annFilter: state.annFilter
+        })
+      );
+    } catch (e) {
+      // Ignore storage quota errors in restricted file:// contexts
+    }
+  }
+
+  var state = loadState();
+  var toastTimer = null;
+
+  function showToast(msg) {
+    var el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      el.classList.remove("show");
+    }, 2600);
+  }
+
+  function getCategoryMeta(cat) {
+    if (cat === "urgent") return { badge: "KHẨN", cls: "urgent", cardCls: "type-urgent" };
+    if (cat === "rule") return { badge: "QUY TẮC", cls: "rule", cardCls: "type-rule" };
+    if (cat === "ai") return { badge: "AI PRE-LABEL", cls: "ai", cardCls: "type-ai" };
+    return { badge: "CẬP NHẬT", cls: "update", cardCls: "type-update" };
+  }
+
+  function getStatusLabel(st) {
+    if (st === "done") return "✓ Hoàn thành";
+    if (st === "in_progress") return "● Đang làm";
+    return "○ Chưa làm";
+  }
+
+  function cycleStatus(st) {
+    if (st === "todo") return "in_progress";
+    if (st === "in_progress") return "done";
+    return "todo";
+  }
+
+  function renderProgressHeader() {
+    var total = 0;
+    var done = 0;
+    state.members.forEach(function (m) {
+      m.tasks.forEach(function (t) {
+        total += 1;
+        if (t.status === "done") done += 1;
+      });
+    });
+    var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+    var circumference = 207.35;
+    var offset = circumference - (circumference * pct) / 100;
+
+    document.getElementById("hero-ring-fg").style.strokeDashoffset = String(offset.toFixed(2));
+    document.getElementById("hero-ring-pct").textContent = pct + "%";
+    document.getElementById("hero-ring-count").textContent = done + " / " + total + " việc";
+  }
+
+  function renderAnnouncements() {
+    var listEl = document.getElementById("announce-list");
+    var filtered = state.announcements.filter(function (a) {
+      return state.annFilter === "all" || a.category === state.annFilter;
+    });
+
+    document.querySelectorAll("[data-ann-filter]").forEach(function (btn) {
+      btn.classList.toggle("active", btn.getAttribute("data-ann-filter") === state.annFilter);
+    });
+
+    document.getElementById("ann-count-label").textContent =
+      "Đang hiển thị " + filtered.length + " / " + state.announcements.length + " thông báo";
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = '<div class="empty-state">Không có thông báo nào thuộc nhóm lọc này.</div>';
+      return;
+    }
+
+    listEl.innerHTML = filtered
+      .map(function (a) {
+        var meta = getCategoryMeta(a.category);
+        var delBtn = a.custom
+          ? '<button class="btn-mini-del" type="button" data-del-ann="' + escapeHtml(a.id) + '" aria-label="Xoá thông báo này">Xoá</button>'
+          : "";
+        return (
+          '<article class="announce-card ' + meta.cardCls + '">' +
+          '<div class="announce-top">' +
+          '<span class="badge ' + meta.cls + '">' + meta.badge + "</span>" +
+          '<span class="announce-time">' + escapeHtml(a.time) + "</span>" +
+          "</div>" +
+          "<h3>" + escapeHtml(a.title) + "</h3>" +
+          "<p>" + escapeHtml(a.body) + "</p>" +
+          '<div class="announce-foot"><span>Đăng bởi: <strong>' + escapeHtml(a.author) + "</strong></span>" + delBtn + "</div>" +
+          "</article>"
+        );
+      })
+      .join("");
+  }
+
+  function renderPhases() {
+    var grid = document.getElementById("phase-grid");
+    grid.innerHTML = PHASES.map(function (p) {
+      var phaseTasks = [];
+      state.members.forEach(function (m) {
+        m.tasks.forEach(function (t) {
+          if (t.phase === p.id) phaseTasks.push(t);
+        });
+      });
+      var total = phaseTasks.length;
+      var done = phaseTasks.filter(function (t) { return t.status === "done"; }).length;
+      var prog = phaseTasks.filter(function (t) { return t.status === "in_progress"; }).length;
+      var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      var badgeCls = done === total && total > 0 ? "ai" : (prog > 0 || done > 0 ? "update" : "rule");
+      var badgeTxt = done === total && total > 0 ? "Xong" : (prog > 0 || done > 0 ? pct + "%" : "Chờ");
+
+      return (
+        '<article class="phase-card">' +
+        '<div class="phase-top">' +
+        '<span class="phase-time">' + escapeHtml(p.time) + "</span>" +
+        '<span class="badge ' + badgeCls + '">' + badgeTxt + "</span>" +
+        "</div>" +
+        '<h3 class="phase-title">' + escapeHtml(p.name) + "</h3>" +
+        '<div class="phase-bar-bg"><div class="phase-bar-fg" style="width:' + pct + '%"></div></div>' +
+        '<div class="phase-meta"><span>' + done + "/" + total + " đầu việc xong</span><span>" + prog + " đang làm</span></div>" +
+        "</article>"
+      );
+    }).join("");
+  }
+
+  function renderMemberTabs() {
+    var tabsEl = document.getElementById("member-tabs");
+    var allTotal = 0;
+    var allDone = 0;
+    state.members.forEach(function (m) {
+      m.tasks.forEach(function (t) {
+        allTotal += 1;
+        if (t.status === "done") allDone += 1;
+      });
+    });
+
+    var html =
+      '<button class="member-tab ' + (state.activeMember === "all" ? "active" : "") + '" type="button" role="tab" aria-selected="' + (state.activeMember === "all") + '" data-member-tab="all">' +
+      '<span>Tất cả (5 người)</span><span class="tab-count">' + allDone + "/" + allTotal + "</span></button>";
+
+    state.members.forEach(function (m) {
+      var tCount = m.tasks.length;
+      var dCount = m.tasks.filter(function (t) { return t.status === "done"; }).length;
+      var isActive = state.activeMember === m.id;
+      html +=
+        '<button class="member-tab ' + (isActive ? "active" : "") + '" type="button" role="tab" aria-selected="' + isActive + '" data-member-tab="' + escapeHtml(m.id) + '">' +
+        "<span>" + escapeHtml(m.name) + '</span><span class="tab-count">' + dCount + "/" + tCount + "</span></button>";
+    });
+
+    tabsEl.innerHTML = html;
+  }
+
+  function renderMembers() {
+    var roundFilter = document.getElementById("filter-round").value;
+    var statusFilter = document.getElementById("filter-status").value;
+    var searchQuery = document.getElementById("task-search").value.trim().toLowerCase();
+    var container = document.getElementById("member-list");
+
+    var visibleMembers = state.members.filter(function (m) {
+      return state.activeMember === "all" || state.activeMember === m.id;
+    });
+
+    var cardsHtml = [];
+    visibleMembers.forEach(function (m) {
+      var allM = m.tasks.length;
+      var doneM = m.tasks.filter(function (t) { return t.status === "done"; }).length;
+      var pctM = allM > 0 ? Math.round((doneM / allM) * 100) : 0;
+
+      var matchedTasks = m.tasks.filter(function (t) {
+        if (roundFilter !== "all" && t.round !== roundFilter) return false;
+        if (statusFilter !== "all" && t.status !== statusFilter) return false;
+        if (searchQuery) {
+          var hay = (t.title + " " + t.detail + " " + t.ref + " " + m.name + " " + m.clips).toLowerCase();
+          if (hay.indexOf(searchQuery) === -1) return false;
+        }
+        return true;
+      });
+
+      if (matchedTasks.length === 0) return;
+
+      var tasksHtml = matchedTasks
+        .map(function (t) {
+          return (
+            '<div class="task-item st-' + t.status + '">' +
+            '<button class="status-btn ' + t.status + '" type="button" data-toggle-task="' + escapeHtml(t.id) + '" aria-label="Đổi trạng thái nhiệm vụ: ' + escapeHtml(t.title) + '">' +
+            getStatusLabel(t.status) +
+            "</button>" +
+            "<div>" +
+            '<div class="task-main-title">' + escapeHtml(t.title) + "</div>" +
+            '<div class="task-detail">' + escapeHtml(t.detail) + "</div>" +
+            "</div>" +
+            '<div class="task-tags">' +
+            '<span class="tag-pill">' + escapeHtml(t.round) + "</span>" +
+            '<span class="tag-pill">' + escapeHtml(t.phase) + "</span>" +
+            "<code>" + escapeHtml(t.ref) + "</code>" +
+            "</div>" +
+            "</div>"
+          );
+        })
+        .join("");
+
+      cardsHtml.push(
+        '<article class="member-card">' +
+        '<div class="member-header">' +
+        '<div class="member-title-wrap">' +
+        '<div class="avatar" aria-hidden="true">' + escapeHtml(m.initials) + "</div>" +
+        "<div>" +
+        '<h3 class="member-name">' + escapeHtml(m.name) + "</h3>" +
+        '<div class="member-sub">' + escapeHtml(m.mssv) + " · Clip: <code>" + escapeHtml(m.clips) + "</code></div>" +
+        "</div>" +
+        "</div>" +
+        '<div class="member-prog-box">' +
+        '<div class="member-prog-top"><span>Hoàn thành cá nhân</span><span>' + doneM + "/" + allM + " (" + pctM + "%)</span></div>" +
+        '<div class="phase-bar-bg"><div class="phase-bar-fg" style="width:' + pctM + '%"></div></div>' +
+        "</div>" +
+        "</div>" +
+        '<div class="role-badges">' +
+        '<span class="role-chip"><strong>Round 1:</strong> ' + escapeHtml(m.r1Role) + "</span>" +
+        '<span class="role-chip"><strong>Round 2:</strong> ' + escapeHtml(m.r2Role) + "</span>" +
+        "</div>" +
+        '<div class="task-list">' + tasksHtml + "</div>" +
+        "</article>"
+      );
+    });
+
+    if (cardsHtml.length === 0) {
+      container.innerHTML = '<div class="empty-state">Không tìm thấy nhiệm vụ nào khớp bộ lọc hiện tại. Hãy xoá từ khoá hoặc chọn "Tất cả".</div>';
+      return;
+    }
+
+    container.innerHTML = cardsHtml.join("");
+  }
+
+  function renderAll() {
+    renderProgressHeader();
+    renderAnnouncements();
+    renderPhases();
+    renderMemberTabs();
+    renderMembers();
+  }
+
+  // Event delegation & interactive controls
+  document.getElementById("btn-toggle-ann-form").addEventListener("click", function () {
+    var box = document.getElementById("ann-form-box");
+    var isOpen = box.classList.toggle("open");
+    this.setAttribute("aria-expanded", String(isOpen));
+    if (isOpen) document.getElementById("ann-title").focus();
+  });
+
+  document.getElementById("btn-cancel-ann").addEventListener("click", function () {
+    document.getElementById("ann-form-box").classList.remove("open");
+    document.getElementById("btn-toggle-ann-form").setAttribute("aria-expanded", "false");
+  });
+
+  document.getElementById("btn-submit-ann").addEventListener("click", function () {
+    var titleEl = document.getElementById("ann-title");
+    var bodyEl = document.getElementById("ann-body");
+    var catEl = document.getElementById("ann-category");
+    var authEl = document.getElementById("ann-author");
+
+    var title = titleEl.value.trim();
+    var body = bodyEl.value.trim();
+    if (!title || !body) {
+      showToast("Vui lòng nhập đủ tiêu đề và nội dung thông báo.");
+      titleEl.focus();
+      return;
+    }
+    var now = new Date();
+    var hh = String(now.getHours()).padStart(2, "0");
+    var mm = String(now.getMinutes()).padStart(2, "0");
+    state.announcements.unshift({
+      id: "ann-" + Date.now(),
+      category: catEl.value,
+      time: "Mới đăng · " + hh + ":" + mm,
+      title: title,
+      author: authEl.value,
+      body: body,
+      custom: true
+    });
+    state.annFilter = "all";
+    saveState();
+    renderAnnouncements();
+    titleEl.value = "";
+    bodyEl.value = "";
+    document.getElementById("ann-form-box").classList.remove("open");
+    document.getElementById("btn-toggle-ann-form").setAttribute("aria-expanded", "false");
+    showToast("Đã đăng thông báo mới lên bảng nhóm.");
+  });
+
+  document.getElementById("btn-copy-summary").addEventListener("click", function () {
+    var total = 0;
+    var done = 0;
+    var lines = [];
+    state.members.forEach(function (m) {
+      var mDone = m.tasks.filter(function (t) { return t.status === "done"; }).length;
+      var nextTask = m.tasks.find(function (t) { return t.status === "in_progress"; }) ||
+        m.tasks.find(function (t) { return t.status === "todo"; });
+      total += m.tasks.length;
+      done += mDone;
+      lines.push("- " + m.name + " (" + mDone + "/" + m.tasks.length + "): " + (nextTask ? nextTask.title : "Đã xong hết"));
+    });
+    var text =
+      "[NHÓM 5 · LAB NGÀY 20] Tiến độ hiện tại: " + done + "/" + total + " việc (" + Math.round((done / total) * 100) + "%)\n" +
+      "Nhãn chốt: drivable, lane, traffic_light, traffic_sign, crosswalk\n" +
+      "Việc tiếp theo từng người:\n" +
+      lines.join("\n") +
+      "\nRepo: https://github.com/Zeus-AIE/Lab-Day20-Team5";
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast("Đã sao chép tóm tắt tiến độ gửi nhóm!");
+      }).catch(function () {
+        showToast("Đã tạo tóm tắt (trình duyệt chặn clipboard khi mở file cục bộ).");
+      });
+    } else {
+      showToast("Trình duyệt không hỗ trợ clipboard tự động.");
+    }
+  });
+
+  document.addEventListener("click", function (ev) {
+    var annFilterBtn = ev.target.closest("[data-ann-filter]");
+    if (annFilterBtn) {
+      state.annFilter = annFilterBtn.getAttribute("data-ann-filter");
+      saveState();
+      renderAnnouncements();
+      return;
+    }
+
+    var delAnnBtn = ev.target.closest("[data-del-ann]");
+    if (delAnnBtn) {
+      var targetId = delAnnBtn.getAttribute("data-del-ann");
+      state.announcements = state.announcements.filter(function (a) { return a.id !== targetId; });
+      saveState();
+      renderAnnouncements();
+      showToast("Đã xoá thông báo tuỳ chỉnh.");
+      return;
+    }
+
+    var memberTabBtn = ev.target.closest("[data-member-tab]");
+    if (memberTabBtn) {
+      state.activeMember = memberTabBtn.getAttribute("data-member-tab");
+      saveState();
+      renderMemberTabs();
+      renderMembers();
+      return;
+    }
+
+    var taskBtn = ev.target.closest("[data-toggle-task]");
+    if (taskBtn) {
+      var taskId = taskBtn.getAttribute("data-toggle-task");
+      state.members.some(function (m) {
+        return m.tasks.some(function (t) {
+          if (t.id === taskId) {
+            t.status = cycleStatus(t.status);
+            showToast(m.name + ": " + getStatusLabel(t.status));
+            return true;
+          }
+          return false;
+        });
+      });
+      saveState();
+      renderAll();
+    }
+  });
+
+  ["filter-round", "filter-status"].forEach(function (id) {
+    document.getElementById(id).addEventListener("change", renderMembers);
+  });
+  document.getElementById("task-search").addEventListener("input", renderMembers);
+
+  document.getElementById("btn-export-json").addEventListener("click", function () {
+    var payload = {
+      exported_at: new Date().toISOString(),
+      team: "Nhóm 5 (AI20K K5)",
+      announcements: state.announcements,
+      members: state.members.map(function (m) {
+        return {
+          name: m.name,
+          mssv: m.mssv,
+          done: m.tasks.filter(function (t) { return t.status === "done"; }).length,
+          total: m.tasks.length,
+          tasks: m.tasks.map(function (t) {
+            return { id: t.id, phase: t.phase, title: t.title, status: t.status };
+          })
+        };
+      })
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "team5_progress_report.json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast("Đã tải file team5_progress_report.json");
+  });
+
+  document.getElementById("btn-reset-all").addEventListener("click", function () {
+    state = {
+      announcements: deepClone(DEFAULT_ANNOUNCEMENTS),
+      members: deepClone(DEFAULT_MEMBERS),
+      activeMember: "all",
+      annFilter: "all"
+    };
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    document.getElementById("filter-round").value = "all";
+    document.getElementById("filter-status").value = "all";
+    document.getElementById("task-search").value = "";
+    renderAll();
+    showToast("Đã đặt lại bảng tiến độ & thông báo về trạng thái mặc định.");
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
