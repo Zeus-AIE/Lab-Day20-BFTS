@@ -26,4 +26,4 @@
 * **Tổng số Edge Cases ghi nhận (`edge_cases.csv`):** **`6`** ca (Loại A: `1`, Loại B: `3`, Loại C: `1`, Loại D: `1`)
 * **Tổng số phiếu CR đã lập (`cr_forms_draft.md`):** **`3`** phiếu (`CR-BFTS-01`, `CR-BFTS-02`, `CR-BFTS-03`)
 * **Kết quả chốt nội bộ nhóm:** Approve: **`3`** · Cần bổ sung: **`0`** · Huỷ: **`0`**
-* **Tổng số track được chuẩn hóa/hợp nhất ở Round 2 trên 2 overlap clip (`c01, c02`):** **`21` track gốc từ v0** (`c01`: 11, `c02`: 10) được gộp & chuẩn hóa về **`11` track chuẩn trên `team-gold`** (sẽ xác nhận lại số liệu thực sau Step 6).
+* **Tổng số track được chuẩn hóa/hợp nhất ở Round 2 trên 2 overlap clip (`c01, c02`):** **`21` track gốc từ v0** (`c01`: 11, `c02`: 10) được gộp & chuẩn hóa về **`12` track chuẩn trên `team-gold`** (`c01`: 8 track, `c02`: 4 track).
