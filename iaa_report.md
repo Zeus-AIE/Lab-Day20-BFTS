@@ -17,23 +17,23 @@
 ### 1A. Chỉ số theo từng cặp Annotator (v0 · trung bình trên `c01` & `c02`)
 | Cặp so sánh (v0) | F1 (IoU ≥ 0,5) | Độ lệch đường vạch (px, chuẩn ≤ 5) | Cohen's Kappa thuộc tính (≥ 0,8 tốt) | ID Switch | Flicker |
 |---|---:|---:|---:|---:|---:|
-| **Vượng – Mạnh** | `[Điền sau Task 4]` | `[ px]` | `[ ]` | `[ ]` | `[ ]` |
-| **Vượng – Phách** | `[Điền sau Task 4]` | `[ px]` | `[ ]` | `[ ]` | `[ ]` |
-| **Mạnh – Phách** | `[Điền sau Task 4]` | `[ px]` | `[ ]` | `[ ]` | `[ ]` |
-| **Trung bình toàn nhóm (v0)** | **`[Điền sau Task 4]`** | **`[ px]`** | **`[ ]`** | **`[ ]`** | **`[ ]`** |
+| **Vượng – Mạnh** | `0,965` *(cảnh báo giữ nguyên pre-label)* | `0,05 px` | `1,000` | `0` | `4 (1,19%)` |
+| **Vượng – Phách** | `0,244` | `3,81 px` | `0,659` | `0` | `2 (0,61%)` |
+| **Mạnh – Phách** | `0,359` | `3,81 px` | `0,664` | `0` | `2 (0,65%)` |
+| **Trung bình toàn nhóm (v0)** | **`0,523`** | **`2,55 px`** | **`0,775`** | **`0`** | **`0,81%`** |
 
 ### 1B. Chỉ số theo từng Lớp nhãn (v0 · *Điền tại Task 4*)
 | Lớp nhãn | F1 (IoU ≥ 0,5) | Độ lệch vạch (px) | Kappa thuộc tính | ID Switch | Flicker | Chẩn đoán nhanh |
 |---|---:|---:|---:|---:|---:|---|
-| `drivable` | `[ ]` | `—` | `[ ]` | `[ ]` | `[ ]` | `[ ]` |
-| `lane` | `[ ]` | `[ px]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` |
-| `road_curb` | `[ ]` | `[ px]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` |
-| `stop_line` | `[ ]` | `[ px]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` |
+| `drivable` | `0,517` | `—` | `1,000` | `0` | `0` | Vượng/Mạnh giữ polygon pre-label, Phách vẽ gọn lại ở `c02` nên IoU không đạt `0,5` (`F1 c02 = 0,011` với Vượng) |
+| `lane` | `0,500` | `1,93 px` | `0,661` | `0` | `0` | Khác biệt số lượng vạch vẽ (`c01`: 5 track vs 2 track) và thuộc tính `style/color` |
+| `road_curb` | `0,449` | `2,18 px` | `0,500` | `0` | `0,81% (c02)` | F1 thấp nhất: Vượng/Mạnh tách `4–7` đoạn bó vỉa, Phách gộp thành `1` track dài |
+| `stop_line` | `1,000` | `1,62 px` | `0,333` | `0` | `0` | Hình học khớp hoàn toàn (`F1=1,000`), nhưng bất đồng thuộc tính `occluded` (`Kappa=0,333`) |
 
 ### 1C. Ba chỗ đồng thuận thấp nhất ở v0 (Đưa vào Task 5 Triage)
-1. **Điểm thấp #1:** Lớp `[ ]`, chỉ số `[ ]` tại `[c01 fXX–fYY]` — *Nguyên nhân sơ bộ:* `[ ]`
-2. **Điểm thấp #2:** Lớp `[ ]`, chỉ số `[ ]` tại `[c02 fXX–fYY]` — *Nguyên nhân sơ bộ:* `[ ]`
-3. **Điểm thấp #3:** Lớp `[ ]`, chỉ số `[ ]` tại `[c01/c02 fXX–fYY]` — *Nguyên nhân sơ bộ:* `[ ]`
+1. **Điểm thấp #1:** Lớp `road_curb`, chỉ số `F1 = 0,449` (`Kappa = 0,500`) tại `c01 f00–f19` & `c02 f00–f19` — *Nguyên nhân sơ bộ:* Vượng/Mạnh giữ `4–7` track bó vỉa rời rạc từ pre-label, trong khi Phách gộp/chỉ vẽ `1` track chính (Loại B — cần chuẩn hóa quy tắc ngắt/nối `road_curb` khi qua ngã rẽ hoặc xe đỗ).
+2. **Điểm thấp #2:** Lớp `drivable` & `lane`, chỉ số `F1 Vượng–Phách = 0,011` (`c02`) & `F1 lớp lane = 0,500` tại `c02 f00–f19` — *Nguyên nhân sơ bộ:* Phố vạch mờ `c02` khiến biên `drivable` và việc có vẽ vạch đứt/mờ hay không bị hiểu theo 2 cách; đồng thời cặp `Vượng–Mạnh` có `F1 = 0,965` (dấu hiệu ít chỉnh sửa so với pre-label).
+3. **Điểm thấp #3:** Lớp `stop_line`, chỉ số `Kappa = 0,333` (dù `F1 = 1,000`) tại `c01 f00–f19` — *Nguyên nhân sơ bộ:* Khớp vị trí vạch dừng nhưng khác nhau khi bật/tắt cờ `occluded` lúc xe máy/ô tô đi ngang qua vạch (Loại B — cần chốt ngưỡng % che khuất để bật `occluded`).
 
 ---
 
